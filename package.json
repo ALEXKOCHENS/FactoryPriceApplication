@@ -1,0 +1,15 @@
+{
+  "name": "factoryprice-enterprise-ecommerce",
+  "version": "1.0.0",
+  "description": "FactoryPrice Enterprise E-commerce Application",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "install-backend": "cd backend && npm install",
+    "build": "npm run install-backend"
+  },
+  "keywords": ["ecommerce", "authentication", "enterprise"],
+  "author": "FactoryPrice Team",
+  "license": "MIT"
+}

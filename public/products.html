@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FactoryPrice - Products</title>
+    <meta
+      name="description"
+      content="Buy products at the best price in Uganda. Fast delivery, secure payment, and quality guaranteed."
+    />
+    <meta
+      name="keywords"
+      content="buy products, best price, FactoryPrice, Uganda e-commerce"
+    />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/products.css" />
+    <script src="assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <a href="index.html" class="logo-container">
+            <div class="logo">
+              <img src="assets/images/finallogo.png" alt="FactoryPrice logo" />
+            </div>
+            <div class="logo-text">FactoryPrice</div>
+          </a>
+          <div class="search-bar">
+            <input
+              type="text"
+              placeholder="Search for products..."
+              id="search-input"
+            />
+            <div class="search-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <div class="search-suggestions" id="search-suggestions">
+              <!-- Search suggestions will be populated by JavaScript -->
+            </div>
+          </div>
+          <div class="header-actions">
+            <div class="action-icon" id="wishlist-icon">
+              <i class="far fa-heart"></i>
+              <span class="wishlist-count">0</span>
+            </div>
+            <div class="action-icon" id="cart-icon">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count">0</span>
+            </div>
+            <div
+              class="theme-toggle theme-switch-ready"
+              id="theme-toggle"
+              data-theme-class="light-theme"
+              role="switch"
+              tabindex="0"
+              aria-checked="false"
+            >
+              <i class="theme-toggle__icon" aria-hidden="true"></i>
+              <label class="theme-switch">
+                <input type="checkbox" aria-label="Toggle theme" />
+                <span class="slider"></span>
+              </label>
+              <span class="theme-label">Theme</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+      <div class="main-content">
+        <!-- Mobile Filter Buttons -->
+        <div class="mobile-filter-buttons">
+          <button class="mobile-filter-btn" id="mobile-filter-btn">
+            <i class="fas fa-filter"></i> Filters
+          </button>
+          <dv style="position: relative; flex: 1">
+            <button class="mobile-price-btn" id="mobile-price-btn">
+              <i class="fas fa-tag"></i> Price Range
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="mobile-price-dropdown" id="mobile-price-dropdown">
+              <select class="price-range-select" id="price-range-select-mobile">
+                <option value="">All Prices</option>
+                <option value="0-100000">Under UGX 100,000</option>
+                <option value="100000-500000">UGX 100,000 - 500,000</option>
+                <option value="500000-1000000">UGX 500,000 - 1,000,000</option>
+                <option value="1000000-3000000">
+                  UGX 1,000,000 - 3,000,000
+                </option>
+                <option value="3000000-999999999">Over UGX 3,000,000</option>
+              </select>
+            </div>
+          </dv>
+        </div>
+
+        <!-- Filter Sidebar -->
+        <aside class="filter-sidebar" id="filter-sidebar">
+          <div class="filter-header">
+            <h2>Filters</h2>
+            <button class="clear-filters" id="clear-filters">Clear All</button>
+          </div>
+
+          <!-- Desktop Price Range Filter -->
+          <div class="filter-section">
+            <div class="filter-title" id="price-filter-title">
+              <span>Price Range</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="filter-options" id="price-filter-options">
+              <select class="price-range-select" id="price-range-select">
+                <option value="">All Prices</option>
+                <option value="0-100000">Under UGX 100,000</option>
+                <option value="100000-500000">UGX 100,000 - 500,000</option>
+                <option value="500000-1000000">UGX 500,000 - 1,000,000</option>
+                <option value="1000000-3000000">
+                  UGX 1,000,000 - 3,000,000
+                </option>
+                <option value="3000000-999999999">Over UGX 3,000,000</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title" id="brand-filter-title">
+              <span>Brand</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="filter-options" id="brand-filter-options">
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="brand-samsung"
+                  data-filter="brand"
+                  value="Samsung"
+                />
+                <label for="brand-samsung"
+                  >Samsung <span class="filter-count">(25)</span></label
+                >
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="brand-apple"
+                  data-filter="brand"
+                  value="Apple"
+                />
+                <label for="brand-apple"
+                  >Apple <span class="filter-count">(20)</span></label
+                >
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="brand-nike"
+                  data-filter="brand"
+                  value="Nike"
+                />
+                <label for="brand-nike"
+                  >Nike <span class="filter-count">(18)</span></label
+                >
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="brand-adidas"
+                  data-filter="brand"
+                  value="Adidas"
+                />
+                <label for="brand-adidas"
+                  >Adidas <span class="filter-count">(15)</span></label
+                >
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="brand-sony"
+                  data-filter="brand"
+                  value="Sony"
+                />
+                <label for="brand-sony"
+                  >Sony <span class="filter-count">(12)</span></label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title" id="discount-filter-title">
+              <span>Discount</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="filter-options" id="discount-filter-options">
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="discount-10"
+                  data-filter="discount"
+                  value="10"
+                />
+                <label for="discount-10"
+                  >10% off or more <span class="filter-count">(45)</span></label
+                >
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="discount-20"
+                  data-filter="discount"
+                  value="20"
+                />
+                <label for="discount-20"
+                  >20% off or more <span class="filter-count">(32)</span></label
+                >
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="discount-30"
+                  data-filter="discount"
+                  value="30"
+                />
+                <label for="discount-30"
+                  >30% off or more <span class="filter-count">(25)</span></label
+                >
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="discount-40"
+                  data-filter="discount"
+                  value="40"
+                />
+                <label for="discount-40"
+                  >40% off or more <span class="filter-count">(15)</span></label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title" id="rating-filter-title">
+              <span>Rating</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="filter-options" id="rating-filter-options">
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="rating-5"
+                  data-filter="rating"
+                  value="5"
+                />
+                <label for="rating-5">
+                  <span class="stars">★★★★★</span>
+                  <span class="filter-count">(35)</span>
+                </label>
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="rating-4"
+                  data-filter="rating"
+                  value="4"
+                />
+                <label for="rating-4">
+                  <span class="stars">★★★★☆ & above</span>
+                  <span class="filter-count">(82)</span>
+                </label>
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="rating-3"
+                  data-filter="rating"
+                  value="3"
+                />
+                <label for="rating-3">
+                  <span class="stars">★★★☆☆ & above</span>
+                  <span class="filter-count">(118)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title" id="availability-filter-title">
+              <span>Availability</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="filter-options" id="availability-filter-options">
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="availability-in-stock"
+                  data-filter="availability"
+                  value="in-stock"
+                />
+                <label for="availability-in-stock"
+                  >In Stock <span class="filter-count">(165)</span></label
+                >
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="availability-out-of-stock"
+                  data-filter="availability"
+                  value="out-of-stock"
+                />
+                <label for="availability-out-of-stock"
+                  >Out of Stock <span class="filter-count">(35)</span></label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title" id="delivery-filter-title">
+              <span>Delivery</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="filter-options" id="delivery-filter-options">
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="delivery-free"
+                  data-filter="delivery"
+                  value="free"
+                />
+                <label for="delivery-free"
+                  >Free Delivery <span class="filter-count">(145)</span></label
+                >
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="delivery-same-day"
+                  data-filter="delivery"
+                  value="same-day"
+                />
+                <label for="delivery-same-day"
+                  >Same Day Delivery
+                  <span class="filter-count">(48)</span></label
+                >
+              </div>
+              <div class="filter-option">
+                <input
+                  type="checkbox"
+                  id="delivery-next-day"
+                  data-filter="delivery"
+                  value="next-day"
+                />
+                <label for="delivery-next-day"
+                  >Next Day Delivery
+                  <span class="filter-count">(82)</span></label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="active-filters" id="active-filters">
+            <!-- Active filters will be populated by JavaScript -->
+          </div>
+        </aside>
+
+        <!-- Products Section -->
+        <section class="products-section">
+          <div class="category-header">
+            <div class="breadcrumb" id="breadcrumb">
+              <a href="index.html">Home</a> >
+              <a href="products.html">Categories</a> >
+              <a href="products.html">Products</a> >
+              <span id="current-category">All Products</span>
+            </div>
+            <h1 class="category-title" id="category-title">All Products</h1>
+            <p class="category-description">
+              Discover a wide range of products at factory prices. Free delivery
+              on orders over UGX 200,000.
+            </p>
+          </div>
+
+          <!-- NEW: Dynamic Categories Section -->
+          <div class="dynamic-categories-section">
+            <h2 class="section-title">Browse by Category</h2>
+
+            <!-- Desktop Categories Grid -->
+            <div class="categories-grid" id="categories-grid">
+              <!-- Categories will be populated by JavaScript -->
+            </div>
+
+            <!-- Mobile Categories Scroll -->
+            <div class="mobile-categories-scroll" id="mobile-categories-scroll">
+              <!-- Mobile categories will be populated by JavaScript -->
+            </div>
+          </div>
+
+          <div class="products-header">
+            <div class="results-count" id="results-count">
+              Showing 1-12 of 200 products
+            </div>
+            <div class="view-controls">
+              <select class="sort-select" id="sort-select">
+                <option value="default">Sort by: Recommended</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="newest">Newest First</option>
+                <option value="popular">Most Popular</option>
+                <option value="rating">Highest Rated</option>
+              </select>
+              <div class="view-toggle">
+                <button class="active" data-view="grid">
+                  <i class="fas fa-th"></i>
+                </button>
+                <button data-view="list"><i class="fas fa-list"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="products-grid" id="products-grid">
+            <!-- Products will be populated by JavaScript -->
+          </div>
+
+          <div class="pagination" id="pagination">
+            <!-- Pagination will be populated by JavaScript -->
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>FactoryPrice</h3>
+            <p>
+              Your trusted partner for quality products at factory prices. We
+              deliver across Uganda with secure payment and excellent customer
+              service.
+            </p>
+            <p><i class="fas fa-phone"></i> +256 775 506 426</p>
+            <p><i class="fas fa-envelope"></i> info@factoryprice.ug</p>
+            <p><i class="fas fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</p>
+          </div>
+
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Shop</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Customer Support</h3>
+            <ul class="footer-links">
+              <li><a href="FAQs.html">FAQs</a></li>
+              <li><a href="refund.html">Return & Refund Policy</a></li>
+              <li><a href="shipping.html">Shipping & Delivery</a></li>
+              <li><a href="privacyPolicy.html">Privacy Policy</a></li>
+              <li><a href="terms-of-service.html">Terms & Conditions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Newsletter</h3>
+            <p>Get the latest deals straight to your inbox</p>
+            <form class="newsletter-form">
+              <input
+                type="email"
+                class="newsletter-input"
+                placeholder="Your email address"
+                required
+              />
+              <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+
+            <div class="social-links">
+              <a href="#" class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; <span id="current-year">2023</span> FactoryPrice. All rights
+            reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Footer -->
+    <footer class="mobile-footer">
+      <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+          <i class="fas fa-home mobile-nav-icon"></i>
+          <span>Home</span>
+        </a>
+        <a href="products.html" class="mobile-nav-item active">
+          <i class="fas fa-box mobile-nav-icon"></i>
+          <span>Products</span>
+        </a>
+        <a
+          href="./sellers/sellers login.html"
+          class="mobile-nav-item"
+          style="display: flex"
+        >
+          <i class="fa-solid fa-money-bill-wave mobile-nav-icon"></i>
+          <span>Sell</span>
+        </a>
+        <a href="useracc.html" class="mobile-nav-item" style="display: flex">
+          <i class="far fa-user mobile-nav-icon"></i>
+          <span>Account</span>
+        </a>
+      </nav>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quick-view-modal">
+      <div class="quick-view-modal">
+        <button class="close-modal" id="close-modal">&times;</button>
+        <div class="loading-spinner" id="modal-loading">
+          <img
+            src="assets/images/finallogo.png"
+            alt="FactoryPrice Logo"
+            class="loading-logo"
+          />
+          <p>Loading product details...</p>
+        </div>
+        <div class="modal-content" id="modal-content">
+          <!-- Modal content will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cart-modal">
+      <div class="cart-modal">
+        <button class="close-modal" id="close-cart-modal">&times;</button>
+        <div class="modal-header">
+          <h2 class="modal-title">Your Shopping Cart</h2>
+        </div>
+
+        <div class="modal-items" id="modal-cart-items">
+          <!-- Cart items will be populated by JavaScript -->
+        </div>
+
+        <div class="modal-summary">
+          <div class="modal-summary-row">
+            <span>Subtotal</span>
+            <span id="modal-cart-subtotal">UGX 0</span>
+          </div>
+          <div class="modal-summary-row">
+            <span>Shipping</span>
+            <span id="modal-cart-shipping">UGX 0</span>
+          </div>
+          <div class="modal-summary-row modal-summary-total">
+            <span>Total</span>
+            <span id="modal-cart-total">UGX 0</span>
+          </div>
+          <button class="modal-checkout-btn">Proceed to Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="modal-overlay" id="wishlist-modal">
+      <div class="wishlist-modal">
+        <button class="close-modal" id="close-wishlist-modal">&times;</button>
+        <div class="modal-header">
+          <h2 class="modal-title">Your Wishlist</h2>
+        </div>
+
+        <div class="modal-items" id="modal-wishlist-items">
+          <!-- Wishlist items will be populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+    <script src="assets/js/products.js"></script>
+  </body>
+</html>

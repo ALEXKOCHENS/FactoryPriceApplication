@@ -1,0 +1,2914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Admin Dashboard - FactoryPrice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="chart.min.js"></script>
+<link rel="stylesheet" href="superadmin.css">
+<script src="../assets/js/theme-switcher.js" defer></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <a href="../index.html" class="logo"  style="text-decoration: none;">
+            <div style="width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <img src="../assets/images/finallogo.png" alt="FactoryPrice logo">
+            </div>
+            <span class="logo-text">FactoryPrice</span>
+        </a>
+        <ul class="nav-links">
+            <li>
+                <a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="sellers"><i class="fas fa-store"></i> <span>Seller Management</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="buyers"><i class="fas fa-users"></i> <span>Buyer Management</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="products"><i class="fas fa-shopping-bag"></i> <span>Product Management</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="orders"><i class="fas fa-file-invoice-dollar"></i> <span>Order Management</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="payments"><i class="fas fa-money-bill-wave"></i> <span>Payments & Transactions</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="support"><i class="fas fa-headset"></i> <span>Support Tickets</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="analytics"><i class="fas fa-chart-line"></i> <span>Analytics & Reports</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="notifications"><i class="fas fa-bell"></i> <span>Notifications</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="settings"><i class="fas fa-cog"></i> <span>System Settings</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="admin"><i class="fas fa-user-shield"></i> <span>Admin Management</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="logs"><i class="fas fa-clipboard-list"></i> <span>Logs & Security</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="feedback"><i class="fas fa-star"></i> <span>Feedback & Ratings</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="commission"><i class="fas fa-percentage"></i> <span>Commission Management</span></a>
+            </li>
+            <li>
+                <a href="#" class="nav-link" data-section="logout"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="header-title">Super Admin Dashboard</h1>
+            <div class="header-actions">
+                <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
+                  <i class="theme-toggle__icon" aria-hidden="true"></i>
+                  <label class="theme-switch">
+                    <input type="checkbox" aria-label="Toggle theme" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+                <div class="user-menu">
+                    <div class="user-avatar">
+                        <img src="../assets/images/alexdev.jpeg" alt="Super Admin logo">
+                    </div>
+                    <span>Super Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <div class="content-section active" id="dashboard">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Total Revenue</div>
+                        <div class="stat-icon income">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">UGX 0</div>
+                    <div class="stat-change neutral">
+                        <i class="fas fa-minus"></i> Loading...
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Total Orders</div>
+                        <div class="stat-icon orders">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-change neutral">
+                        <i class="fas fa-minus"></i> Loading...
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">New Customers</div>
+                        <div class="stat-icon customers">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-change neutral">
+                        <i class="fas fa-minus"></i> Loading...
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Products Sold</div>
+                        <div class="stat-icon products">
+                            <i class="fas fa-box"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-change neutral">
+                        <i class="fas fa-minus"></i> Loading...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Sales Performance</h3>
+                        <div class="chart-actions">
+                            <button class="chart-action active" data-period="days">Days</button>
+                            <button class="chart-action" data-period="week">Week</button>
+                            <button class="chart-action" data-period="month">Month</button>
+                            <button class="chart-action" data-period="year">Year</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Revenue Sources</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Sections -->
+            <div class="charts-section">
+                <div class="activity-section">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Recent Activity</h3>
+                        <a href="#" style="color: #121212; font-weight:500;font-size:15px;text-decoration: none; background: gold; padding: 10px; border-radius: 2px;">View All</a>
+                    </div>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-icon neutral">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-text">0 Activity</div>
+                                <div class="activity-time">No recent activity found</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="products-section">
+                    <div class="products-header">
+                        <h3 class="products-title">Top Selling Products</h3>
+                        <a href="#" style="font-weight:500;font-size:15px;text-decoration: none; background: gold;  color: #121212; padding: 10px; border-radius: 2px;">View All</a>
+                    </div>
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Sold</th>
+                                <th>Trend</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 20px; color: var(--text-secondary);">
+                                    0 Products found
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seller Management Section -->
+        <div class="content-section" id="sellers">
+            <div class="section-header">
+                <h2 class="section-title">Seller Management</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-sellers" placeholder="Search sellers...">
+                    </div>
+                    <button class="btn btn-primary" id="add-seller-btn"><i class="fas fa-plus"></i> Add Seller</button>
+                    <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="all-sellers">All Sellers</div>
+                <div class="tab" data-tab="active-sellers">Active</div>
+                <div class="tab" data-tab="pending-sellers">Pending Approval</div>
+                <div class="tab" data-tab="suspended-sellers">Suspended</div>
+                <div class="tab" data-tab="deleted-sellers">Deleted</div>
+            </div>
+
+            <div class="tab-content active" id="all-sellers">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Seller ID</th>
+                            <th>Store Name</th>
+                            <th>Owner</th>
+                            <th>Status</th>
+                            <th>Products</th>
+                            <th>Sales</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#SE-1001</td>
+                            <td>TechGadgets</td>
+                            <td>John Smith</td>
+                            <td><span class="status-badge status-approved">Active</span></td>
+                            <td>45</td>
+                            <td>UGX 46,680,000</td>
+                            <td>2023-05-15</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary" onclick="editSeller('SE-1001')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning" onclick="suspendSeller('SE-1001')"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-danger" onclick="deleteSeller('SE-1001')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#SE-1002</td>
+                            <td>FashionHub</td>
+                            <td>Sarah Johnson</td>
+                            <td><span class="status-badge status-approved">Active</span></td>
+                            <td>32</td>
+                            <td>UGX 32,810,000</td>
+                            <td>2023-06-22</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary" onclick="editSeller('SE-1002')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning" onclick="suspendSeller('SE-1002')"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-danger" onclick="deleteSeller('SE-1002')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#SE-1003</td>
+                            <td>HomeEssentials</td>
+                            <td>Michael Brown</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>0</td>
+                            <td>UGX 0</td>
+                            <td>2023-10-05</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success" onclick="approveSeller('SE-1003')"><i class="fas fa-check"></i></button>
+                                    <button class="action-btn btn-danger" onclick="rejectSeller('SE-1003')"><i class="fas fa-times"></i></button>
+                                    <button class="action-btn btn-info" onclick="viewSellerDocuments('SE-1003')"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#SE-1004</td>
+                            <td>SportsGear</td>
+                            <td>Robert Wilson</td>
+                            <td><span class="status-badge status-suspended">Suspended</span></td>
+                            <td>18</td>
+                            <td>UGX 12,000,000</td>
+                            <td>2023-07-18</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success" onclick="reactivateSeller('SE-1004')"><i class="fas fa-play"></i></button>
+                                    <button class="action-btn btn-primary" onclick="editSeller('SE-1004')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-danger" onclick="deleteSeller('SE-1004')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#SE-1005</td>
+                            <td>BeautyBoutique</td>
+                            <td>Emily Davis</td>
+                            <td><span class="status-badge status-rejected">Rejected</span></td>
+                            <td>0</td>
+                            <td>UGX 0</td>
+                            <td>2023-10-08</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success" onclick="approveSeller('SE-1005')"><i class="fas fa-check"></i></button>
+                                    <button class="action-btn btn-info" onclick="viewSellerDocuments('SE-1005')"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="active-sellers">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Seller ID</th>
+                            <th>Store Name</th>
+                            <th>Owner</th>
+                            <th>Products</th>
+                            <th>Sales</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#SE-1001</td>
+                            <td>TechGadgets</td>
+                            <td>John Smith</td>
+                            <td>45</td>
+                            <td>UGX 46,680,000</td>
+                            <td>2023-05-15</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary" onclick="editSeller('SE-1001')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning" onclick="suspendSeller('SE-1001')"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-danger" onclick="deleteSeller('SE-1001')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#SE-1002</td>
+                            <td>FashionHub</td>
+                            <td>Sarah Johnson</td>
+                            <td>32</td>
+                            <td>UGX 32,810,000</td>
+                            <td>2023-06-22</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary" onclick="editSeller('SE-1002')"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning" onclick="suspendSeller('SE-1002')"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-danger" onclick="deleteSeller('SE-1002')"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="pending-sellers">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Seller ID</th>
+                            <th>Store Name</th>
+                            <th>Owner</th>
+                            <th>Registration Date</th>
+                            <th>Documents</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#SE-1003</td>
+                            <td>HomeEssentials</td>
+                            <td>Michael Brown</td>
+                            <td>2023-10-05</td>
+                            <td><button class="action-btn btn-info" onclick="viewSellerDocuments('SE-1003')"><i class="fas fa-file"></i> View</button></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success" onclick="approveSeller('SE-1003')"><i class="fas fa-check"></i> Approve</button>
+                                    <button class="action-btn btn-danger" onclick="rejectSeller('SE-1003')"><i class="fas fa-times"></i> Reject</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="suspended-sellers">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Seller ID</th>
+                            <th>Store Name</th>
+                            <th>Owner</th>
+                            <th>Suspension Date</th>
+                            <th>Reason</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#SE-1004</td>
+                            <td>SportsGear</td>
+                            <td>Robert Wilson</td>
+                            <td>2023-09-20</td>
+                            <td>Policy Violation</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success" onclick="reactivateSeller('SE-1004')"><i class="fas fa-play"></i> Reactivate</button>
+                                    <button class="action-btn btn-danger" onclick="deleteSeller('SE-1004')"><i class="fas fa-trash"></i> Delete</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="deleted-sellers">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Seller ID</th>
+                            <th>Store Name</th>
+                            <th>Owner</th>
+                            <th>Deletion Date</th>
+                            <th>Reason</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#SE-1006</td>
+                            <td>AutoParts</td>
+                            <td>David Miller</td>
+                            <td>2023-08-15</td>
+                            <td>Requested Deletion</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success" onclick="restoreSeller('SE-1006')"><i class="fas fa-undo"></i> Restore</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Buyer Management Section -->
+        <div class="content-section" id="buyers">
+            <div class="section-header">
+                <h2 class="section-title">Buyer Management</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-buyers" placeholder="Search buyers...">
+                    </div>
+                    <button class="btn btn-primary"><i class="fas fa-plus"></i> Add Buyer</button>
+                    <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="all-buyers">All Buyers</div>
+                <div class="tab" data-tab="active-buyers">Active</div>
+                <div class="tab" data-tab="suspended-buyers">Suspended</div>
+            </div>
+
+            <div class="tab-content active" id="all-buyers">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Buyer ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Orders</th>
+                            <th>Total Spent</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#BU-2001</td>
+                            <td>James Wilson</td>
+                            <td>james.wilson@email.com</td>
+                            <td>+256 712 345 678</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>24</td>
+                            <td>UGX 8,450,000</td>
+                            <td>2023-03-12</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BU-2002</td>
+                            <td>Sarah Johnson</td>
+                            <td>sarah.j@email.com</td>
+                            <td>+256 772 987 654</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>18</td>
+                            <td>UGX 6,120,000</td>
+                            <td>2023-04-25</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BU-2003</td>
+                            <td>Michael Brown</td>
+                            <td>m.brown@email.com</td>
+                            <td>+256 752 456 123</td>
+                            <td><span class="status-badge status-suspended">Suspended</span></td>
+                            <td>7</td>
+                            <td>UGX 2,350,000</td>
+                            <td>2023-06-18</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-success"><i class="fas fa-play"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="active-buyers">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Buyer ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Orders</th>
+                            <th>Total Spent</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#BU-2001</td>
+                            <td>James Wilson</td>
+                            <td>james.wilson@email.com</td>
+                            <td>+256 712 345 678</td>
+                            <td>24</td>
+                            <td>UGX 8,450,000</td>
+                            <td>2023-03-12</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BU-2002</td>
+                            <td>Sarah Johnson</td>
+                            <td>sarah.j@email.com</td>
+                            <td>+256 772 987 654</td>
+                            <td>18</td>
+                            <td>UGX 6,120,000</td>
+                            <td>2023-04-25</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="suspended-buyers">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Buyer ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Suspension Date</th>
+                            <th>Reason</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#BU-2003</td>
+                            <td>Michael Brown</td>
+                            <td>m.brown@email.com</td>
+                            <td>+256 752 456 123</td>
+                            <td>2023-09-05</td>
+                            <td>Payment Issues</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-success"><i class="fas fa-play"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Product Management Section -->
+        <div class="content-section" id="products">
+            <div class="section-header">
+                <h2 class="section-title">Product Management</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-products" placeholder="Search products...">
+                    </div>
+                    <button class="btn btn-primary"><i class="fas fa-plus"></i> Add Product</button>
+                    <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="all-products">All Products</div>
+                <div class="tab" data-tab="active-products">Active</div>
+                <div class="tab" data-tab="out-of-stock">Out of Stock</div>
+                <div class="tab" data-tab="suspended-products">Suspended</div>
+            </div>
+
+            <div class="tab-content active" id="all-products">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Seller</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Sales</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#PR-3001</td>
+                            <td>Smart Watch Series 5</td>
+                            <td>TechGadgets</td>
+                            <td>Electronics</td>
+                            <td>UGX 1,120,000</td>
+                            <td>45</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>248</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#PR-3002</td>
+                            <td>Wireless Headphones</td>
+                            <td>TechGadgets</td>
+                            <td>Electronics</td>
+                            <td>UGX 750,000</td>
+                            <td>32</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                            <td>189</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#PR-3003</td>
+                            <td>Designer Handbag</td>
+                            <td>FashionHub</td>
+                            <td>Fashion</td>
+                            <td>UGX 450,000</td>
+                            <td>0</td>
+                            <td><span class="status-badge status-warning">Out of Stock</span></td>
+                            <td>76</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#PR-3004</td>
+                            <td>Kitchen Blender</td>
+                            <td>HomeEssentials</td>
+                            <td>Home & Kitchen</td>
+                            <td>UGX 320,000</td>
+                            <td>18</td>
+                            <td><span class="status-badge status-suspended">Suspended</span></td>
+                            <td>42</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-success"><i class="fas fa-play"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="active-products">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Seller</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Sales</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#PR-3001</td>
+                            <td>Smart Watch Series 5</td>
+                            <td>TechGadgets</td>
+                            <td>Electronics</td>
+                            <td>UGX 1,120,000</td>
+                            <td>45</td>
+                            <td>248</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#PR-3002</td>
+                            <td>Wireless Headphones</td>
+                            <td>TechGadgets</td>
+                            <td>Electronics</td>
+                            <td>UGX 750,000</td>
+                            <td>32</td>
+                            <td>189</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="out-of-stock">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Seller</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Sales</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#PR-3003</td>
+                            <td>Designer Handbag</td>
+                            <td>FashionHub</td>
+                            <td>Fashion</td>
+                            <td>UGX 450,000</td>
+                            <td>0</td>
+                            <td>76</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="suspended-products">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Seller</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Sales</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#PR-3004</td>
+                            <td>Kitchen Blender</td>
+                            <td>HomeEssentials</td>
+                            <td>Home & Kitchen</td>
+                            <td>UGX 320,000</td>
+                            <td>18</td>
+                            <td>42</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn btn-success"><i class="fas fa-play"></i></button>
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Order Management Section -->
+        <div class="content-section" id="orders">
+            <div class="section-header">
+                <h2 class="section-title">Order Management</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-orders" placeholder="Search orders...">
+                    </div>
+                    <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="all-orders">All Orders</div>
+                <div class="tab" data-tab="pending-orders">Pending</div>
+                <div class="tab" data-tab="processing-orders">Processing</div>
+                <div class="tab" data-tab="shipped-orders">Shipped</div>
+                <div class="tab" data-tab="delivered-orders">Delivered</div>
+                <div class="tab" data-tab="cancelled-orders">Cancelled</div>
+            </div>
+
+            <div class="tab-content active" id="all-orders">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Seller</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Order Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-4001</td>
+                            <td>James Wilson</td>
+                            <td>TechGadgets</td>
+                            <td>UGX 1,870,000</td>
+                            <td><span class="status-badge status-approved">Delivered</span></td>
+                            <td>2023-10-15</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-4002</td>
+                            <td>Sarah Johnson</td>
+                            <td>FashionHub</td>
+                            <td>UGX 650,000</td>
+                            <td><span class="status-badge status-pending">Processing</span></td>
+                            <td>2023-10-16</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-4003</td>
+                            <td>Michael Brown</td>
+                            <td>HomeEssentials</td>
+                            <td>UGX 320,000</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>2023-10-17</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-4004</td>
+                            <td>Emily Davis</td>
+                            <td>SportsGear</td>
+                            <td>UGX 1,250,000</td>
+                            <td><span class="status-badge status-rejected">Cancelled</span></td>
+                            <td>2023-10-14</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="pending-orders">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Seller</th>
+                            <th>Amount</th>
+                            <th>Order Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-4003</td>
+                            <td>Michael Brown</td>
+                            <td>HomeEssentials</td>
+                            <td>UGX 320,000</td>
+                            <td>2023-10-17</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="processing-orders">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Seller</th>
+                            <th>Amount</th>
+                            <th>Order Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-4002</td>
+                            <td>Sarah Johnson</td>
+                            <td>FashionHub</td>
+                            <td>UGX 650,000</td>
+                            <td>2023-10-16</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="shipped-orders">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Seller</th>
+                            <th>Amount</th>
+                            <th>Order Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-4005</td>
+                            <td>Robert Wilson</td>
+                            <td>TechGadgets</td>
+                            <td>UGX 2,150,000</td>
+                            <td>2023-10-13</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="delivered-orders">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Seller</th>
+                            <th>Amount</th>
+                            <th>Order Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-4001</td>
+                            <td>James Wilson</td>
+                            <td>TechGadgets</td>
+                            <td>UGX 1,870,000</td>
+                            <td>2023-10-15</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="cancelled-orders">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Seller</th>
+                            <th>Amount</th>
+                            <th>Order Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-4004</td>
+                            <td>Emily Davis</td>
+                            <td>SportsGear</td>
+                            <td>UGX 1,250,000</td>
+                            <td>2023-10-14</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Payments & Transactions Section -->
+        <div class="content-section" id="payments">
+            <div class="section-header">
+                <h2 class="section-title">Payments & Transactions</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-transactions" placeholder="Search transactions...">
+                    </div>
+                    <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="all-transactions">All Transactions</div>
+                <div class="tab" data-tab="completed-transactions">Completed</div>
+                <div class="tab" data-tab="pending-transactions">Pending</div>
+                <div class="tab" data-tab="failed-transactions">Failed</div>
+            </div>
+
+            <div class="tab-content active" id="all-transactions">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TX-5001</td>
+                            <td>#ORD-4001</td>
+                            <td>James Wilson</td>
+                            <td>UGX 1,870,000</td>
+                            <td>Mobile Money</td>
+                            <td><span class="status-badge status-approved">Completed</span></td>
+                            <td>2023-10-15</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#TX-5002</td>
+                            <td>#ORD-4002</td>
+                            <td>Sarah Johnson</td>
+                            <td>UGX 650,000</td>
+                            <td>Credit Card</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>2023-10-16</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#TX-5003</td>
+                            <td>#ORD-4003</td>
+                            <td>Michael Brown</td>
+                            <td>UGX 320,000</td>
+                            <td>Bank Transfer</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>2023-10-17</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#TX-5004</td>
+                            <td>#ORD-4004</td>
+                            <td>Emily Davis</td>
+                            <td>UGX 1,250,000</td>
+                            <td>Mobile Money</td>
+                            <td><span class="status-badge status-rejected">Failed</span></td>
+                            <td>2023-10-14</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="completed-transactions">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TX-5001</td>
+                            <td>#ORD-4001</td>
+                            <td>James Wilson</td>
+                            <td>UGX 1,870,000</td>
+                            <td>Mobile Money</td>
+                            <td>2023-10-15</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="pending-transactions">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TX-5002</td>
+                            <td>#ORD-4002</td>
+                            <td>Sarah Johnson</td>
+                            <td>UGX 650,000</td>
+                            <td>Credit Card</td>
+                            <td>2023-10-16</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#TX-5003</td>
+                            <td>#ORD-4003</td>
+                            <td>Michael Brown</td>
+                            <td>UGX 320,000</td>
+                            <td>Bank Transfer</td>
+                            <td>2023-10-17</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="failed-transactions">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TX-5004</td>
+                            <td>#ORD-4004</td>
+                            <td>Emily Davis</td>
+                            <td>UGX 1,250,000</td>
+                            <td>Mobile Money</td>
+                            <td>2023-10-14</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Support Tickets Section -->
+        <div class="content-section" id="support">
+            <div class="section-header">
+                <h2 class="section-title">Support Tickets</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-tickets" placeholder="Search tickets...">
+                    </div>
+                    <button class="btn btn-primary"><i class="fas fa-plus"></i> Create Ticket</button>
+                    <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="all-tickets">All Tickets</div>
+                <div class="tab" data-tab="open-tickets">Open</div>
+                <div class="tab" data-tab="in-progress-tickets">In Progress</div>
+                <div class="tab" data-tab="resolved-tickets">Resolved</div>
+                <div class="tab" data-tab="closed-tickets">Closed</div>
+            </div>
+
+            <div class="tab-content active" id="all-tickets">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Customer</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th>Last Update</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TKT-6001</td>
+                            <td>Product not delivered</td>
+                            <td>James Wilson</td>
+                            <td><span class="status-badge status-warning">High</span></td>
+                            <td><span class="status-badge status-pending">Open</span></td>
+                            <td>2023-10-15</td>
+                            <td>2023-10-17</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#TKT-6002</td>
+                            <td>Payment issue</td>
+                            <td>Sarah Johnson</td>
+                            <td><span class="status-badge status-danger">Urgent</span></td>
+                            <td><span class="status-badge status-pending">In Progress</span></td>
+                            <td>2023-10-16</td>
+                            <td>2023-10-17</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#TKT-6003</td>
+                            <td>Account verification</td>
+                            <td>Michael Brown</td>
+                            <td><span class="status-badge status-info">Medium</span></td>
+                            <td><span class="status-badge status-approved">Resolved</span></td>
+                            <td>2023-10-10</td>
+                            <td>2023-10-12</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#TKT-6004</td>
+                            <td>Refund request</td>
+                            <td>Emily Davis</td>
+                            <td><span class="status-badge status-warning">High</span></td>
+                            <td><span class="status-badge status-suspended">Closed</span></td>
+                            <td>2023-10-05</td>
+                            <td>2023-10-08</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="open-tickets">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Customer</th>
+                            <th>Priority</th>
+                            <th>Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TKT-6001</td>
+                            <td>Product not delivered</td>
+                            <td>James Wilson</td>
+                            <td><span class="status-badge status-warning">High</span></td>
+                            <td>2023-10-15</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="in-progress-tickets">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Customer</th>
+                            <th>Priority</th>
+                            <th>Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TKT-6002</td>
+                            <td>Payment issue</td>
+                            <td>Sarah Johnson</td>
+                            <td><span class="status-badge status-danger">Urgent</span></td>
+                            <td>2023-10-16</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="resolved-tickets">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Customer</th>
+                            <th>Priority</th>
+                            <th>Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TKT-6003</td>
+                            <td>Account verification</td>
+                            <td>Michael Brown</td>
+                            <td><span class="status-badge status-info">Medium</span></td>
+                            <td>2023-10-10</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="closed-tickets">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Customer</th>
+                            <th>Priority</th>
+                            <th>Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TKT-6004</td>
+                            <td>Refund request</td>
+                            <td>Emily Davis</td>
+                            <td><span class="status-badge status-warning">High</span></td>
+                            <td>2023-10-05</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-primary"><i class="fas fa-edit"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Analytics & Reports Section -->
+        <div class="content-section" id="analytics">
+            <div class="section-header">
+                <h2 class="section-title">Analytics & Reports</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-analytics" placeholder="Search analytics...">
+                    </div>
+                    <button class="btn btn-primary"><i class="fas fa-download"></i> Generate Report</button>
+                    <button class="btn btn-secondary"><i class="fas fa-print"></i> Print</button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Total Visitors</div>
+                        <div class="stat-icon customers">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">24,589</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 15.2% from last month
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Conversion Rate</div>
+                        <div class="stat-icon orders">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">3.8%</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 0.5% from last month
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Avg. Order Value</div>
+                        <div class="stat-icon income">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">UGX 745,000</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 7.3% from last month
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Bounce Rate</div>
+                        <div class="stat-icon products">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">42.5%</div>
+                    <div class="stat-change negative">
+                        <i class="fas fa-arrow-down"></i> 2.1% from last month
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Traffic Sources</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3 class="chart-title">User Demographics</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="demographicsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Monthly Performance</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Section -->
+        <div class="content-section" id="notifications">
+            <div class="section-header">
+                <h2 class="section-title">Notifications</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-notifications" placeholder="Search notifications...">
+                    </div>
+                    <button class="btn btn-primary"><i class="fas fa-plus"></i> Create Notification</button>
+                    <button class="btn btn-secondary"><i class="fas fa-check-double"></i> Mark All as Read</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="all-notifications">All Notifications</div>
+                <div class="tab" data-tab="unread-notifications">Unread</div>
+                <div class="tab" data-tab="system-notifications">System</div>
+                <div class="tab" data-tab="user-notifications">User</div>
+            </div>
+
+            <div class="tab-content active" id="all-notifications">
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon info">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">New order #ORD-7842 placed by John Doe</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">New seller "TechGadgets" registered</div>
+                            <div class="activity-time">5 hours ago</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">Low stock alert for "Wireless Headphones Pro"</div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">Sales target achieved for this week</div>
+                            <div class="activity-time">2 days ago</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="unread-notifications">
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon info">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">New order #ORD-7842 placed by John Doe</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">New seller "TechGadgets" registered</div>
+                            <div class="activity-time">5 hours ago</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="system-notifications">
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">Low stock alert for "Wireless Headphones Pro"</div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">Sales target achieved for this week</div>
+                            <div class="activity-time">2 days ago</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="user-notifications">
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon info">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">New order #ORD-7842 placed by John Doe</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-text">New seller "TechGadgets" registered</div>
+                            <div class="activity-time">5 hours ago</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                            <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Settings Section -->
+        <div class="content-section" id="settings">
+            <div class="section-header">
+                <h2 class="section-title">System Settings</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-settings" placeholder="Search settings...">
+                    </div>
+                    <button class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button>
+                    <button class="btn btn-secondary"><i class="fas fa-undo"></i> Reset to Default</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="general-settings">General</div>
+                <div class="tab" data-tab="payment-settings">Payment</div>
+                <div class="tab" data-tab="notification-settings">Notifications</div>
+                <div class="tab" data-tab="security-settings">Security</div>
+            </div>
+
+            <div class="tab-content active" id="general-settings">
+                <div class="form-group">
+                    <label class="form-label" for="site-name">Site Name</label>
+                    <input type="text" id="site-name" class="form-control" value="FactoryPrice">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="site-url">Site URL</label>
+                    <input type="text" id="site-url" class="form-control" value="https://factoryprice.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="site-email">Admin Email</label>
+                    <input type="email" id="site-email" class="form-control" value="admin@factoryprice.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="site-currency">Default Currency</label>
+                    <select id="site-currency" class="form-select">
+                        <option value="UGX" selected>Ugandan Shilling (UGX)</option>
+                        <option value="USD">US Dollar (USD)</option>
+                        <option value="EUR">Euro (EUR)</option>
+                        <option value="GBP">British Pound (GBP)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="site-timezone">Timezone</label>
+                    <select id="site-timezone" class="form-select">
+                        <option value="Africa/Kampala" selected>Africa/Kampala</option>
+                        <option value="UTC">UTC</option>
+                        <option value="America/New_York">America/New_York</option>
+                        <option value="Europe/London">Europe/London</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="tab-content" id="payment-settings">
+                <div class="form-group">
+                    <label class="form-label" for="payment-methods">Enabled Payment Methods</label>
+                    <div>
+                        <input type="checkbox" id="mobile-money" checked>
+                        <label for="mobile-money">Mobile Money</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="credit-card" checked>
+                        <label for="credit-card">Credit Card</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="bank-transfer" checked>
+                        <label for="bank-transfer">Bank Transfer</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="cash-on-delivery">
+                        <label for="cash-on-delivery">Cash on Delivery</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="commission-rate">Default Commission Rate (%)</label>
+                    <input type="number" id="commission-rate" class="form-control" value="10" min="0" max="100" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="tax-rate">Tax Rate (%)</label>
+                    <input type="number" id="tax-rate" class="form-control" value="18" min="0" max="100" step="0.1">
+                </div>
+            </div>
+
+            <div class="tab-content" id="notification-settings">
+                <div class="form-group">
+                    <label class="form-label">Email Notifications</label>
+                    <div>
+                        <input type="checkbox" id="email-orders" checked>
+                        <label for="email-orders">New Orders</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="email-registrations" checked>
+                        <label for="email-registrations">New Registrations</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="email-support" checked>
+                        <label for="email-support">Support Tickets</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="email-payments">
+                        <label for="email-payments">Payment Issues</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Push Notifications</label>
+                    <div>
+                        <input type="checkbox" id="push-orders" checked>
+                        <label for="push-orders">New Orders</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="push-low-stock" checked>
+                        <label for="push-low-stock">Low Stock Alerts</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="push-system">
+                        <label for="push-system">System Updates</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="security-settings">
+                <div class="form-group">
+                    <label class="form-label" for="session-timeout">Session Timeout (minutes)</label>
+                    <input type="number" id="session-timeout" class="form-control" value="30" min="5" max="1440">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-attempts">Max Login Attempts</label>
+                    <input type="number" id="login-attempts" class="form-control" value="5" min="1" max="10">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password-expiry">Password Expiry (days)</label>
+                    <input type="number" id="password-expiry" class="form-control" value="90" min="30" max="365">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Two-Factor Authentication</label>
+                    <div>
+                        <input type="checkbox" id="2fa-admin" checked>
+                        <label for="2fa-admin">For Admin Users</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="2fa-sellers">
+                        <label for="2fa-sellers">For Sellers</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Management Section -->
+        <div class="content-section" id="admin">
+            <div class="section-header">
+                <h2 class="section-title">Admin Management</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-admins" placeholder="Search admins...">
+                    </div>
+                    <button class="btn btn-primary" id="add-admin-btn"><i class="fas fa-plus"></i> Add Admin</button>
+                    <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="all-admins">All Admins</div>
+                <div class="tab" data-tab="active-admins">Active</div>
+                <div class="tab" data-tab="suspended-admins">Suspended</div>
+            </div>
+
+            <div class="tab-content active" id="all-admins">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Admin ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 20px;">
+                                Loading admins...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="active-admins">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Admin ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 20px;">
+                                Loading active admins...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="suspended-admins">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Admin ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 20px;">
+                                Loading suspended admins...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Logs & Security Section -->
+        <div class="content-section" id="logs">
+            <div class="section-header">
+                <h2 class="section-title">Logs & Security</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-logs" placeholder="Search logs...">
+                    </div>
+                    <button class="btn btn-secondary"><i class="fas fa-download"></i> Export Logs</button>
+                    <button class="btn btn-danger"><i class="fas fa-trash"></i> Clear Logs</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="activity-logs">Activity Logs</div>
+                <div class="tab" data-tab="security-logs">Security Logs</div>
+                <div class="tab" data-tab="error-logs">Error Logs</div>
+            </div>
+
+            <div class="tab-content active" id="activity-logs">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>User</th>
+                            <th>Action</th>
+                            <th>Details</th>
+                            <th>IP Address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2023-10-17 14:30:15</td>
+                            <td>Super Admin</td>
+                            <td>Login</td>
+                            <td>User logged in successfully</td>
+                            <td>192.168.1.100</td>
+                        </tr>
+                        <tr>
+                            <td>2023-10-17 14:25:42</td>
+                            <td>John Manager</td>
+                            <td>Order Update</td>
+                            <td>Updated order #ORD-4002 status to Processing</td>
+                            <td>192.168.1.101</td>
+                        </tr>
+                        <tr>
+                            <td>2023-10-17 13:45:18</td>
+                            <td>Sarah Support</td>
+                            <td>Ticket Response</td>
+                            <td>Responded to ticket #TKT-6002</td>
+                            <td>192.168.1.102</td>
+                        </tr>
+                        <tr>
+                            <td>2023-10-17 12:15:33</td>
+                            <td>Super Admin</td>
+                            <td>Seller Approval</td>
+                            <td>Approved seller #SE-1003</td>
+                            <td>192.168.1.100</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="security-logs">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Event Type</th>
+                            <th>User</th>
+                            <th>Details</th>
+                            <th>IP Address</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2023-10-17 14:30:15</td>
+                            <td>Login Success</td>
+                            <td>Super Admin</td>
+                            <td>User logged in successfully</td>
+                            <td>192.168.1.100</td>
+                            <td><span class="status-badge status-approved">Success</span></td>
+                        </tr>
+                        <tr>
+                            <td>2023-10-17 14:28:05</td>
+                            <td>Failed Login</td>
+                            <td>Unknown</td>
+                            <td>Failed login attempt for user 'admin'</td>
+                            <td>192.168.1.105</td>
+                            <td><span class="status-badge status-rejected">Failed</span></td>
+                        </tr>
+                        <tr>
+                            <td>2023-10-17 13:15:22</td>
+                            <td>Password Change</td>
+                            <td>John Manager</td>
+                            <td>User changed password</td>
+                            <td>192.168.1.101</td>
+                            <td><span class="status-badge status-approved">Success</span></td>
+                        </tr>
+                        <tr>
+                            <td>2023-10-17 11:45:10</td>
+                            <td>Permission Denied</td>
+                            <td>Sarah Support</td>
+                            <td>User attempted to access restricted area</td>
+                            <td>192.168.1.102</td>
+                            <td><span class="status-badge status-rejected">Denied</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="error-logs">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Error Type</th>
+                            <th>Message</th>
+                            <th>File</th>
+                            <th>Line</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2023-10-17 14:25:42</td>
+                            <td>Database Error</td>
+                            <td>Connection timeout</td>
+                            <td>Database.php</td>
+                            <td>145</td>
+                        </tr>
+                        <tr>
+                            <td>2023-10-17 13:45:18</td>
+                            <td>PHP Warning</td>
+                            <td>Undefined variable: user</td>
+                            <td>UserController.php</td>
+                            <td>78</td>
+                        </tr>
+                        <tr>
+                            <td>2023-10-17 12:15:33</td>
+                            <td>API Error</td>
+                            <td>Payment gateway timeout</td>
+                            <td>PaymentService.php</td>
+                            <td>203</td>
+                        </tr>
+                        <tr>
+                            <td>2023-10-17 11:30:15</td>
+                            <td>JavaScript Error</td>
+                            <td>Cannot read property 'length' of null</td>
+                            <td>dashboard.js</td>
+                            <td>45</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Feedback & Ratings Section -->
+        <div class="content-section" id="feedback">
+            <div class="section-header">
+                <h2 class="section-title">Feedback & Ratings</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-feedback" placeholder="Search feedback...">
+                    </div>
+                    <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="all-feedback">All Feedback</div>
+                <div class="tab" data-tab="product-reviews">Product Reviews</div>
+                <div class="tab" data-tab="seller-reviews">Seller Reviews</div>
+                <div class="tab" data-tab="platform-feedback">Platform Feedback</div>
+            </div>
+
+            <div class="tab-content active" id="all-feedback">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>User</th>
+                            <th>Rating</th>
+                            <th>Comment</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#FB-8001</td>
+                            <td>Product Review</td>
+                            <td>James Wilson</td>
+                            <td>
+                                <div style="color: var(--accent-color);">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </td>
+                            <td>Excellent product, fast delivery!</td>
+                            <td>2023-10-15</td>
+                            <td><span class="status-badge status-approved">Published</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#FB-8002</td>
+                            <td>Seller Review</td>
+                            <td>Sarah Johnson</td>
+                            <td>
+                                <div style="color: var(--accent-color);">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </td>
+                            <td>Good seller, but slow response time.</td>
+                            <td>2023-10-16</td>
+                            <td><span class="status-badge status-approved">Published</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#FB-8003</td>
+                            <td>Platform Feedback</td>
+                            <td>Michael Brown</td>
+                            <td>
+                                <div style="color: var(--accent-color);">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </td>
+                            <td>App needs improvement in navigation.</td>
+                            <td>2023-10-17</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-success"><i class="fas fa-check"></i></button>
+                                    <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="product-reviews">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>User</th>
+                            <th>Rating</th>
+                            <th>Comment</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#FB-8001</td>
+                            <td>Smart Watch Series 5</td>
+                            <td>James Wilson</td>
+                            <td>
+                                <div style="color: var(--accent-color);">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </td>
+                            <td>Excellent product, fast delivery!</td>
+                            <td>2023-10-15</td>
+                            <td><span class="status-badge status-approved">Published</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="seller-reviews">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Seller</th>
+                            <th>User</th>
+                            <th>Rating</th>
+                            <th>Comment</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#FB-8002</td>
+                            <td>TechGadgets</td>
+                            <td>Sarah Johnson</td>
+                            <td>
+                                <div style="color: var(--accent-color);">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </td>
+                            <td>Good seller, but slow response time.</td>
+                            <td>2023-10-16</td>
+                            <td><span class="status-badge status-approved">Published</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-warning"><i class="fas fa-pause"></i></button>
+                                    <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="platform-feedback">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Rating</th>
+                            <th>Comment</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#FB-8003</td>
+                            <td>Michael Brown</td>
+                            <td>
+                                <div style="color: var(--accent-color);">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </td>
+                            <td>App needs improvement in navigation.</td>
+                            <td>2023-10-17</td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-info"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn btn-success"><i class="fas fa-check"></i></button>
+                                    <button class="action-btn btn-danger"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Commission Management Section -->
+        <div class="content-section" id="commission">
+            <div class="section-header">
+                <h2 class="section-title">Commission Management</h2>
+                <div class="section-actions">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-commission" placeholder="Search commission...">
+                    </div>
+                    <button class="btn btn-primary"><i class="fas fa-cog"></i> Update Rates</button>
+                    <button class="btn btn-secondary"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="commission-rates">Commission Rates</div>
+                <div class="tab" data-tab="commission-history">Commission History</div>
+                <div class="tab" data-tab="pending-payouts">Pending Payouts</div>
+                <div class="tab" data-tab="completed-payouts">Completed Payouts</div>
+            </div>
+
+            <div class="tab-content active" id="commission-rates">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Current Rate</th>
+                            <th>New Rate</th>
+                            <th>Effective Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Electronics</td>
+                            <td>10%</td>
+                            <td>
+                                <input type="number" class="form-control" value="10" min="0" max="100" step="0.1" style="width: 80px;">
+                            </td>
+                            <td>2023-11-01</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success"><i class="fas fa-save"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Fashion</td>
+                            <td>12%</td>
+                            <td>
+                                <input type="number" class="form-control" value="12" min="0" max="100" step="0.1" style="width: 80px;">
+                            </td>
+                            <td>2023-11-01</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success"><i class="fas fa-save"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Home & Garden</td>
+                            <td>8%</td>
+                            <td>
+                                <input type="number" class="form-control" value="8" min="0" max="100" step="0.1" style="width: 80px;">
+                            </td>
+                            <td>2023-11-01</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success"><i class="fas fa-save"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Beauty</td>
+                            <td>15%</td>
+                            <td>
+                                <input type="number" class="form-control" value="15" min="0" max="100" step="0.1" style="width: 80px;">
+                            </td>
+                            <td>2023-11-01</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success"><i class="fas fa-save"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="commission-history">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Seller</th>
+                            <th>Order ID</th>
+                            <th>Sale Amount</th>
+                            <th>Commission Rate</th>
+                            <th>Commission Amount</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#CM-9001</td>
+                            <td>TechGadgets</td>
+                            <td>#ORD-4001</td>
+                            <td>UGX 1,870,000</td>
+                            <td>10%</td>
+                            <td>UGX 187,000</td>
+                            <td>2023-10-15</td>
+                        </tr>
+                        <tr>
+                            <td>#CM-9002</td>
+                            <td>FashionHub</td>
+                            <td>#ORD-4002</td>
+                            <td>UGX 650,000</td>
+                            <td>12%</td>
+                            <td>UGX 78,000</td>
+                            <td>2023-10-16</td>
+                        </tr>
+                        <tr>
+                            <td>#CM-9003</td>
+                            <td>HomeEssentials</td>
+                            <td>#ORD-4003</td>
+                            <td>UGX 320,000</td>
+                            <td>8%</td>
+                            <td>UGX 25,600</td>
+                            <td>2023-10-17</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="pending-payouts">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Payout ID</th>
+                            <th>Seller</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                            <th>Request Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#PO-10001</td>
+                            <td>TechGadgets</td>
+                            <td>UGX 1,245,000</td>
+                            <td>Bank Transfer</td>
+                            <td>2023-10-15</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success"><i class="fas fa-check"></i> Process</button>
+                                    <button class="action-btn btn-danger"><i class="fas fa-times"></i> Reject</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#PO-10002</td>
+                            <td>FashionHub</td>
+                            <td>UGX 845,000</td>
+                            <td>Mobile Money</td>
+                            <td>2023-10-16</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="action-btn btn-success"><i class="fas fa-check"></i> Process</button>
+                                    <button class="action-btn btn-danger"><i class="fas fa-times"></i> Reject</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tab-content" id="completed-payouts">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Payout ID</th>
+                            <th>Seller</th>
+                            <th>Amount</td>
+                            <th>Payment Method</th>
+                            <th>Processed Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#PO-10000</td>
+                            <td>SportsGear</td>
+                            <td>UGX 560,000</td>
+                            <td>Bank Transfer</td>
+                            <td>2023-10-10</td>
+                            <td><span class="status-badge status-approved">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#PO-9999</td>
+                            <td>BeautyBoutique</td>
+                            <td>UGX 320,000</td>
+                            <td>Mobile Money</td>
+                            <td>2023-10-05</td>
+                            <td><span class="status-badge status-approved">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Logout Section -->
+        <div class="content-section" id="logout">
+            <div class="section-header">
+                <h2 class="section-title">Logout</h2>
+            </div>
+            <div class="confirmation-dialog">
+                <h3 class="modal-title">Confirm Logout</h3>
+                <p class="confirmation-text">Are you sure you want to logout from the Super Admin Dashboard?</p>
+                <div class="confirmation-buttons">
+                    <button class="btn btn-danger" id="confirm-logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                    <button class="btn btn-secondary" id="cancel-logout-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <p id="footer-paragraph">from brainstack developers</p>
+    </div>
+
+    <!-- Add Seller Modal -->
+    <div class="modal" id="add-seller-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Seller</h3>
+                <button class="modal-close" id="close-seller-modal">&times;</button>
+            </div>
+            <form id="add-seller-form">
+                <div class="form-group">
+                    <label class="form-label" for="store-name">Store Name</label>
+                    <input type="text" id="store-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="owner-name">Owner Name</label>
+                    <input type="text" id="owner-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="phone">Phone</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="category">Category</label>
+                    <select id="category" class="form-select" required>
+                        <option value="">Select Category</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="fashion">Fashion</option>
+                        <option value="home">Home & Garden</option>
+                        <option value="beauty">Beauty</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="commission">Commission Rate (%)</label>
+                    <input type="number" id="commission" class="form-control" min="0" max="100" step="0.1" value="10" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Add Seller</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-seller-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Document Viewer Modal -->
+    <div class="modal" id="document-viewer-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Seller Documents</h3>
+                <button class="modal-close" id="close-document-modal">&times;</button>
+            </div>
+            <div class="document-viewer">
+                <h4 class="document-title">Business Registration Certificate</h4>
+                <div class="document-content">
+                    BUSINESS REGISTRATION CERTIFICATE
+
+                    Certificate No: BR-2023-78452
+                    Date of Issue: October 5, 2023
+                    Valid Until: October 5, 2024
+
+                    Business Name: HomeEssentials
+                    Business Type: Limited Liability Company
+                    Registration Number: 2023/78452/07
+                    Business Address: Plot 45, Industrial Area, Kampala, Uganda
+                    Owner: Michael Brown
+                    ID Number: CM784512345
+
+                    This certifies that the above-named business is duly registered
+                    in accordance with the laws of Uganda.
+
+                    Registrar of Companies
+                    Uganda Registration Services Bureau
+                </div>
+            </div>
+            <div class="document-viewer">
+                <h4 class="document-title">Tax Identification Certificate</h4>
+                <div class="document-content">
+                    TAX IDENTIFICATION NUMBER CERTIFICATE
+
+                    TIN: 101-784-512
+                    Date of Registration: October 5, 2023
+
+                    Business Name: HomeEssentials
+                    Business Address: Plot 45, Industrial Area, Kampala, Uganda
+                    Owner: Michael Brown
+
+                    This is to certify that the above-named business has been
+                    registered with the Uganda Revenue Authority for tax purposes.
+
+                    Commissioner General
+                    Uganda Revenue Authority
+                </div>
+            </div>
+            <div class="form-group">
+                <button type="button" class="btn btn-secondary" id="close-document-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create New Admin Modal -->
+    <div class="modal" id="create-admin-modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Admin Account</h3>
+                <button class="modal-close" id="close-admin-modal">&times;</button>
+            </div>
+            <form id="create-admin-form">
+                <!-- Section 1: Basic Information -->
+                <div class="form-section">
+                    <h4 class="section-title">Basic Information</h4>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="admin-fullname">
+                            <i class="fas fa-user"></i> Full Name *
+                        </label>
+                        <input type="text" id="admin-fullname" class="form-control" placeholder="Enter full name" required>
+                        <div class="error-message" id="fullname-error">Full name is required</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="admin-email">
+                            <i class="fas fa-envelope"></i> Email Address *
+                        </label>
+                        <input type="email" id="admin-email" class="form-control" placeholder="Enter admin's email" required>
+                        <div class="error-message" id="email-error">Email is required</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="admin-phone">
+                            <i class="fas fa-phone"></i> Phone Number
+                        </label>
+                        <input type="tel" id="admin-phone" class="form-control" placeholder="+256 700 123456">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="admin-department">
+                            <i class="fas fa-building"></i> Department (Optional)
+                        </label>
+                        <input type="text" id="admin-department" class="form-control" placeholder="e.g., Finance, Operations">
+                    </div>
+                </div>
+                
+                <!-- Section 2: Admin Role & Permissions -->
+                <div class="form-section">
+                    <h4 class="section-title">Admin Role & Permissions</h4>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="admin-role">Admin Role *</label>
+                        <select id="admin-role" class="form-select" required>
+                            <option value="">Select a role</option>
+                            <option value="finance_admin">Finance Admin</option>
+                            <option value="product_admin">Product Admin</option>
+                            <option value="support_admin">Support Admin</option>
+                        </select>
+                        <div class="error-message" id="role-error">Select a role</div>
+                    </div>
+                </div>
+                
+                <!-- Section 3: Status & Access Settings -->
+                <div class="form-section">
+                    <h4 class="section-title">Access Settings</h4>
+                    
+
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="auto-generate-password" checked>
+                            Auto-generate secure password
+                        </label>
+                        <div id="generated-password-display" style="display: none; margin-top: 8px; padding: 8px; background: #f8f9fa; border-radius: 4px; font-family: monospace; font-size: 12px; color: #333;"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="send-credentials" checked>
+                            Send welcome email with password setup link
+                        </label>
+                        <div id="email-preview" style="margin-top: 8px; font-size: 12px; color: #666;">
+                            The admin will receive a secure link to set their password and activate their account.
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 1rem; background: var(--card-bg); border-radius: 8px; border-left: 4px solid var(--info-color);">
+                        <h5 style="margin-bottom: 0.5rem; color: var(--info-color);">Security Process:</h5>
+                        <ul style="font-size: 0.9rem; color: var(--text-secondary); margin-left: 1rem;">
+                            <li>Admin status will be "Pending Verification" until they complete setup</li>
+                            <li>They must set their own password via secure email link</li>
+                            <li>Account activates only after first successful login</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="create-admin-submit">
+                        <i class="fas fa-user-plus"></i> Create Admin Account
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="cancel-admin-creation">Cancel</button>
+                </div>
+            </form>
+            
+            <!-- Success Message -->
+            <div id="admin-success-message" style="display: none; padding: 20px; background: #d4edda; border: 1px solid #c3e6cb; border-radius: 4px; color: #155724; margin-top: 20px;">
+                <h4><i class="fas fa-check-circle"></i> Admin account successfully created!</h4>
+                <p>Login details have been sent to the admin's email.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content">
+            <div class="confirmation-dialog">
+                <h3 class="modal-title" id="confirmation-title">Confirm Action</h3>
+                <p class="confirmation-text" id="confirmation-text">Are you sure you want to perform this action?</p>
+                <div class="confirmation-buttons">
+                    <button class="btn btn-primary" id="confirm-action-btn">Confirm</button>
+                    <button class="btn btn-secondary" id="cancel-action-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<script  src="superadmin.js"></script>
+<script  src="admin-list.js"></script>
+<script  src="admin-management.js"></script>
+<script  src="dashboard-enhanced.js"></script>
+</body>
+</html>

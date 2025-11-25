@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy - FactoryPrice</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-bg: #121212;
+        --secondary-bg: #1e1e1e;
+        --card-bg: #2d2d2d;
+        --text-primary: #ffffff;
+        --text-secondary: #b0b0b0;
+        --accent-color: #ffd700;
+        --accent-secondary: #ffed4e;
+        --success-color: #4caf50;
+        --danger-color: #f44336;
+        --border-radius: 8px;
+        --transition: all 0.3s ease;
+      }
+
+      .light-theme {
+        --primary-bg: #f5f5f5;
+        --secondary-bg: #ffffff;
+        --card-bg: #f9f9f9;
+        --text-primary: #333333;
+        --text-secondary: #666666;
+        --accent-color: #d4af37;
+        --accent-secondary: #b8941f;
+        --success-color: #388e3c;
+        --danger-color: #d32f2f;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--primary-bg);
+        color: var(--text-primary);
+        transition: var(--transition);
+        min-height: 100vh;
+        line-height: 1.6;
+        padding-bottom: 70px; /* Space for mobile footer */
+      }
+
+      /* Header Styles */
+      header {
+        background-color: var(--secondary-bg);
+        padding: 1rem 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: var(--transition);
+      }
+
+      .logo {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        transition: var(--transition);
+      }
+
+      .logo img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        margin-right: 0.5rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-primary);
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent-color);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--accent-color);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Header Icons with Text */
+      .nav-icons {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .icon-with-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text-primary);
+        transition: var(--transition);
+        min-width: 60px;
+      }
+
+      .icon-with-text:hover {
+        color: var(--accent-color);
+      }
+
+      .icon-with-text i {
+        font-size: 1.3rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .icon-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .theme-toggle {
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
+        font-size: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .theme-toggle:hover {
+        color: var(--accent-color);
+      }
+
+      .theme-label {
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        display: none;
+      }
+
+      .overlay.active {
+        display: block;
+      }
+
+      /* Privacy Policy Page Styles */
+      .privacy-page {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 2rem 0;
+        background: linear-gradient(
+          135deg,
+          var(--secondary-bg),
+          var(--card-bg)
+        );
+        border-radius: var(--border-radius);
+      }
+
+      .page-title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+      }
+
+      .page-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .last-updated {
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        font-style: italic;
+      }
+
+      /* Table of Contents */
+      .toc-container {
+        background-color: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        margin-bottom: 3rem;
+        position: sticky;
+        top: 100px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .toc-title {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .toc-title i {
+        color: var(--accent-color);
+      }
+
+      .toc-list {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 0.8rem;
+      }
+
+      .toc-item {
+        margin-bottom: 0.5rem;
+      }
+
+      .toc-link {
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0;
+      }
+
+      .toc-link:hover {
+        color: var(--accent-color);
+        padding-left: 5px;
+      }
+
+      .toc-link i {
+        font-size: 0.8rem;
+        color: var(--accent-color);
+      }
+
+      /* Policy Sections */
+      .policy-section {
+        margin-bottom: 3rem;
+        scroll-margin-top: 100px;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--text-secondary);
+      }
+
+      .section-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-color),
+          var(--accent-secondary)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #121212;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+      }
+
+      .section-content {
+        background-color: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .section-content p {
+        margin-bottom: 1.5rem;
+      }
+
+      .section-content ul,
+      .section-content ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .section-content li {
+        margin-bottom: 0.8rem;
+      }
+
+      .highlight-box {
+        background-color: var(--card-bg);
+        border-left: 4px solid var(--accent-color);
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        border-radius: 0 var(--border-radius) var(--border-radius) 0;
+      }
+
+      .info-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.5rem 0;
+      }
+
+      .info-table th,
+      .info-table td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--text-secondary);
+      }
+
+      .info-table th {
+        background-color: var(--card-bg);
+        font-weight: 600;
+      }
+
+      .info-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      /* Contact Section */
+      .contact-section {
+        background: linear-gradient(
+          135deg,
+          var(--secondary-bg),
+          var(--card-bg)
+        );
+        border-radius: var(--border-radius);
+        padding: 3rem 2rem;
+        text-align: center;
+        margin-top: 3rem;
+      }
+
+      .contact-title {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .contact-desc {
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .contact-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .contact-option {
+        background-color: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        transition: var(--transition);
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+
+      .contact-option:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border-color: var(--accent-color);
+      }
+
+      .contact-icon {
+        font-size: 2.5rem;
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+      }
+
+      .contact-method {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .contact-detail {
+        color: var(--text-secondary);
+      }
+
+      /* WhatsApp Floating Button */
+      .whatsapp-float {
+        position: fixed;
+        width: 60px;
+        height: 60px;
+        bottom: 40px;
+        right: 40px;
+        background-color: #25d366;
+        color: #fff;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 30px;
+        box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.3);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+        animation: pulse 2s infinite;
+      }
+
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        background-color: #128c7e;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+        }
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--secondary-bg);
+        padding: 3rem 2rem;
+        margin-top: 3rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .footer-column h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.8rem;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-color);
+        padding-left: 5px;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .social-icons a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--card-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-primary);
+        transition: var(--transition);
+      }
+
+      .social-icons a:hover {
+        background-color: var(--accent-color);
+        color: #121212;
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--text-secondary);
+        color: var(--text-secondary);
+      }
+
+      /* Mobile Footer */
+      .mobile-footer {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--secondary-bg);
+        border-top: 1px solid var(--text-secondary);
+        z-index: 1000;
+        padding: 0.5rem 0;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .mobile-nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+
+      .mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text-primary);
+        transition: var(--transition);
+        flex: 1;
+        padding: 0.5rem 0;
+      }
+
+      .mobile-nav-item.active,
+      .mobile-nav-item:hover {
+        color: var(--accent-color);
+      }
+
+      .mobile-nav-icon {
+        font-size: 1.2rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .mobile-nav-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--accent-color);
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 992px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        .toc-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        header {
+          padding: 1rem;
+        }
+
+        .privacy-page {
+          padding: 1rem;
+        }
+
+        .page-title {
+          font-size: 2rem;
+        }
+
+        .section-header {
+          flex-direction: column;
+          text-align: center;
+          gap: 0.5rem;
+        }
+
+        .contact-options {
+          grid-template-columns: 1fr;
+        }
+
+        .whatsapp-float {
+          width: 50px;
+          height: 50px;
+          bottom: 70px; /* Adjusted for mobile footer */
+          right: 20px;
+          font-size: 25px;
+        }
+
+        /* Show mobile footer on small screens */
+        .mobile-footer {
+          display: block;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .logo span {
+          display: block;
+          font-size: 15px;
+        }
+
+        .logo i {
+          margin-right: 0;
+          font-size: 2rem;
+        }
+
+        .icon-label {
+          display: none;
+        }
+
+        .theme-label {
+          display: none;
+        }
+
+        .section-title {
+          font-size: 1.5rem;
+        }
+        .toc-container {
+          display: none;
+        }
+
+        .whatsapp-float {
+          width: 40px;
+          height: 40px;
+          bottom: 70px; /* Adjusted for mobile footer */
+          right: 8px;
+          font-size: 25px;
+        }
+      }
+
+      /* Back to Top Button Styles */
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background-color: #ba1568;
+        color: #f9f5f5;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+      }
+
+      .back-to-top.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .back-to-top:hover {
+        background-color: #f02f69;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .back-to-top:active {
+        transform: translateY(-1px);
+      }
+
+      .back-to-top i {
+        font-size: 1.5rem;
+      }
+
+      /* Responsive adjustments for back to top button */
+
+      @media (max-width: 1200px) {
+        .back-to-top {
+          bottom: 90px;
+          right: 20px;
+          width: 49px;
+          height: 49px;
+        }
+      }
+      @media (max-width: 768px) {
+        .back-to-top {
+          bottom: 80px; /* Adjusted for mobile footer */
+          right: 20px;
+          width: 45px;
+          height: 45px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .back-to-top {
+          bottom: 120px; /* Adjusted for mobile footer */
+          right: 15px;
+          width: 30px;
+          height: 30px;
+        }
+
+        .back-to-top i {
+          font-size: 1rem;
+        }
+      }
+    </style>
+    <script src="assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <a href="index.html" class="logo" style="text-decoration: none">
+        <img src="assets/images/finallogo.png" alt="application logo" />
+        <span>FactoryPrice</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="offer-promotion.html">Deals</a>
+      </nav>
+
+      <div class="nav-icons">
+        <div
+          class="theme-toggle theme-switch-ready"
+          id="theme-toggle"
+          data-theme-class="light-theme"
+          role="switch"
+          tabindex="0"
+          aria-checked="false"
+        >
+          <i class="theme-toggle__icon" aria-hidden="true"></i>
+          <label class="theme-switch">
+            <input type="checkbox" aria-label="Toggle theme" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-label">Theme</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Privacy Policy Page Content -->
+    <div class="privacy-page">
+      <div class="page-header">
+        <h1 class="page-title">Privacy Policy</h1>
+        <p class="page-subtitle">
+          Your privacy is important to us. This policy explains how we collect,
+          use, and protect your personal information.
+        </p>
+        <div class="last-updated">Last updated: September 29, 2025</div>
+      </div>
+
+      <!-- Table of Contents -->
+      <div class="toc-container">
+        <h2 class="toc-title">
+          <i class="fas fa-list-ul"></i> Table of Contents
+        </h2>
+        <ul class="toc-list">
+          <li class="toc-item">
+            <a href="#info-we-collect" class="toc-link"
+              ><i class="fas fa-chevron-right"></i> Information We Collect</a
+            >
+          </li>
+          <li class="toc-item">
+            <a href="#how-we-use-info" class="toc-link"
+              ><i class="fas fa-chevron-right"></i> How We Use Your
+              Information</a
+            >
+          </li>
+          <li class="toc-item">
+            <a href="#info-sharing" class="toc-link"
+              ><i class="fas fa-chevron-right"></i> Information Sharing</a
+            >
+          </li>
+          <li class="toc-item">
+            <a href="#cookies" class="toc-link"
+              ><i class="fas fa-chevron-right"></i> Cookies & Tracking</a
+            >
+          </li>
+          <li class="toc-item">
+            <a href="#data-security" class="toc-link"
+              ><i class="fas fa-chevron-right"></i> Data Security</a
+            >
+          </li>
+          <li class="toc-item">
+            <a href="#your-rights" class="toc-link"
+              ><i class="fas fa-chevron-right"></i> Your Rights</a
+            >
+          </li>
+          <li class="toc-item">
+            <a href="#children-privacy" class="toc-link"
+              ><i class="fas fa-chevron-right"></i> Children's Privacy</a
+            >
+          </li>
+          <li class="toc-item">
+            <a href="#policy-changes" class="toc-link"
+              ><i class="fas fa-chevron-right"></i> Policy Changes</a
+            >
+          </li>
+          <li class="toc-item">
+            <a href="#contact-us" class="toc-link"
+              ><i class="fas fa-chevron-right"></i> Contact Us</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <!-- Information We Collect -->
+      <section id="info-we-collect" class="policy-section">
+        <div class="section-header">
+          <div class="section-icon">
+            <i class="fas fa-database"></i>
+          </div>
+          <h2 class="section-title">Information We Collect</h2>
+        </div>
+        <div class="section-content">
+          <p>
+            We collect information to provide better services to our users. The
+            types of information we collect include:
+          </p>
+
+          <h3>Personal Information</h3>
+          <p>When you create an account or make a purchase, we may collect:</p>
+          <ul>
+            <li>Name, email address, and contact information</li>
+            <li>Billing and shipping addresses</li>
+            <li>
+              Payment information (processed securely by our payment partners)
+            </li>
+            <li>Account credentials</li>
+          </ul>
+
+          <h3>Automatically Collected Information</h3>
+          <p>
+            When you use our services, we automatically collect certain
+            information, including:
+          </p>
+          <ul>
+            <li>
+              Device information (IP address, browser type, operating system)
+            </li>
+            <li>Usage data (pages visited, features used, time spent)</li>
+            <li>Location information (general location based on IP address)</li>
+          </ul>
+
+          <div class="highlight-box">
+            <p>
+              <strong>Note:</strong> We do not sell your personal information to
+              third parties. Your data is used solely to enhance your shopping
+              experience and provide our services.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How We Use Your Information -->
+      <section id="how-we-use-info" class="policy-section">
+        <div class="section-header">
+          <div class="section-icon">
+            <i class="fas fa-cogs"></i>
+          </div>
+          <h2 class="section-title">How We Use Your Information</h2>
+        </div>
+        <div class="section-content">
+          <p>
+            We use the information we collect for various purposes, including:
+          </p>
+
+          <table class="info-table">
+            <tr>
+              <th>Purpose</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>Order Processing</td>
+              <td>
+                To process and fulfill your orders, send order confirmations,
+                and provide customer support.
+              </td>
+            </tr>
+            <tr>
+              <td>Personalization</td>
+              <td>
+                To personalize your shopping experience and show you relevant
+                products and offers.
+              </td>
+            </tr>
+            <tr>
+              <td>Communication</td>
+              <td>
+                To send you important updates, marketing communications (with
+                your consent), and respond to your inquiries.
+              </td>
+            </tr>
+            <tr>
+              <td>Improvement</td>
+              <td>
+                To analyze how our services are used and improve our platform,
+                products, and user experience.
+              </td>
+            </tr>
+            <tr>
+              <td>Security</td>
+              <td>
+                To detect, prevent, and address technical issues, fraud, or
+                other malicious activity.
+              </td>
+            </tr>
+          </table>
+
+          <p>
+            We process your personal information based on legitimate business
+            interests, your consent, and/or to comply with legal obligations.
+          </p>
+        </div>
+      </section>
+
+      <!-- Information Sharing -->
+      <section id="info-sharing" class="policy-section">
+        <div class="section-header">
+          <div class="section-icon">
+            <i class="fas fa-share-alt"></i>
+          </div>
+          <h2 class="section-title">Information Sharing</h2>
+        </div>
+        <div class="section-content">
+          <p>We may share your information in the following circumstances:</p>
+
+          <h3>Service Providers</h3>
+          <p>
+            We work with third-party service providers who help us operate our
+            business, such as:
+          </p>
+          <ul>
+            <li>Payment processors to handle transactions</li>
+            <li>Shipping carriers to deliver your orders</li>
+            <li>Analytics providers to understand how our services are used</li>
+            <li>Marketing platforms to send you relevant offers</li>
+          </ul>
+
+          <h3>Legal Requirements</h3>
+          <p>
+            We may disclose your information if required to do so by law or in
+            response to valid requests by public authorities.
+          </p>
+
+          <h3>Business Transfers</h3>
+          <p>
+            In the event of a merger, acquisition, or sale of all or a portion
+            of our assets, your information may be transferred as part of that
+            transaction.
+          </p>
+
+          <div class="highlight-box">
+            <p>
+              <strong>Important:</strong> We require all third parties to
+              respect the security of your personal data and to treat it in
+              accordance with the law. We do not allow our third-party service
+              providers to use your personal data for their own purposes.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cookies & Tracking -->
+      <section id="cookies" class="policy-section">
+        <div class="section-header">
+          <div class="section-icon">
+            <i class="fas fa-cookie-bite"></i>
+          </div>
+          <h2 class="section-title">Cookies & Tracking Technologies</h2>
+        </div>
+        <div class="section-content">
+          <p>
+            We use cookies and similar tracking technologies to track activity
+            on our service and hold certain information.
+          </p>
+
+          <h3>Types of Cookies We Use</h3>
+          <ul>
+            <li>
+              <strong>Essential Cookies:</strong> Necessary for the website to
+              function properly
+            </li>
+            <li>
+              <strong>Performance Cookies:</strong> Help us understand how
+              visitors interact with our website
+            </li>
+            <li>
+              <strong>Functionality Cookies:</strong> Enable enhanced
+              functionality and personalization
+            </li>
+            <li>
+              <strong>Targeting Cookies:</strong> Used to deliver advertisements
+              relevant to you
+            </li>
+          </ul>
+
+          <h3>Managing Cookies</h3>
+          <p>
+            You can instruct your browser to refuse all cookies or to indicate
+            when a cookie is being sent. However, if you do not accept cookies,
+            you may not be able to use some portions of our service.
+          </p>
+
+          <p>
+            For more detailed information about the cookies we use and your
+            choices regarding cookies, please visit our
+            <a href="cookies.html" style="color: var(--accent-color)"
+              >Cookie Policy</a
+            >.
+          </p>
+        </div>
+      </section>
+
+      <!-- Data Security -->
+      <section id="data-security" class="policy-section">
+        <div class="section-header">
+          <div class="section-icon">
+            <i class="fas fa-lock"></i>
+          </div>
+          <h2 class="section-title">Data Security</h2>
+        </div>
+        <div class="section-content">
+          <p>
+            The security of your data is important to us, and we implement
+            appropriate technical and organizational measures to protect it.
+          </p>
+
+          <h3>Our Security Measures</h3>
+          <ul>
+            <li>Encryption of sensitive data in transit and at rest</li>
+            <li>Regular security assessments and vulnerability testing</li>
+            <li>Access controls to limit who can view your information</li>
+            <li>Secure data storage with reputable cloud providers</li>
+          </ul>
+
+          <p>
+            While we strive to use commercially acceptable means to protect your
+            personal information, we cannot guarantee its absolute security. No
+            method of transmission over the Internet or method of electronic
+            storage is 100% secure.
+          </p>
+
+          <div class="highlight-box">
+            <p>
+              <strong>Your Role:</strong> You play an important role in keeping
+              your personal information secure. Please use a strong password for
+              your account and do not share your login credentials with others.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Your Rights -->
+      <section id="your-rights" class="policy-section">
+        <div class="section-header">
+          <div class="section-icon">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <h2 class="section-title">Your Rights</h2>
+        </div>
+        <div class="section-content">
+          <p>
+            Depending on your location, you may have the following rights
+            regarding your personal information:
+          </p>
+
+          <ul>
+            <li>
+              <strong>Access:</strong> You can request copies of your personal
+              data.
+            </li>
+            <li>
+              <strong>Rectification:</strong> You can request that we correct
+              any information you believe is inaccurate.
+            </li>
+            <li>
+              <strong>Erasure:</strong> You can request that we erase your
+              personal data, under certain conditions.
+            </li>
+            <li>
+              <strong>Restrict Processing:</strong> You can request that we
+              restrict the processing of your personal data.
+            </li>
+            <li>
+              <strong>Object to Processing:</strong> You can object to our
+              processing of your personal data.
+            </li>
+            <li>
+              <strong>Data Portability:</strong> You can request that we
+              transfer the data we have collected to another organization.
+            </li>
+          </ul>
+
+          <p>
+            To exercise any of these rights, please contact us using the
+            information provided in the "Contact Us" section.
+          </p>
+
+          <p>
+            We will respond to your request within 30 days. In some cases, we
+            may need to verify your identity before processing your request.
+          </p>
+        </div>
+      </section>
+
+      <!-- Children's Privacy -->
+      <section id="children-privacy" class="policy-section">
+        <div class="section-header">
+          <div class="section-icon">
+            <i class="fas fa-child"></i>
+          </div>
+          <h2 class="section-title">Children's Privacy</h2>
+        </div>
+        <div class="section-content">
+          <p>
+            Our service is not intended for individuals under the age of 16
+            ("Children").
+          </p>
+
+          <p>
+            We do not knowingly collect personally identifiable information from
+            anyone under the age of 16. If you are a parent or guardian and you
+            are aware that your child has provided us with personal data, please
+            contact us. If we become aware that we have collected personal data
+            from children without verification of parental consent, we take
+            steps to remove that information from our servers.
+          </p>
+        </div>
+      </section>
+
+      <!-- Policy Changes -->
+      <section id="policy-changes" class="policy-section">
+        <div class="section-header">
+          <div class="section-icon">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <h2 class="section-title">Changes to This Policy</h2>
+        </div>
+        <div class="section-content">
+          <p>
+            We may update our Privacy Policy from time to time. We will notify
+            you of any changes by posting the new Privacy Policy on this page
+            and updating the "Last updated" date.
+          </p>
+
+          <p>
+            We will also notify you via email and/or a prominent notice on our
+            service, prior to the change becoming effective, if the changes are
+            significant.
+          </p>
+
+          <p>
+            You are advised to review this Privacy Policy periodically for any
+            changes. Changes to this Privacy Policy are effective when they are
+            posted on this page.
+          </p>
+        </div>
+      </section>
+
+      <!-- Contact Us -->
+      <section id="contact-us" class="policy-section">
+        <div class="section-header">
+          <div class="section-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h2 class="section-title">Contact Us</h2>
+        </div>
+        <div class="contact-section">
+          <h3 class="contact-title">Questions About Our Privacy Policy?</h3>
+          <p class="contact-desc">
+            If you have any questions about this Privacy Policy or how we handle
+            your personal information, please contact our privacy team.
+          </p>
+
+          <div class="contact-options">
+            <div class="contact-option" onclick="openEmail()">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-method">Email</div>
+              <div class="contact-detail">privacy@FactoryPrice.com</div>
+            </div>
+
+            <div class="contact-option" onclick="makeCall()">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <div class="contact-method">Phone</div>
+              <div class="contact-detail">075-550-38100 FactoryPrice</div>
+            </div>
+
+            <div class="contact-option" onclick="openWhatsApp()">
+              <div class="contact-icon">
+                <i class="fab fa-whatsapp"></i>
+              </div>
+              <div class="contact-method">WhatsApp</div>
+              <div class="contact-detail">Chat with us instantly</div>
+            </div>
+
+            <div class="contact-option">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="contact-method">Mail</div>
+              <div class="contact-detail">
+                FactoryPrice Privacy Office<br />123 Commerce Street<br />Kampala,
+                Entebbe 10001
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Mobile Footer -->
+    <div class="mobile-footer">
+      <nav class="mobile-nav">
+        <a href="index.html" class="mobile-nav-item">
+          <i class="fas fa-home mobile-nav-icon"></i>
+          <span class="mobile-nav-label">Home</span>
+        </a>
+        <a href="products.html" class="mobile-nav-item">
+          <i class="fas fa-shopping-bag mobile-nav-icon"></i>
+          <span class="mobile-nav-label">Products</span>
+        </a>
+        <a href="offer-promotion.html" class="mobile-nav-item">
+          <i class="fas fa-tag mobile-nav-icon"></i>
+          <span class="mobile-nav-label">Deals</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a
+      href="https://wa.me/2567555038100"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="#" class="back-to-top" aria-label="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+    <script>
+      // Theme Toggle
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIcon = themeToggle.querySelector("i");
+      const themeLabel = document.querySelector(".theme-label");
+
+      themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("light-theme");
+        if (document.body.classList.contains("light-theme")) {
+          themeIcon.classList.remove("fa-moon");
+          themeIcon.classList.add("fa-sun");
+          themeLabel.textContent = "Light";
+        } else {
+          themeIcon.classList.remove("fa-sun");
+          themeIcon.classList.add("fa-moon");
+          themeLabel.textContent = "Dark";
+        }
+      });
+
+      // Mobile Menu Toggle
+      const overlay = document.getElementById("overlay");
+
+      overlay.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+        overlay.classList.remove("active");
+        document.body.style.overflow = "auto";
+      });
+
+      // Smooth scrolling for table of contents links
+      document.querySelectorAll(".toc-link").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("href");
+          const targetElement = document.querySelector(targetId);
+
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 100,
+              behavior: "smooth",
+            });
+
+            // Close mobile menu if open
+            if (mobileMenu.classList.contains("active")) {
+              mobileMenu.classList.remove("active");
+              overlay.classList.remove("active");
+              document.body.style.overflow = "auto";
+            }
+          }
+        });
+      });
+
+      // Contact Functions
+      function openEmail() {
+        window.location.href = "mailto:privacy@FactoryPrice.com";
+      }
+
+      function makeCall() {
+        window.location.href = "tel:+2567555038100";
+      }
+
+      function openWhatsApp() {
+        window.open("https://wa.me/2567555038100", "_blank");
+      }
+
+      // Initialize theme based on user preference
+      if (
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: light)").matches
+      ) {
+        document.body.classList.add("light-theme");
+        themeIcon.classList.remove("fa-moon");
+        themeIcon.classList.add("fa-sun");
+        themeLabel.textContent = "Light";
+      }
+
+      // Watch for system theme changes
+      window
+        .matchMedia("(prefers-color-scheme: light)")
+        .addEventListener("change", (e) => {
+          if (e.matches) {
+            document.body.classList.add("light-theme");
+            themeIcon.classList.remove("fa-moon");
+            themeIcon.classList.add("fa-sun");
+            themeLabel.textContent = "Light";
+          } else {
+            document.body.classList.remove("light-theme");
+            themeIcon.classList.remove("fa-sun");
+            themeIcon.classList.add("fa-moon");
+            themeLabel.textContent = "Dark";
+          }
+        });
+
+      // Get the back to top button
+      document.addEventListener("DOMContentLoaded", function () {
+        const backToTopButton = document.querySelector(".back-to-top");
+
+        // Function to show/hide the button based on scroll position
+        function toggleBackToTopButton() {
+          if (window.pageYOffset > 300) {
+            backToTopButton.classList.add("show");
+          } else {
+            backToTopButton.classList.remove("show");
+          }
+        }
+
+        // Function to scroll to top smoothly
+        function scrollToTop() {
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+        }
+
+        // Add scroll event listener
+        window.addEventListener("scroll", toggleBackToTopButton);
+
+        // Add click event listener to the button
+        backToTopButton.addEventListener("click", function (e) {
+          e.preventDefault();
+          scrollToTop();
+        });
+
+        // Initialize the button visibility
+        toggleBackToTopButton();
+      });
+      console.log("ShopSphere Privacy Policy page loaded successfully!");
+    </script>
+  </body>
+</html>

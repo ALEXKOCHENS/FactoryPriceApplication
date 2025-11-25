@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Methods - FactoryPrice</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/payment.css" />
+    <script src="assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <a href="index.html" class="logo" style="text-decoration: none">
+        <img src="assets/images/finallogo.png" alt="application logo" />
+        <span>FactoryPrice</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="offer-promotion.html">Deals</a>
+        <a href="blog.html">Blog</a>
+        <a href="sellerscommunity.html">Sellers Community</a>
+        <a href="payment.html" class="active">Payment Methods</a>
+      </nav>
+
+      <div class="nav-icons">
+        <div
+          class="theme-toggle theme-switch-ready"
+          id="theme-toggle"
+          data-theme-class="light-theme"
+          role="switch"
+          tabindex="0"
+          aria-checked="false"
+        >
+          <label class="theme-switch">
+            <input type="checkbox" aria-label="Toggle theme" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-label">Theme</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Payment Methods Page Content -->
+    <div class="payment-page">
+      <div class="page-header">
+        <h1 class="page-title">Payment Methods</h1>
+        <p class="page-subtitle">
+          Shop with confidence using our secure and convenient payment options
+        </p>
+      </div>
+
+      <!-- Payment Methods Grid -->
+      <div class="payment-methods">
+        <!-- Credit/Debit Cards -->
+        <div class="payment-method featured">
+          <div class="featured-badge">Most Popular</div>
+          <div class="method-header">
+            <div class="method-icon">
+              <i class="fas fa-credit-card"></i>
+            </div>
+            <h3 class="method-title">Credit & Debit Cards</h3>
+          </div>
+          <p class="method-description">
+            Pay securely with your Visa, MasterCard, or other major credit/debit
+            cards. Your payment information is encrypted and protected with
+            industry-standard security.
+          </p>
+          <ul class="method-features">
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>Instant payment processing</span>
+            </li>
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>Widely accepted worldwide</span>
+            </li>
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>PCI DSS compliant security</span>
+            </li>
+          </ul>
+          <div class="method-actions">
+            <button class="btn btn-primary" id="add-card-btn">
+              <i class="fas fa-plus"></i>
+              Add Card
+            </button>
+            <button class="btn btn-secondary" data-learn-more="credit-cards">
+              <i class="fas fa-info"></i>
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <!-- MTN -->
+        <div class="payment-method">
+          <div class="method-header">
+            <div class="method-icon">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3 class="method-title">MTN</h3>
+          </div>
+          <p class="method-description">
+            Make quick and secure payments using your MTN account. Enjoy fast
+            transactions and seamless integration with your mobile wallet.
+          </p>
+          <ul class="method-features">
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>Fast mobile payments</span>
+            </li>
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>Secure authentication</span>
+            </li>
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>Instant transaction confirmation</span>
+            </li>
+          </ul>
+          <div class="method-actions">
+            <button class="btn btn-primary">
+              <i class="fas fa-link"></i>
+              Connect MTN
+            </button>
+            <button class="btn btn-secondary" data-learn-more="mtn">
+              <i class="fas fa-info"></i>
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <!-- Airtel -->
+        <div class="payment-method">
+          <div class="method-header">
+            <div class="method-icon">
+              <i class="fas fa-signal"></i>
+            </div>
+            <h3 class="method-title">Airtel Money</h3>
+          </div>
+          <p class="method-description">
+            Use your Airtel Money account for convenient mobile payments. Pay
+            directly from your mobile balance or linked bank account.
+          </p>
+          <ul class="method-features">
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>Direct from mobile balance</span>
+            </li>
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>Bank account integration</span>
+            </li>
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>Transaction alerts</span>
+            </li>
+          </ul>
+          <div class="method-actions">
+            <button class="btn btn-primary">
+              <i class="fas fa-mobile"></i>
+              Connect Airtel
+            </button>
+            <button class="btn btn-secondary" data-learn-more="airtel">
+              <i class="fas fa-info"></i>
+              Learn More
+            </button>
+          </div>
+        </div>
+
+        <!-- FactoryPrice Wallet -->
+        <div class="payment-method">
+          <div class="method-header">
+            <div class="method-icon">
+              <i class="fas fa-wallet"></i>
+            </div>
+            <h3 class="method-title">FactoryPrice Wallet</h3>
+          </div>
+          <p class="method-description">
+            Store your payment methods securely and checkout faster with our
+            integrated wallet. Earn rewards and get exclusive offers as a wallet
+            user.
+          </p>
+          <ul class="method-features">
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>One-click checkout</span>
+            </li>
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>Earn loyalty points</span>
+            </li>
+            <li class="method-feature">
+              <i class="fas fa-check"></i>
+              <span>Exclusive member offers</span>
+            </li>
+          </ul>
+          <div class="method-actions">
+            <button class="btn btn-primary">
+              <i class="fas fa-wallet"></i>
+              Set Up Wallet
+            </button>
+            <button class="btn btn-secondary" data-learn-more="wallet">
+              <i class="fas fa-info"></i>
+              Learn More
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Section -->
+      <div class="security-section">
+        <h2 class="security-title">Your Security is Our Priority</h2>
+        <p>
+          We use industry-leading security measures to protect your payment
+          information
+        </p>
+
+        <div class="security-features">
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4 class="security-feature-title">SSL Encryption</h4>
+            <p class="security-feature-description">
+              All data is encrypted using 256-bit SSL technology
+            </p>
+          </div>
+
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="fas fa-lock"></i>
+            </div>
+            <h4 class="security-feature-title">PCI Compliance</h4>
+            <p class="security-feature-description">
+              We're certified PCI DSS Level 1 compliant
+            </p>
+          </div>
+
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="fas fa-user-shield"></i>
+            </div>
+            <h4 class="security-feature-title">Fraud Protection</h4>
+            <p class="security-feature-description">
+              Advanced fraud detection and prevention systems
+            </p>
+          </div>
+
+          <div class="security-feature">
+            <div class="security-icon">
+              <i class="fas fa-eye-slash"></i>
+            </div>
+            <h4 class="security-feature-title">Data Privacy</h4>
+            <p class="security-feature-description">
+              We never store your complete payment details
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq-section">
+        <h2
+          class="section-title"
+          style="text-align: center; margin-bottom: 2rem"
+        >
+          <i class="far fa-question-circle"></i> Frequently Asked Questions
+        </h2>
+        <div class="faq-container">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Is it safe to save my payment methods?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Yes, we use tokenization to securely store your payment methods.
+                Your actual card numbers are never stored on our servers -
+                they're replaced with secure tokens that can only be used on our
+                platform.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What payment methods are accepted internationally?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                We accept all major credit cards (Visa, MasterCard, American
+                Express, Discover), and regional payment methods depending on
+                your location. Currency conversion is handled automatically.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Are there any transaction fees?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                We don't charge any additional fees for using credit/debit
+                cards, mobile wallets, or bank transfers. The price you see at
+                checkout is the amount that will be charged to your payment
+                method.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How do I remove a saved payment method?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                You can manage your saved payment methods in your account
+                settings. Go to "Payment Methods" in your account dashboard and
+                click "Remove" next to any payment method you want to delete.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Support Section -->
+      <div class="support-section">
+        <h3 class="support-title">Need Help With Payments?</h3>
+        <p>
+          Our support team is available 24/7 to assist you with any
+          payment-related questions or issues.
+        </p>
+        <div style="margin-top: 1.5rem">
+          <a href="contact.html">
+            <button class="btn btn-primary">
+              <i class="fas fa-headset"></i>
+              Contact Support
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Footer -->
+    <div class="mobile-footer">
+      <div class="mobile-footer-nav">
+        <a href="index.html" class="mobile-footer-item">
+          <i class="fas fa-home mobile-footer-icon"></i>
+          <span class="mobile-footer-label">Home</span>
+        </a>
+        <div class="mobile-footer-item" id="mobile-add-card">
+          <i class="fas fa-credit-card mobile-footer-icon"></i>
+          <span class="mobile-footer-label">Add Card</span>
+        </div>
+        <a href="contact.html" class="mobile-footer-item">
+          <i class="fas fa-headset mobile-footer-icon"></i>
+          <span class="mobile-footer-label">Help</span>
+        </a>
+        <div class="mobile-footer-item kebab-menu" id="kebab-menu">
+          <i class="fas fa-ellipsis-v mobile-footer-icon"></i>
+          <span class="mobile-footer-label">Menu</span>
+          <div class="kebab-menu-content">
+            <div class="kebab-menu-item" id="payment-settings-btn">
+              <i class="fas fa-cog"></i>
+              Payment Settings
+            </div>
+            <div class="kebab-menu-item" id="transaction-history-btn">
+              <i class="fas fa-history"></i>
+              Transaction History
+            </div>
+            <div class="kebab-menu-item" id="billing-info-btn">
+              <i class="fas fa-file-invoice-dollar"></i>
+              Billing Information
+            </div>
+            <div class="kebab-menu-item" id="security-tips-btn">
+              <i class="fas fa-shield-alt"></i>
+              Security Tips
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Card Modal -->
+    <div class="modal" id="add-card-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Add New Card</h3>
+          <button class="modal-close" id="close-add-card">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="add-card-form">
+            <div class="form-group">
+              <label class="form-label" for="card-number">Card Number</label>
+              <input
+                type="text"
+                id="card-number"
+                class="form-input"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="expiry-date">Expiry Date</label>
+                <input
+                  type="text"
+                  id="expiry-date"
+                  class="form-input"
+                  placeholder="MM/YY"
+                  maxlength="5"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cvv">CVC</label>
+                <input
+                  type="text"
+                  id="cvc"
+                  class="form-input"
+                  placeholder="123"
+                  maxlength="3"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cardholder-name"
+                >Cardholder Name</label
+              >
+              <input
+                type="text"
+                id="cardholder-name"
+                class="form-input"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn btn-primary" style="width: 100%">
+                <i class="fas fa-save"></i>
+                Save Card
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Settings Modal -->
+    <div class="modal" id="payment-settings-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Payment Settings</h3>
+          <button class="modal-close" id="close-payment-settings">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <ul class="settings-list">
+            <li class="settings-item">
+              <div class="settings-label">Auto-Save Payment Methods</div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </li>
+            <li class="settings-item">
+              <div class="settings-label">One-Click Checkout</div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </li>
+            <li class="settings-item">
+              <div class="settings-label">Transaction Notifications</div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </li>
+            <li class="settings-item">
+              <div class="settings-label">Default Payment Method</div>
+              <div class="settings-value">Credit Card ending in 4242</div>
+            </li>
+            <li class="settings-item">
+              <div class="settings-label">Currency Preference</div>
+              <div class="settings-value">shs.(UGX)</div>
+            </li>
+            <li class="settings-item">
+              <div class="settings-label">Spending Limit</div>
+              <div class="settings-value">3,000,000 per transaction</div>
+            </li>
+            <li class="settings-item">
+              <div class="settings-label">Biometric Authentication</div>
+              <label class="toggle-switch">
+                <input type="checkbox" />
+                <span class="toggle-slider"></span>
+              </label>
+            </li>
+            <li class="settings-item">
+              <div class="settings-label">Two-Factor Authentication</div>
+              <label class="toggle-switch">
+                <input type="checkbox" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transaction History Modal -->
+    <div class="modal" id="transaction-history-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Transaction History</h3>
+          <button class="modal-close" id="close-transaction-history">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <table class="transaction-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Oct 15, 2023</td>
+                <td>Wireless Headphones</td>
+                <td>$79.99</td>
+                <td>
+                  <span class="transaction-status status-completed"
+                    >Completed</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Oct 12, 2023</td>
+                <td>Smart Watch</td>
+                <td>$199.99</td>
+                <td>
+                  <span class="transaction-status status-completed"
+                    >Completed</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Oct 10, 2023</td>
+                <td>Phone Case</td>
+                <td>$24.99</td>
+                <td>
+                  <span class="transaction-status status-completed"
+                    >Completed</span
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Oct 05, 2023</td>
+                <td>Gaming Console</td>
+                <td>$499.99</td>
+                <td>
+                  <span class="transaction-status status-pending">Pending</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Oct 01, 2023</td>
+                <td>Wireless Charger</td>
+                <td>$39.99</td>
+                <td>
+                  <span class="transaction-status status-failed">Failed</span>
+                </td>
+              </tr>
+              <tr>
+                <td>Sep 28, 2023</td>
+                <td>Bluetooth Speaker</td>
+                <td>$89.99</td>
+                <td>
+                  <span class="transaction-status status-completed"
+                    >Completed</span
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Billing Information Modal -->
+    <div class="modal" id="billing-info-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Billing Information</h3>
+          <button class="modal-close" id="close-billing-info">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="billing-info-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="first-name">First Name</label>
+                <input
+                  type="text"
+                  id="first-name"
+                  class="form-input"
+                  value="alex"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="last-name">Last Name</label>
+                <input
+                  type="text"
+                  id="last-name"
+                  class="form-input"
+                  value="kochens"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                class="form-input"
+                value="forexample@gmail.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                class="form-input"
+                value="+256 755 038 100"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="address">Street Address</label>
+              <input
+                type="text"
+                id="address"
+                class="form-input"
+                value="Kampala main street"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="city">City</label>
+                <input
+                  type="text"
+                  id="city"
+                  class="form-input"
+                  value="Kampala"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="state">State</label>
+                <input
+                  type="text"
+                  id="state"
+                  class="form-input"
+                  value="Kla"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="zip">ZIP Code</label>
+                <input
+                  type="text"
+                  id="zip"
+                  class="form-input"
+                  value="10001"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="country">Country</label>
+                <input
+                  type="text"
+                  id="country"
+                  class="form-input"
+                  value="Uganda"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn btn-primary" style="width: 100%">
+                <i class="fas fa-save"></i>
+                Update Billing Information
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Tips Modal -->
+    <div class="modal" id="security-tips-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Security Tips</h3>
+          <button class="modal-close" id="close-security-tips">&times;</button>
+        </div>
+        <div class="modal-body">
+          <ul class="security-tips-list">
+            <li class="security-tip">
+              <div class="security-tip-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="security-tip-content">
+                <h4>Use Strong Passwords</h4>
+                <p>
+                  Create unique passwords with a mix of letters, numbers, and
+                  symbols. Avoid using easily guessable information like
+                  birthdays or names.
+                </p>
+              </div>
+            </li>
+            <li class="security-tip">
+              <div class="security-tip-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div class="security-tip-content">
+                <h4>Enable Two-Factor Authentication</h4>
+                <p>
+                  Add an extra layer of security by requiring a second form of
+                  verification beyond just your password.
+                </p>
+              </div>
+            </li>
+            <li class="security-tip">
+              <div class="security-tip-icon">
+                <i class="fas fa-wifi"></i>
+              </div>
+              <div class="security-tip-content">
+                <h4>Avoid Public Wi-Fi for Transactions</h4>
+                <p>
+                  Public networks may not be secure. Use a VPN or your mobile
+                  data when making payments on the go.
+                </p>
+              </div>
+            </li>
+            <li class="security-tip">
+              <div class="security-tip-icon">
+                <i class="fas fa-bell"></i>
+              </div>
+              <div class="security-tip-content">
+                <h4>Monitor Your Account Regularly</h4>
+                <p>
+                  Check your transaction history frequently and set up alerts
+                  for suspicious activity.
+                </p>
+              </div>
+            </li>
+            <li class="security-tip">
+              <div class="security-tip-icon">
+                <i class="fas fa-link"></i>
+              </div>
+              <div class="security-tip-content">
+                <h4>Verify Website Security</h4>
+                <p>
+                  Always look for "https://" and the padlock icon in your
+                  browser's address bar before entering payment information.
+                </p>
+              </div>
+            </li>
+            <li class="security-tip">
+              <div class="security-tip-icon">
+                <i class="fas fa-mobile-alt"></i>
+              </div>
+              <div class="security-tip-content">
+                <h4>Keep Your Devices Updated</h4>
+                <p>
+                  Regularly update your operating system and apps to ensure you
+                  have the latest security patches.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Learn More Modal -->
+    <div class="modal" id="learn-more-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="learn-more-title">
+            Payment Method Details
+          </h3>
+          <button class="modal-close" id="close-learn-more">&times;</button>
+        </div>
+        <div class="modal-body" id="learn-more-content">
+          <!-- Content will be dynamically inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/payment.js"></script>
+  </body>
+</html>

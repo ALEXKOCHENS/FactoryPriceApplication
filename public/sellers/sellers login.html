@@ -1,0 +1,2445 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seller Registration | FactoryPrice</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-bg: #0f0f0f;
+        --secondary-bg: #1a1a1a;
+        --card-bg: #232323;
+        --text-primary: #ffffff;
+        --text-secondary: #b5b5b5;
+        --accent-color: #ffd700;
+        --accent-secondary: #ffd700;
+        --border-color: #2f2f2f;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --danger-color: #ef4444;
+        --info-color: #3b82f6;
+        --border-radius: 2.1px;
+        --transition: all 0.3s ease;
+        --gradient: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+        --dark-gradient: linear-gradient(135deg, #1a2530 0%, #0d141c 100%);
+      }
+
+      .light-theme {
+        --primary-bg: #f5f7fa;
+        --secondary-bg: #f5f7fa;
+        --card-bg: #ffffff;
+        --text-primary: #121212;
+        --text-secondary: #6b6b6b;
+        --accent-color: #d4af37;
+        --accent-secondary: #d4af37;
+        --border-color: #e5e7eb;
+        --success-color: #059669;
+        --warning-color: #d97706;
+        --danger-color: #dc2626;
+        --info-color: #2563eb;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        transition: var(--transition);
+        overflow-x: hidden;
+        background-color: var(--primary-bg);
+        color: var(--text-primary);
+      }
+
+      /* Header Styles */
+      .header {
+        background: var(--secondary-bg);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: var(--transition);
+      }
+
+      .header-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 70px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+
+      .logo img {
+        height: 40px;
+        width: auto;
+        border-radius: 50%;
+      }
+
+      .logo-text {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--accent-color);
+        transition: var(--transition);
+      }
+
+      .header-icons {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .theme-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+
+      .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--text-secondary);
+        transition: var(--transition);
+        border-radius: 24px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: var(--transition);
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--accent-color);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      .theme-label {
+        font-size: 14px;
+        margin-left: 5px;
+      }
+
+      /* Main Content Styles - FIXED */
+      .main-content {
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 30px 20px;
+        margin-top: 20px;
+        margin-bottom: 80px;
+        overflow: visible;
+        min-height: calc(100vh - 140px);
+      }
+
+      .auth-container {
+        display: flex;
+        max-width: 1200px;
+        width: 100%;
+        background: var(--card-bg);
+        border-radius: 2.1px;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        position: relative;
+        transition: var(--transition);
+        min-height: 600px;
+      }
+
+      .auth-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background: var(--accent-color);
+      }
+
+      .auth-left {
+        flex: 1.2;
+        background: var(--dark-gradient);
+        color: white;
+        padding: 60px 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .auth-left::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url("https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80")
+          center/cover no-repeat;
+        opacity: 0.15;
+        z-index: 0;
+      }
+
+      .auth-left > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .auth-right {
+        flex: 1;
+        padding: 60px 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background: var(--card-bg);
+        transition: var(--transition);
+        overflow-y: auto;
+        max-height: none;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        margin-bottom: 40px;
+        position: relative;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 1.3rem;
+        margin-right: 15px;
+        color: var(--primary);
+      }
+
+      .brand h1 {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--accent-color);
+        transition: var(--transition);
+      }
+
+      .welcome-text {
+        margin-bottom: 30px;
+        position: relative;
+        min-height: 200px;
+      }
+
+      .welcome-text h2 {
+        font-size: 36px;
+        margin-bottom: 10px;
+        color: white;
+        font-weight: 700;
+        line-height: 1.2;
+        min-height: 130px;
+        display: flex;
+        align-items: center;
+      }
+
+      .welcome-text p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .auth-form {
+        width: 100%;
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+        position: relative;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        transition: var(--transition);
+      }
+
+      .input-with-icon {
+        position: relative;
+      }
+
+      .input-with-icon i {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray);
+        z-index: 2;
+        transition: all 0.3s;
+      }
+
+      .input-with-icon input,
+      .input-with-icon select {
+        width: 100%;
+        padding: 16px 20px 16px 50px;
+        border: 2px solid var(--border);
+        border-radius: 2.1px;
+        font-size: 16px;
+        transition: all 0.3s;
+        background: #fafafa;
+        position: relative;
+        z-index: 1;
+      }
+
+      .dark-theme .input-with-icon input,
+      .dark-theme .input-with-icon select {
+        background: #34495e;
+        border-color: #4a6572;
+        color: white;
+      }
+
+      .input-with-icon:hover i {
+        color: var(--primary);
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      .input-with-icon:hover input,
+      .input-with-icon:hover select {
+        border-color: var(--primary-light);
+        background: #fff;
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.1);
+      }
+
+      .dark-theme .input-with-icon:hover input,
+      .dark-theme .input-with-icon:hover select {
+        background: #3d566e;
+      }
+
+      .input-with-icon input:focus,
+      .input-with-icon select:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.2);
+        background: white;
+        transform: translateY(-2px);
+      }
+
+      .dark-theme .input-with-icon input:focus,
+      .dark-theme .input-with-icon select:focus {
+        background: #3d566e;
+      }
+
+      .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        padding: 5px;
+        border-radius: 8px;
+      }
+
+      .remember-me:hover {
+        background: rgba(255, 215, 0, 0.05);
+      }
+
+      .remember-me input {
+        margin-right: 10px;
+        accent-color: var(--primary);
+        transform: scale(1.2);
+        cursor: pointer;
+      }
+
+      .remember-me label {
+        cursor: pointer;
+        margin-bottom: 0;
+        transition: all 0.3s ease;
+      }
+
+      .dark-theme .remember-me label {
+        color: #ecf0f1;
+      }
+
+      .forgot-password {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.3s;
+        position: relative;
+        padding: 5px 10px;
+        border-radius: 8px;
+      }
+
+      .forgot-password:hover {
+        background: rgba(255, 215, 0, 0.05);
+      }
+
+      .forgot-password::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: width 0.3s;
+      }
+
+      .forgot-password:hover::after {
+        width: 100%;
+      }
+
+      .auth-btn {
+        width: 100%;
+        padding: 18px;
+        background: var(--gradient);
+        color: var(--secondary);
+        border: none;
+        border-radius: 2.1px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .auth-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .auth-btn:hover::before {
+        left: 100%;
+      }
+
+      .auth-btn i {
+        margin-right: 10px;
+      }
+
+      .auth-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(255, 215, 0, 0.4);
+      }
+
+      .switch-auth {
+        text-align: center;
+        margin-top: 25px;
+        color: var(--gray);
+        font-size: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .dark-theme .switch-auth {
+        color: #bdc3c7;
+      }
+
+      .switch-auth a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 700;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border-radius: 8px;
+        transition: all 0.3s;
+      }
+
+      .switch-auth a:hover {
+        background: rgba(255, 215, 0, 0.05);
+      }
+
+      .switch-auth a::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--primary);
+        transition: width 0.3s;
+      }
+
+      .switch-auth a:hover::after {
+        width: 100%;
+      }
+
+      /* Photo Upload Section */
+      .photo-upload {
+        margin-bottom: 25px;
+        padding: 20px;
+        border: 2px dashed var(--border);
+        border-radius: 2.1px;
+        text-align: center;
+        transition: all 0.3s;
+        background: #fafafa;
+      }
+
+      .dark-theme .photo-upload {
+        background: #34495e;
+        border-color: #4a6572;
+      }
+
+      .photo-upload:hover {
+        border-color: var(--primary);
+        background: rgba(255, 215, 0, 0.02);
+      }
+
+      .photo-preview {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: #e9ecef;
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 3px solid var(--primary-light);
+        transition: all 0.3s;
+      }
+
+      .dark-theme .photo-preview {
+        background: #4a6572;
+      }
+
+      .photo-preview:hover {
+        border-color: var(--primary);
+        transform: scale(1.05);
+      }
+
+      .photo-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none;
+      }
+
+      .photo-preview i {
+        font-size: 40px;
+        color: var(--gray);
+        transition: all 0.3s;
+      }
+
+      .photo-upload:hover .photo-preview i {
+        color: var(--primary);
+        transform: scale(1.1);
+      }
+
+      .upload-info h4 {
+        margin-bottom: 8px;
+        color: var(--text-primary);
+        font-size: 16px;
+        transition: var(--transition);
+      }
+
+      .upload-info p {
+        color: var(--text-secondary);
+        font-size: 14px;
+        margin-bottom: 15px;
+        transition: var(--transition);
+      }
+
+      .upload-btn {
+        background: var(--gradient);
+        color: var(--secondary);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 2.1px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .upload-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      }
+
+      /* Document Upload Section */
+      .document-upload {
+        margin-bottom: 25px;
+        padding: 20px;
+        border: 2px dashed var(--border);
+        border-radius: 14px;
+        transition: all 0.3s;
+        background: #fafafa;
+      }
+
+      .dark-theme .document-upload {
+        background: #34495e;
+        border-color: #4a6572;
+      }
+
+      .document-upload:hover {
+        border-color: var(--primary);
+        background: rgba(255, 215, 0, 0.02);
+      }
+
+      .document-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .document-header i {
+        font-size: 20px;
+        margin-right: 10px;
+        color: var(--primary);
+      }
+
+      .document-header h4 {
+        color: var(--text-primary);
+        font-size: 16px;
+        transition: var(--transition);
+      }
+
+      .document-preview {
+        width: 100%;
+        min-height: 120px;
+        background: #e9ecef;
+        margin: 0 auto 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 2px solid var(--primary-light);
+        border-radius: 10px;
+        transition: all 0.3s;
+        padding: 15px;
+        text-align: center;
+      }
+
+      .dark-theme .document-preview {
+        background: #4a6572;
+      }
+
+      .document-preview:hover {
+        border-color: var(--primary);
+      }
+
+      .document-preview img {
+        max-width: 100%;
+        max-height: 200px;
+        object-fit: contain;
+        display: none;
+      }
+
+      .document-preview i {
+        font-size: 40px;
+        color: var(--gray);
+        margin-bottom: 10px;
+        transition: all 0.3s;
+      }
+
+      .document-upload:hover .document-preview i {
+        color: var(--primary);
+      }
+
+      .document-info p {
+        color: var(--text-secondary);
+        font-size: 14px;
+        margin-bottom: 15px;
+        text-align: center;
+        transition: var(--transition);
+      }
+
+      .document-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .document-btn {
+        background: var(--gradient);
+        color: var(--secondary);
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .document-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      }
+
+      .document-btn.remove {
+        background: #e74c3c;
+        color: white;
+      }
+
+      .document-btn.remove:hover {
+        box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+      }
+
+      /* National ID Dual Upload */
+      .national-id-uploads {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .national-id-side {
+        flex: 1;
+        text-align: center;
+      }
+
+      .national-id-side h5 {
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: var(--text-primary);
+        transition: var(--transition);
+      }
+
+      .side-preview {
+        width: 100%;
+        height: 150px;
+        background: #e9ecef;
+        border: 2px dashed var(--border);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+        transition: all 0.3s;
+        overflow: hidden;
+      }
+
+      .dark-theme .side-preview {
+        background: #4a6572;
+        border-color: #4a6572;
+      }
+
+      .side-preview:hover {
+        border-color: var(--primary);
+      }
+
+      .side-preview img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        display: none;
+      }
+
+      .side-preview i {
+        font-size: 30px;
+        color: var(--gray);
+        margin-bottom: 5px;
+        transition: all 0.3s;
+      }
+
+      .side-preview:hover i {
+        color: var(--primary);
+      }
+
+      .side-preview p {
+        font-size: 12px;
+        color: var(--text-secondary);
+        transition: var(--transition);
+      }
+
+      .side-actions {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+      }
+
+      .side-btn {
+        background: var(--gradient);
+        color: var(--secondary);
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+      }
+
+      .side-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 10px rgba(255, 215, 0, 0.3);
+      }
+
+      .side-btn.remove {
+        background: #e74c3c;
+        color: white;
+      }
+
+      /* Form Headers */
+      .form-header {
+        margin-bottom: 30px;
+      }
+
+      .form-header h2 {
+        font-size: 28px;
+        color: var(--text-primary);
+        margin-bottom: 8px;
+        transition: var(--transition);
+      }
+
+      .form-header p {
+        color: var(--text-secondary);
+        font-size: 16px;
+        transition: var(--transition);
+      }
+
+      /* Additional signup fields */
+      .form-row {
+        display: flex;
+        gap: 15px;
+      }
+
+      .form-row .form-group {
+        flex: 1;
+      }
+
+      .features {
+        margin-top: 40px;
+        position: relative;
+      }
+
+      .features h3 {
+        margin-bottom: 20px;
+        font-size: 24px;
+        color: var(--primary);
+        font-weight: 600;
+        position: relative;
+        display: inline-block;
+      }
+
+      .features h3::after {
+        content: "";
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 40px;
+        height: 3px;
+        background: var(--primary);
+        border-radius: 3px;
+      }
+
+      .feature-list {
+        list-style: none;
+      }
+
+      .feature-list li {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: flex-start;
+        transition: transform 0.3s;
+        padding: 8px;
+        border-radius: 8px;
+      }
+
+      .feature-list li:hover {
+        transform: translateX(5px);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .feature-list i {
+        color: var(--primary);
+        margin-right: 12px;
+        margin-top: 3px;
+        font-size: 18px;
+      }
+
+      .commission-info {
+        background: rgba(255, 215, 0, 0.1);
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 25px;
+        transition: all 0.3s;
+      }
+
+      .commission-info:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .commission-info h4 {
+        color: var(--primary);
+        margin-bottom: 10px;
+        font-size: 18px;
+      }
+
+      .commission-info p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .commission-rate {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 10px 0;
+      }
+
+      .error-message {
+        color: var(--accent);
+        font-size: 14px;
+        margin-top: 5px;
+        display: none;
+        padding-left: 5px;
+        transition: all 0.3s;
+      }
+
+      .input-error {
+        border-color: var(--accent) !important;
+      }
+
+      .success-message {
+        background: var(--success);
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        display: none;
+        align-items: center;
+        box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        transition: all 0.3s;
+      }
+
+      .success-message i {
+        margin-right: 10px;
+        font-size: 20px;
+      }
+
+      .seller-stats {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 10px;
+        border-radius: 10px;
+        transition: all 0.3s;
+      }
+
+      .stat-item:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-5px);
+      }
+
+      .stat-number {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: var(--primary);
+      }
+
+      .stat-label {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      /* Section Toggle */
+      .section-toggle {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        background: #f5f5f5;
+        padding: 5px;
+        border-radius: 12px;
+      }
+
+      .dark-theme .section-toggle {
+        background: #34495e;
+      }
+
+      .toggle-btn {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        background: transparent;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .toggle-btn.active {
+        background: var(--gradient);
+        color: var(--light);
+        box-shadow: 0 4px 10px rgba(255, 215, 0, 0.2);
+      }
+
+      /* Form Sections */
+      .form-section {
+        display: none;
+      }
+
+      .form-section.active {
+        display: block;
+      }
+
+      /* Footer Styles */
+      .footer {
+        background: var(--secondary-bg);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        padding: 15px 0;
+        transition: var(--transition);
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        z-index: 1000;
+      }
+
+      .footer-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .footer-nav {
+        display: flex;
+        gap: 30px;
+      }
+
+      .footer-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text-primary);
+        transition: var(--transition);
+        padding: 8px 15px;
+        border-radius: 10px;
+      }
+
+      .footer-nav a:hover {
+        background: rgba(255, 215, 0, 0.1);
+        color: var(--accent-color);
+        transform: translateY(-3px);
+      }
+
+      .footer-nav i {
+        font-size: 20px;
+        margin-bottom: 5px;
+      }
+
+      .footer-nav span {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      /* Shake animation for errors */
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+
+      /* Responsive Design */
+
+      @media (max-width: 992px) {
+        .auth-container {
+          flex-direction: column;
+          max-width: 600px;
+        }
+
+        .auth-left,
+        .auth-right {
+          padding: 40px 30px;
+        }
+
+        .main-content {
+          padding: 20px 15px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header-container {
+          padding: 0 15px;
+        }
+
+        .logo-text {
+          font-size: 20px;
+        }
+
+        .theme-label {
+          display: none;
+        }
+
+        .auth-left,
+        .auth-right {
+          padding: 30px 20px;
+        }
+
+        .welcome-text h2 {
+          font-size: 28px;
+          min-height: 100px;
+        }
+
+        .brand h1 {
+          font-size: 28px;
+        }
+
+        .footer-nav {
+          gap: 15px;
+        }
+
+        .national-id-uploads {
+          flex-direction: column;
+        }
+
+        .main-content {
+          padding: 15px 10px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .form-options {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .forgot-password {
+          margin-top: 10px;
+        }
+
+        .seller-stats {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .form-row {
+          flex-direction: column;
+          gap: 0;
+        }
+
+        .section-toggle {
+          flex-direction: column;
+        }
+
+        .footer-nav {
+          flex-direction: row;
+          gap: 10px;
+          width: 100%;
+          justify-content: space-around;
+        }
+
+        .footer-nav a {
+          padding: 8px 10px;
+          flex: 1;
+        }
+
+        .footer-nav span {
+          font-size: 12px;
+        }
+
+        .main-content {
+          padding: 10px 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <a href="../index.html" class="logo">
+          <div
+            style="
+              width: 40px;
+              height: 40px;
+              background: var(--gradient);
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: var(--secondary);
+              font-weight: bold;
+            "
+          >
+            <img src="../assets/images/finallogo.png" alt="FactoryPrice logo" />
+          </div>
+          <span class="logo-text">FactoryPrice</span>
+        </a>
+
+        <div class="header-icons">
+          <label class="theme-switch">
+            <input type="checkbox" id="theme-toggle" onchange="toggleTheme()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="auth-container">
+        <div class="auth-left">
+          <div class="welcome-text">
+            <h2 id="rotating-text">
+              Join thousands of successful sellers on our platform and reach
+              millions of customers worldwide
+            </h2>
+          </div>
+
+          <div class="features">
+            <h3>Why Sell With Us?</h3>
+            <ul class="feature-list">
+              <li><i class="fas fa-rocket"></i> Fast & easy setup process</li>
+              <li>
+                <i class="fas fa-chart-line"></i> Advanced analytics & insights
+              </li>
+              <li>
+                <i class="fas fa-shield-alt"></i> Secure payment processing
+              </li>
+              <li>
+                <i class="fas fa-shipping-fast"></i> Integrated shipping
+                solutions
+              </li>
+              <li>
+                <i class="fas fa-headset"></i> 24/7 dedicated seller support
+              </li>
+            </ul>
+          </div>
+
+          <div class="commission-info">
+            <h4>Transparent Commission</h4>
+            <div class="commission-rate">5% Commission Fee</div>
+            <p>
+              We only charge a small 5% commission on successful sales. No
+              hidden fees, no monthly subscriptions.
+            </p>
+          </div>
+
+          <div class="seller-stats">
+            <div class="stat-item">
+              <div class="stat-number">15K+</div>
+              <div class="stat-label">Active Sellers</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">$2.5M+</div>
+              <div class="stat-label">Monthly Sales</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">98%</div>
+              <div class="stat-label">Seller Satisfaction</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-right">
+
+
+          <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i> <span id="successText"></span>
+          </div>
+
+          <!-- Login Form (Default Visible) -->
+          <form class="auth-form" id="login-form">
+            <div class="form-header">
+              <h2>Welcome Back</h2>
+              <p>Sign in to your seller account</p>
+            </div>
+
+            <div class="form-group">
+              <label for="login-email">Email or Seller ID</label>
+              <div class="input-with-icon">
+                <i class="fas fa-user-tie"></i>
+                <input
+                  type="text"
+                  id="login-email"
+                  placeholder="Enter your email or seller ID"
+                />
+              </div>
+              <div class="error-message" id="login-email-error">
+                Please enter a valid email or seller ID
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="input-with-icon">
+                <i class="fas fa-lock"></i>
+                <input
+                  type="password"
+                  id="login-password"
+                  placeholder="Enter your password"
+                />
+              </div>
+              <div class="error-message" id="login-password-error">
+                Password must be at least 8 characters
+              </div>
+            </div>
+
+            <div class="form-options">
+              <div class="remember-me">
+                <input type="checkbox" id="remember" />
+                <label for="remember">Keep me logged in</label>
+              </div>
+              <a href="#" class="forgot-password">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="auth-btn">
+              <i class="fas fa-sign-in-alt"></i> Sign In to Seller Dashboard
+            </button>
+
+            <div class="switch-auth">
+              Don't have a seller account?
+              <a href="#" id="show-signup">
+                Create Account <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </form>
+
+          <!-- Signup Form (Hidden by Default) -->
+          <form class="auth-form" id="signup-form" style="display: none">
+            <div class="form-header">
+              <h2>Create Seller Account</h2>
+              <p>Join our marketplace and start selling today</p>
+            </div>
+
+            <!-- Section Toggle -->
+            <div class="section-toggle">
+              <button
+                type="button"
+                class="toggle-btn active"
+                data-section="personal"
+              >
+                <i class="fas fa-user"></i> Personal
+              </button>
+              <button type="button" class="toggle-btn" data-section="banking">
+                <i class="fas fa-university"></i> Banking
+              </button>
+            </div>
+
+            <!-- Personal Information Section -->
+            <div class="form-section active" id="personal-section">
+              <!-- Photo Upload Section -->
+              <div class="photo-upload">
+                <div class="photo-preview" id="photoPreview">
+                  <i class="fas fa-camera"></i>
+                  <img id="profilePhoto" src="" alt="Profile Preview" />
+                </div>
+                <div class="upload-info">
+                  <h4>Profile Photo</h4>
+                  <p>Upload your professional profile picture (Optional)</p>
+                  <input
+                    type="file"
+                    id="photoUpload"
+                    accept="image/*"
+                    style="display: none"
+                  />
+                  <button type="button" class="upload-btn" id="uploadTrigger">
+                    <i class="fas fa-cloud-upload-alt"></i> Choose Photo
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="first-name">First Name</label>
+                  <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input
+                      type="text"
+                      id="first-name"
+                      placeholder="Enter your first name"
+                    />
+                  </div>
+                  <div class="error-message" id="first-name-error">
+                    First name is required
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="last-name">Last Name</label>
+                  <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input
+                      type="text"
+                      id="last-name"
+                      placeholder="Enter your last name"
+                    />
+                  </div>
+                  <div class="error-message" id="last-name-error">
+                    Last name is required
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="signup-email">Business Email</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-envelope"></i>
+                  <input
+                    type="email"
+                    id="signup-email"
+                    placeholder="Enter your business email"
+                  />
+                </div>
+                <div class="error-message" id="signup-email-error">
+                  Please enter a valid email address
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-phone"></i>
+                  <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter your phone number"
+                  />
+                </div>
+                <div class="error-message" id="phone-error">
+                  Please enter a valid 10-digit phone number
+                </div>
+              </div>
+
+              <!-- National ID Upload - Dual Images -->
+              <div class="document-upload">
+                <div class="document-header">
+                  <i class="fas fa-id-card"></i>
+                  <h4>National ID Document</h4>
+                </div>
+
+                <div class="national-id-uploads">
+                  <!-- Front Side -->
+                  <div class="national-id-side">
+                    <h5>Front Side</h5>
+                    <div class="side-preview" id="nationalIdFrontPreview">
+                      <i class="fas fa-id-card"></i>
+                      <p>No image uploaded</p>
+                      <img
+                        id="nationalIdFrontImage"
+                        src=""
+                        alt="National ID Front Preview"
+                      />
+                    </div>
+                    <div class="side-actions">
+                      <input
+                        type="file"
+                        id="nationalIdFrontUpload"
+                        accept="image/*"
+                        style="display: none"
+                      />
+                      <button
+                        type="button"
+                        class="side-btn"
+                        id="nationalIdFrontTrigger"
+                      >
+                        <i class="fas fa-upload"></i> Upload
+                      </button>
+                      <button
+                        type="button"
+                        class="side-btn remove"
+                        id="nationalIdFrontRemove"
+                        style="display: none"
+                      >
+                        <i class="fas fa-trash"></i> Remove
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Back Side -->
+                  <div class="national-id-side">
+                    <h5>Back Side</h5>
+                    <div class="side-preview" id="nationalIdBackPreview">
+                      <i class="fas fa-id-card"></i>
+                      <p>No image uploaded</p>
+                      <img
+                        id="nationalIdBackImage"
+                        src=""
+                        alt="National ID Back Preview"
+                      />
+                    </div>
+                    <div class="side-actions">
+                      <input
+                        type="file"
+                        id="nationalIdBackUpload"
+                        accept="image/*"
+                        style="display: none"
+                      />
+                      <button
+                        type="button"
+                        class="side-btn"
+                        id="nationalIdBackTrigger"
+                      >
+                        <i class="fas fa-upload"></i> Upload
+                      </button>
+                      <button
+                        type="button"
+                        class="side-btn remove"
+                        id="nationalIdBackRemove"
+                        style="display: none"
+                      >
+                        <i class="fas fa-trash"></i> Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="document-info">
+                  <p>
+                    Upload clear images of both front and back sides of your
+                    National ID
+                  </p>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button
+                  type="button"
+                  class="auth-btn next-section"
+                  data-next="banking"
+                >
+                  Continue to Banking Info <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Banking Information Section -->
+            <div class="form-section" id="banking-section">
+              <div class="form-group">
+                <label for="bank-name">Bank Name</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-university"></i>
+                  <select id="bank-name">
+                    <option value="">Select Your Bank</option>
+                    <option value="centenary">Centenary Bank</option>
+                    <option value="stanbic">Stanbic Bank Uganda</option>
+                    <option value="dfcu">DFCU Bank</option>
+                    <option value="barclays">Barclays Bank Uganda</option>
+                    <option value="standard-chartered">
+                      Standard Chartered Bank Uganda
+                    </option>
+                    <option value="bank-of-africa">
+                      Bank of Africa Uganda
+                    </option>
+                    <option value="equity">Equity Bank Uganda</option>
+                    <option value="citibank">Citibank Uganda</option>
+                    <option value="crane">Crane Bank</option>
+                    <option value="finance-trust">Finance Trust Bank</option>
+                    <option value="ecobank">Ecobank Uganda</option>
+                    <option value="housing-finance">
+                      Housing Finance Bank
+                    </option>
+                    <option value="kcb">KCB Bank Uganda</option>
+                    <option value="orient">Orient Bank</option>
+                    <option value="postbank">PostBank Uganda</option>
+                    <option value="stanchart">Standard Chartered Bank</option>
+                    <option value="tropical">Tropical Bank</option>
+                    <option value="uganda-development">
+                      Uganda Development Bank
+                    </option>
+                    <option value="absa">Absa Bank Uganda</option>
+                    <option value="diamond-trust">
+                      Diamond Trust Bank Uganda
+                    </option>
+                    <option value="bank-of-baroda">
+                      Bank of Baroda Uganda
+                    </option>
+                    <option value="opportunity">Opportunity Bank Uganda</option>
+                    <option value="finance-trust">Finance Trust Bank</option>
+                  </select>
+                </div>
+                <div class="error-message" id="bank-name-error">
+                  Please select your bank
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="account-number">Account Number</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-credit-card"></i>
+                  <input
+                    type="text"
+                    id="account-number"
+                    placeholder="Enter your 10-digit account number"
+                    maxlength="10"
+                  />
+                </div>
+                <div class="error-message" id="account-number-error">
+                  Please enter a valid 10-digit account number
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="account-name">Account Name</label>
+                <div class="input-with-icon">
+                  <i class="fas fa-user"></i>
+                  <input
+                    type="text"
+                    id="account-name"
+                    placeholder="Enter account holder name"
+                  />
+                </div>
+                <div class="error-message" id="account-name-error">
+                  Account name is required
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button
+                  type="button"
+                  class="auth-btn prev-section"
+                  data-prev="personal"
+                >
+                  <i class="fas fa-arrow-left"></i> Back to Personal Info
+                </button>
+                <button type="submit" class="auth-btn" id="create-seller-btn">
+                  <i class="fas fa-user-plus"></i> Create Seller Account
+                </button>
+              </div>
+            </div>
+
+            <div class="switch-auth">
+              Already have an account?
+              <a href="#" id="show-login">
+                <i class="fas fa-arrow-left"></i> Back to Login
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <nav class="footer-nav">
+          <a href="../index.html">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+          <a href="../products.html">
+            <i class="fas fa-box"></i>
+            <span>Products</span>
+          </a>
+          <a href="sellers dashboard.html">
+            <i class="fas fa-user"></i>
+            <span>Account</span>
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      // Theme toggle functionality - moved outside DOMContentLoaded for global access
+      function toggleTheme() {
+        const body = document.body;
+        const toggle = document.getElementById("theme-toggle");
+
+        body.classList.toggle("light-theme");
+
+        const isLight = body.classList.contains("light-theme");
+        if (toggle) toggle.checked = isLight;
+
+        // Save theme preference
+        localStorage.setItem("theme", isLight ? "light" : "dark");
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const loginForm = document.getElementById("login-form");
+        const signupForm = document.getElementById("signup-form");
+        const showSignupBtn = document.getElementById("show-signup");
+        const showLoginBtn = document.getElementById("show-login");
+        const successMessage = document.getElementById("successMessage");
+        const successText = document.getElementById("successText");
+        const photoUpload = document.getElementById("photoUpload");
+        const uploadTrigger = document.getElementById("uploadTrigger");
+        const photoPreview = document.getElementById("photoPreview");
+        const profilePhoto = document.getElementById("profilePhoto");
+        const themeToggle = document.getElementById("theme-toggle");
+        const rotatingText = document.getElementById("rotating-text");
+        const createSellerBtn = document.getElementById("create-seller-btn");
+        const accountNumberInput = document.getElementById("account-number");
+
+        // National ID Dual Upload elements
+        const nationalIdFrontUpload = document.getElementById(
+          "nationalIdFrontUpload"
+        );
+        const nationalIdFrontTrigger = document.getElementById(
+          "nationalIdFrontTrigger"
+        );
+        const nationalIdFrontPreview = document.getElementById(
+          "nationalIdFrontPreview"
+        );
+        const nationalIdFrontImage = document.getElementById(
+          "nationalIdFrontImage"
+        );
+        const nationalIdFrontRemove = document.getElementById(
+          "nationalIdFrontRemove"
+        );
+
+        const nationalIdBackUpload = document.getElementById(
+          "nationalIdBackUpload"
+        );
+        const nationalIdBackTrigger = document.getElementById(
+          "nationalIdBackTrigger"
+        );
+        const nationalIdBackPreview = document.getElementById(
+          "nationalIdBackPreview"
+        );
+        const nationalIdBackImage = document.getElementById(
+          "nationalIdBackImage"
+        );
+        const nationalIdBackRemove = document.getElementById(
+          "nationalIdBackRemove"
+        );
+
+        // Section toggle elements
+        const toggleButtons = document.querySelectorAll(".toggle-btn");
+        const formSections = document.querySelectorAll(".form-section");
+        const nextButtons = document.querySelectorAll(".next-section");
+        const prevButtons = document.querySelectorAll(".prev-section");
+
+        // Rotating text messages
+        const messages = [
+          "Join thousands of successful sellers on our platform and reach millions of customers worldwide",
+          "Access powerful analytics tools to optimize your sales and grow your business",
+          "Benefit from our low 5% commission rate with no hidden fees or monthly subscriptions",
+          "Get your products in front of millions of active buyers searching for quality products",
+          "Enjoy dedicated seller support and resources to help you succeed in the marketplace",
+          "Leverage our integrated shipping solutions for seamless order fulfillment",
+          "Build your brand with customizable storefronts and professional product listings",
+        ];
+
+        let currentMessageIndex = 0;
+
+        function rotateMessage() {
+          rotatingText.style.opacity = 0;
+          setTimeout(() => {
+            currentMessageIndex = (currentMessageIndex + 1) % messages.length;
+            rotatingText.textContent = messages[currentMessageIndex];
+            rotatingText.style.opacity = 1;
+          }, 500);
+        }
+
+        // Rotate message every 5 seconds
+        setInterval(rotateMessage, 5000);
+
+        // Section toggle functionality
+        toggleButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const targetSection = this.getAttribute("data-section");
+
+            // Update active toggle button
+            toggleButtons.forEach((btn) => btn.classList.remove("active"));
+            this.classList.add("active");
+
+            // Show target section
+            formSections.forEach((section) => {
+              section.classList.remove("active");
+              if (section.id === `${targetSection}-section`) {
+                section.classList.add("active");
+              }
+            });
+          });
+        });
+
+        // Next section buttons
+        nextButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const targetSection = this.getAttribute("data-next");
+
+            // Update active toggle button
+            toggleButtons.forEach((btn) => btn.classList.remove("active"));
+            document
+              .querySelector(`.toggle-btn[data-section="${targetSection}"]`)
+              .classList.add("active");
+
+            // Show target section
+            formSections.forEach((section) => {
+              section.classList.remove("active");
+              if (section.id === `${targetSection}-section`) {
+                section.classList.add("active");
+              }
+            });
+          });
+        });
+
+        // Previous section buttons
+        prevButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const targetSection = this.getAttribute("data-prev");
+
+            // Update active toggle button
+            toggleButtons.forEach((btn) => btn.classList.remove("active"));
+            document
+              .querySelector(`.toggle-btn[data-section="${targetSection}"]`)
+              .classList.add("active");
+
+            // Show target section
+            formSections.forEach((section) => {
+              section.classList.remove("active");
+              if (section.id === `${targetSection}-section`) {
+                section.classList.add("active");
+              }
+            });
+          });
+        });
+
+        // Toggle between login and signup forms
+        showSignupBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          loginForm.style.display = "none";
+          signupForm.style.display = "block";
+          successMessage.style.display = "none";
+        });
+
+        showLoginBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          signupForm.style.display = "none";
+          loginForm.style.display = "block";
+          successMessage.style.display = "none";
+        });
+
+        // Photo upload functionality
+        uploadTrigger.addEventListener("click", function () {
+          photoUpload.click();
+        });
+
+        photoUpload.addEventListener("change", function () {
+          if (this.files && this.files[0]) {
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+              profilePhoto.src = e.target.result;
+              profilePhoto.style.display = "block";
+              photoPreview.querySelector("i").style.display = "none";
+            };
+
+            reader.readAsDataURL(this.files[0]);
+          }
+        });
+
+        // National ID Front upload functionality
+        nationalIdFrontTrigger.addEventListener("click", function () {
+          nationalIdFrontUpload.click();
+        });
+
+        nationalIdFrontUpload.addEventListener("change", function () {
+          if (this.files && this.files[0]) {
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+              nationalIdFrontImage.src = e.target.result;
+              nationalIdFrontImage.style.display = "block";
+              nationalIdFrontPreview.querySelector("i").style.display = "none";
+              nationalIdFrontPreview.querySelector("p").style.display = "none";
+              nationalIdFrontRemove.style.display = "inline-flex";
+            };
+
+            reader.readAsDataURL(this.files[0]);
+          }
+        });
+
+        nationalIdFrontRemove.addEventListener("click", function () {
+          nationalIdFrontImage.style.display = "none";
+          nationalIdFrontPreview.querySelector("i").style.display = "block";
+          nationalIdFrontPreview.querySelector("p").style.display = "block";
+          nationalIdFrontRemove.style.display = "none";
+          nationalIdFrontUpload.value = "";
+        });
+
+        // National ID Back upload functionality
+        nationalIdBackTrigger.addEventListener("click", function () {
+          nationalIdBackUpload.click();
+        });
+
+        nationalIdBackUpload.addEventListener("change", function () {
+          if (this.files && this.files[0]) {
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+              nationalIdBackImage.src = e.target.result;
+              nationalIdBackImage.style.display = "block";
+              nationalIdBackPreview.querySelector("i").style.display = "none";
+              nationalIdBackPreview.querySelector("p").style.display = "none";
+              nationalIdBackRemove.style.display = "inline-flex";
+            };
+
+            reader.readAsDataURL(this.files[0]);
+          }
+        });
+
+        nationalIdBackRemove.addEventListener("click", function () {
+          nationalIdBackImage.style.display = "none";
+          nationalIdBackPreview.querySelector("i").style.display = "block";
+          nationalIdBackPreview.querySelector("p").style.display = "block";
+          nationalIdBackRemove.style.display = "none";
+          nationalIdBackUpload.value = "";
+        });
+
+        // Login form submission
+        loginForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const isEmailValid = validateLoginEmail();
+          const isPasswordValid = validateLoginPassword();
+
+          if (isEmailValid && isPasswordValid) {
+            // Simulate successful login
+            successText.textContent =
+              "Login successful! Redirecting to your dashboard...";
+            successMessage.style.display = "flex";
+            loginForm.reset();
+
+            setTimeout(function () {
+              // Redirect to seller dashboard
+              window.location.href = "sellers dashboard.html";
+            }, 1500);
+          }
+        });
+
+        // Signup form submission - FIXED
+        signupForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          console.log("Create Seller Account button clicked");
+
+          // Validate all required fields
+          const isFirstNameValid = validateFirstName();
+          const isLastNameValid = validateLastName();
+          const isEmailValid = validateSignupEmail();
+          const isPhoneValid = validatePhone();
+          const isBankNameValid = validateBankName();
+          const isAccountNumberValid = validateAccountNumber();
+          const isAccountNameValid = validateAccountName();
+
+          // Make National ID optional for testing
+          const isNationalIdValid = true;
+
+          console.log("Validation results:", {
+            firstName: isFirstNameValid,
+            lastName: isLastNameValid,
+            email: isEmailValid,
+            phone: isPhoneValid,
+            bank: isBankNameValid,
+            accountNumber: isAccountNumberValid,
+            accountName: isAccountNameValid,
+            nationalId: isNationalIdValid,
+          });
+
+          if (
+            isFirstNameValid &&
+            isLastNameValid &&
+            isEmailValid &&
+            isPhoneValid &&
+            isBankNameValid &&
+            isAccountNumberValid &&
+            isAccountNameValid &&
+            isNationalIdValid
+          ) {
+            console.log("All validations passed");
+
+            // Simulate successful signup
+            successText.textContent =
+              "Account created successfully! Redirecting to setup...";
+            successMessage.style.display = "flex";
+
+            // Scroll to show success message
+            successMessage.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+            });
+
+            // Reset form
+            signupForm.reset();
+
+            // Reset photo preview
+            if (profilePhoto) {
+              profilePhoto.style.display = "none";
+            }
+            if (photoPreview && photoPreview.querySelector("i")) {
+              photoPreview.querySelector("i").style.display = "block";
+            }
+
+            // Reset document previews
+            resetDocumentPreviews();
+
+            // Simulate API call delay
+            setTimeout(function () {
+              console.log("Redirecting to dashboard...");
+              // Redirect to seller dashboard
+              window.location.href = "sellers dashboard.html";
+            }, 2000);
+          } else {
+            console.log("Validation failed");
+            // Scroll to first error
+            const firstError = document.querySelector(".input-error");
+            if (firstError) {
+              firstError.scrollIntoView({
+                behavior: "smooth",
+                block: "center",
+              });
+            }
+          }
+        });
+
+        // Load saved theme on page load
+        const savedTheme = localStorage.getItem("theme");
+        const toggle = document.getElementById("theme-toggle");
+
+        if (savedTheme === "light") {
+          document.body.classList.add("light-theme");
+          if (toggle) toggle.checked = true;
+        }
+
+        // Validation functions for login form
+        function validateLoginEmail() {
+          const email = document.getElementById("login-email").value.trim();
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          const sellerIdRegex = /^FPS\d{6}$/i;
+
+          if (email === "") {
+            showError(
+              "login-email",
+              "login-email-error",
+              "Email or Seller ID is required"
+            );
+            return false;
+          } else if (!emailRegex.test(email) && !sellerIdRegex.test(email)) {
+            showError(
+              "login-email",
+              "login-email-error",
+              "Please enter a valid email or Seller ID (format: FPS123456)"
+            );
+            return false;
+          } else {
+            removeError("login-email", "login-email-error");
+            return true;
+          }
+        }
+
+        function validateLoginPassword() {
+          const password = document.getElementById("login-password").value;
+
+          if (password === "") {
+            showError(
+              "login-password",
+              "login-password-error",
+              "Password is required"
+            );
+            return false;
+          } else if (password.length < 8) {
+            showError(
+              "login-password",
+              "login-password-error",
+              "Password must be at least 8 characters"
+            );
+            return false;
+          } else {
+            removeError("login-password", "login-password-error");
+            return true;
+          }
+        }
+
+        // Validation functions for signup form
+        function validateFirstName() {
+          const firstName = document.getElementById("first-name").value.trim();
+
+          if (firstName === "") {
+            showError(
+              "first-name",
+              "first-name-error",
+              "First name is required"
+            );
+            return false;
+          } else if (firstName.length < 2) {
+            showError(
+              "first-name",
+              "first-name-error",
+              "First name must be at least 2 characters"
+            );
+            return false;
+          } else {
+            removeError("first-name", "first-name-error");
+            return true;
+          }
+        }
+
+        function validateLastName() {
+          const lastName = document.getElementById("last-name").value.trim();
+
+          if (lastName === "") {
+            showError("last-name", "last-name-error", "Last name is required");
+            return false;
+          } else if (lastName.length < 2) {
+            showError(
+              "last-name",
+              "last-name-error",
+              "Last name must be at least 2 characters"
+            );
+            return false;
+          } else {
+            removeError("last-name", "last-name-error");
+            return true;
+          }
+        }
+
+        function validateSignupEmail() {
+          const email = document.getElementById("signup-email").value.trim();
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (email === "") {
+            showError(
+              "signup-email",
+              "signup-email-error",
+              "Email is required"
+            );
+            return false;
+          } else if (!emailRegex.test(email)) {
+            showError(
+              "signup-email",
+              "signup-email-error",
+              "Please enter a valid email address"
+            );
+            return false;
+          } else {
+            removeError("signup-email", "signup-email-error");
+            return true;
+          }
+        }
+
+        function validatePhone() {
+          const phone = document.getElementById("phone").value.trim();
+          const phoneRegex = /^\d{10}$/;
+
+          if (phone === "") {
+            showError("phone", "phone-error", "Phone number is required");
+            return false;
+          } else if (!phoneRegex.test(phone.replace(/\D/g, ""))) {
+            showError(
+              "phone",
+              "phone-error",
+              "Please enter a valid 10-digit phone number"
+            );
+            return false;
+          } else {
+            removeError("phone", "phone-error");
+            return true;
+          }
+        }
+
+        function validateBankName() {
+          const bankName = document.getElementById("bank-name").value;
+
+          if (bankName === "") {
+            showError(
+              "bank-name",
+              "bank-name-error",
+              "Please select your bank"
+            );
+            return false;
+          } else {
+            removeError("bank-name", "bank-name-error");
+            return true;
+          }
+        }
+
+        // UPDATED: Validate account number to exactly 10 digits
+        function validateAccountNumber() {
+          const accountNumber = document
+            .getElementById("account-number")
+            .value.trim();
+          const accountRegex = /^\d{10}$/; // Changed to exactly 10 digits
+
+          if (accountNumber === "") {
+            showError(
+              "account-number",
+              "account-number-error",
+              "Account number is required"
+            );
+            return false;
+          } else if (!accountRegex.test(accountNumber)) {
+            showError(
+              "account-number",
+              "account-number-error",
+              "Please enter a valid 10-digit account number"
+            );
+            return false;
+          } else {
+            removeError("account-number", "account-number-error");
+            return true;
+          }
+        }
+
+        function validateAccountName() {
+          const accountName = document
+            .getElementById("account-name")
+            .value.trim();
+
+          if (accountName === "") {
+            showError(
+              "account-name",
+              "account-name-error",
+              "Account name is required"
+            );
+            return false;
+          } else if (accountName.length < 2) {
+            showError(
+              "account-name",
+              "account-name-error",
+              "Account name must be at least 2 characters"
+            );
+            return false;
+          } else {
+            removeError("account-name", "account-name-error");
+            return true;
+          }
+        }
+
+        function validateNationalId() {
+          const frontUploaded =
+            nationalIdFrontImage &&
+            nationalIdFrontImage.style.display === "block";
+          const backUploaded =
+            nationalIdBackImage &&
+            nationalIdBackImage.style.display === "block";
+
+          // If neither is uploaded, that's okay (optional)
+          if (!frontUploaded && !backUploaded) {
+            removeError(
+              "nationalIdFrontPreview",
+              "nationalIdFrontPreview-error"
+            );
+            return true;
+          }
+
+          // If one is uploaded but not the other, show error
+          if (
+            (frontUploaded && !backUploaded) ||
+            (!frontUploaded && backUploaded)
+          ) {
+            showError(
+              "nationalIdFrontPreview",
+              "nationalIdFrontPreview-error",
+              "Please upload both front and back sides of your National ID, or remove both"
+            );
+            return false;
+          }
+
+          // Both are uploaded
+          removeError("nationalIdFrontPreview", "nationalIdFrontPreview-error");
+          return true;
+        }
+
+        // Helper functions for error handling
+        function showError(inputId, errorElementId, message) {
+          const input = document.getElementById(inputId);
+          const errorElement = document.getElementById(errorElementId);
+
+          if (errorElement) {
+            errorElement.textContent = message;
+            errorElement.style.display = "block";
+          }
+
+          if (input) {
+            input.classList.add("input-error");
+
+            // Add shake animation for better UX
+            input.style.animation = "shake 0.5s";
+            setTimeout(() => {
+              input.style.animation = "";
+            }, 500);
+          }
+        }
+
+        function removeError(inputId, errorElementId) {
+          const input = document.getElementById(inputId);
+          const errorElement = document.getElementById(errorElementId);
+
+          if (errorElement) {
+            errorElement.style.display = "none";
+          }
+
+          if (input) {
+            input.classList.remove("input-error");
+          }
+        }
+
+        // Reset document previews
+        function resetDocumentPreviews() {
+          // National ID Front
+          nationalIdFrontImage.style.display = "none";
+          nationalIdFrontPreview.querySelector("i").style.display = "block";
+          nationalIdFrontPreview.querySelector("p").style.display = "block";
+          nationalIdFrontRemove.style.display = "none";
+          nationalIdFrontUpload.value = "";
+
+          // National ID Back
+          nationalIdBackImage.style.display = "none";
+          nationalIdBackPreview.querySelector("i").style.display = "block";
+          nationalIdBackPreview.querySelector("p").style.display = "block";
+          nationalIdBackRemove.style.display = "none";
+          nationalIdBackUpload.value = "";
+        }
+
+        // Forgot password link
+        document
+          .querySelector(".forgot-password")
+          .addEventListener("click", function (e) {
+            e.preventDefault();
+            const email = prompt(
+              "Please enter your email to reset your password:"
+            );
+            if (email) {
+              alert(
+                `Password reset link has been sent to ${email}. Please check your inbox.`
+              );
+            }
+          });
+
+        // Add real-time validation for better UX
+        function setupRealTimeValidation() {
+          // Add input event listeners for real-time validation
+          const signupInputs = [
+            "first-name",
+            "last-name",
+            "signup-email",
+            "phone",
+            "bank-name",
+            "account-number",
+            "account-name",
+          ];
+
+          signupInputs.forEach((inputId) => {
+            const input = document.getElementById(inputId);
+            if (input) {
+              input.addEventListener("blur", function () {
+                switch (inputId) {
+                  case "first-name":
+                    validateFirstName();
+                    break;
+                  case "last-name":
+                    validateLastName();
+                    break;
+                  case "signup-email":
+                    validateSignupEmail();
+                    break;
+                  case "phone":
+                    validatePhone();
+                    break;
+                  case "bank-name":
+                    validateBankName();
+                    break;
+                  case "account-number":
+                    validateAccountNumber();
+                    break;
+                  case "account-name":
+                    validateAccountName();
+                    break;
+                }
+              });
+            }
+          });
+
+          // Add input restriction for account number (only digits, max 10)
+          accountNumberInput.addEventListener("input", function () {
+            // Remove any non-digit characters
+            this.value = this.value.replace(/\D/g, "");
+
+            // Limit to 10 characters
+            if (this.value.length > 10) {
+              this.value = this.value.slice(0, 10);
+            }
+          });
+        }
+
+        // Initialize real-time validation
+        setupRealTimeValidation();
+      });
+    </script>
+  </body>
+</html>

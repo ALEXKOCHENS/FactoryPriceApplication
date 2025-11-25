@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FactoryPrice - Seller Guide</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/sellersguide.css" />
+    <script src="assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <a href="index.html" style="text-decoration: none">
+        <div class="logo">
+          <img src="assets/images/finallogo.png" alt="application logo" />
+          <span>FactoryPrice</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="offer-promotion.html">Deals</a>
+        <a href="blog.html">Blog</a>
+        <a href="sellerscommunity.html">Sellers Community</a>
+        <a href="sellersguide.html" class="active">Seller Guide</a>
+      </nav>
+
+      <div class="nav-icons">
+        <div
+          class="theme-toggle theme-switch-ready"
+          id="theme-toggle"
+          data-theme-class="light-theme"
+          role="switch"
+          tabindex="0"
+          aria-checked="false"
+        >
+          <i class="theme-toggle__icon" aria-hidden="true"></i>
+          <label class="theme-switch">
+            <input type="checkbox" aria-label="Toggle theme" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-label">Theme</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Seller Guide Page Content -->
+    <div class="guide-page">
+      <div class="page-header">
+        <h1 class="page-title">FactoryPrice Seller Guide</h1>
+        <p class="page-subtitle">
+          Everything you need to know to start, manage, and grow your business
+          on FactoryPrice.
+        </p>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="tab-navigation">
+        <button class="tab-btn active" data-tab="getting-started">
+          Getting Started
+        </button>
+        <button class="tab-btn" data-tab="product-management">
+          Product Management
+        </button>
+        <button class="tab-btn" data-tab="orders-shipping">
+          Orders & Shipping
+        </button>
+        <button class="tab-btn" data-tab="marketing">Marketing & Growth</button>
+      </div>
+
+      <!-- Getting Started Tab -->
+      <div class="tab-content active" id="getting-started-tab">
+        <div class="seller-benefits">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-user-plus"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Create Your Seller Account</h3>
+              <p class="benefit-description">
+                Sign up as a seller in just a few minutes. Provide basic
+                information and verify your identity to get started.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-store"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Set Up Your Store</h3>
+              <p class="benefit-description">
+                Customize your storefront with your brand colors, logo, and
+                banner to create a unique shopping experience.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-wallet"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Configure Payment Methods</h3>
+              <p class="benefit-description">
+                Set up your payment preferences to receive payments securely and
+                on time for your sales.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Requirements Section -->
+        <div class="requirements">
+          <h2 class="section-title">
+            <i class="fas fa-clipboard-check"></i> Seller Requirements
+          </h2>
+          <div class="requirements-list">
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Valid government-issued ID for verification</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Bank account for receiving payments</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Tax information for compliance</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Product inventory ready to sell</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>High-quality product images</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Understanding of seller policies</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Preview -->
+        <div class="dashboard-preview">
+          <div class="dashboard-header">
+            <h3 class="dashboard-title">Seller Dashboard Preview</h3>
+            <div class="dashboard-tabs">
+              <div class="dashboard-tab active">Overview</div>
+              <div class="dashboard-tab">Products</div>
+              <div class="dashboard-tab">Orders</div>
+              <div class="dashboard-tab">Analytics</div>
+            </div>
+          </div>
+
+          <div class="dashboard-content">
+            <div>
+              <div class="dashboard-stats">
+                <div class="stat-card">
+                  <div class="stat-value">$1,247</div>
+                  <div class="stat-label">Revenue (30 days)</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value">42</div>
+                  <div class="stat-label">Orders (30 days)</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value">4.8</div>
+                  <div class="stat-label">Avg. Rating</div>
+                </div>
+              </div>
+
+              <div class="dashboard-chart">
+                <p>Sales Performance Chart Visualization</p>
+              </div>
+            </div>
+
+            <div class="dashboard-orders">
+              <h4>Recent Orders</h4>
+              <div class="order-item">
+                <span>#ORD-7842</span>
+                <span>$89.99</span>
+              </div>
+              <div class="order-item">
+                <span>#ORD-7841</span>
+                <span>$124.50</span>
+              </div>
+              <div class="order-item">
+                <span>#ORD-7840</span>
+                <span>$67.25</span>
+              </div>
+              <div class="order-item">
+                <span>#ORD-7839</span>
+                <span>$45.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+          <h2 class="section-title">
+            <i class="far fa-question-circle"></i> Getting Started FAQ
+          </h2>
+          <div class="faq-container">
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How much does it cost to sell on FactoryPrice?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  It's free to create a seller account and list your products.
+                  We charge a commission fee only when you make a sale, which
+                  varies by product category (typically 5-15%).
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How long does account verification take?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Account verification usually takes 1-2 business days. You'll
+                  receive an email notification once your account is approved
+                  and ready for selling.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Can I sell internationally?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Yes! We offer international selling options. You can choose
+                  which countries you want to ship to and we'll handle customs
+                  documentation.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+          <h2 class="cta-title">Ready to Start Selling?</h2>
+          <p class="cta-description">
+            Join thousands of successful sellers on FactoryPrice. Turn your
+            passion into profit and grow your business with our powerful
+            platform.
+          </p>
+          <div class="cta-buttons">
+            <a href="sellers/sellers login.html">
+              <button class="btn btn-primary">
+                <i class="fas fa-store"></i>
+                Start Selling Now
+              </button>
+            </a>
+            <button class="btn btn-secondary">
+              <i class="fas fa-file-alt"></i>
+              Download Seller Guide
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Management Tab -->
+      <div class="tab-content" id="product-management-tab">
+        <div class="seller-benefits">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-upload"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Add Products Easily</h3>
+              <p class="benefit-description">
+                Use our intuitive product upload system with bulk import options
+                to quickly add your entire inventory.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-images"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Optimize Product Images</h3>
+              <p class="benefit-description">
+                Learn best practices for product photography to make your
+                listings stand out and attract more buyers.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-tags"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Effective Pricing Strategies</h3>
+              <p class="benefit-description">
+                Set competitive prices with our pricing tools and analytics to
+                maximize your sales and profits.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Listing Tips -->
+        <div class="requirements">
+          <h2 class="section-title">
+            <i class="fas fa-lightbulb"></i> Product Listing Best Practices
+          </h2>
+          <div class="requirements-list">
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>
+                  Use high-quality, professional product images from multiple
+                  angles
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>
+                  Write clear, detailed product descriptions with key features
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>
+                  Use relevant keywords in your product titles and descriptions
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Set competitive prices based on market research</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Offer multiple variants (sizes, colors) when applicable</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Keep inventory updated to avoid overselling</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+          <h2 class="section-title">
+            <i class="far fa-question-circle"></i> Product Management FAQ
+          </h2>
+          <div class="faq-container">
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How many products can I list?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  There's no limit to how many products you can list on Factory
+                  Price. You can list as many items as you want across different
+                  categories.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Can I edit my listings after they're published?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Yes, you can edit your product listings at any time. Changes
+                  typically take effect within minutes of saving.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>What product categories are restricted?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  We have restrictions on certain categories like
+                  pharmaceuticals, weapons, and hazardous materials. Check our
+                  Prohibited Items Policy for details.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders & Shipping Tab -->
+      <div class="tab-content" id="orders-shipping-tab">
+        <div class="seller-benefits">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-shipping-fast"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Order Management</h3>
+              <p class="benefit-description">
+                Easily track, process, and fulfill orders with our streamlined
+                order management system.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-box-open"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Packaging & Shipping</h3>
+              <p class="benefit-description">
+                Access discounted shipping rates and print labels directly from
+                your seller dashboard.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-undo-alt"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Returns & Refunds</h3>
+              <p class="benefit-description">
+                Manage returns and refunds efficiently with our automated return
+                processing system.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipping Options -->
+        <div class="requirements">
+          <h2 class="section-title">
+            <i class="fas fa-truck"></i> Shipping Options
+          </h2>
+          <div class="requirements-list">
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-shipping-fast"></i>
+              </div>
+              <div class="requirement-text">
+                <p>
+                  <strong>Standard Shipping:</strong> 3-7 business days with
+                  tracking
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-rocket"></i>
+              </div>
+              <div class="requirement-text">
+                <p>
+                  <strong>Express Shipping:</strong> 1-3 business days with
+                  priority handling
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-globe"></i>
+              </div>
+              <div class="requirement-text">
+                <p>
+                  <strong>International Shipping:</strong> Available to 100+
+                  countries worldwide
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-store"></i>
+              </div>
+              <div class="requirement-text">
+                <p>
+                  <strong>Local Pickup:</strong> Allow customers to pick up
+                  orders from your location
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+          <h2 class="section-title">
+            <i class="far fa-question-circle"></i> Orders & Shipping FAQ
+          </h2>
+          <div class="faq-container">
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How do I handle order cancellations?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  You can cancel orders from your dashboard before they're
+                  shipped. Once shipped, customers need to initiate returns
+                  through our system.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>What shipping carriers do you work with?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  We partner with major carriers including USPS, UPS, FedEx, and
+                  DHL for domestic and international shipping at discounted
+                  rates.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How are shipping costs calculated?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Shipping costs are based on package weight, dimensions,
+                  destination, and shipping speed. You can set flat rates or
+                  calculated shipping.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marketing & Growth Tab -->
+      <div class="tab-content" id="marketing-tab">
+        <div class="seller-benefits">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-bullhorn"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Promotional Tools</h3>
+              <p class="benefit-description">
+                Run promotions, discounts, and flash sales to attract more
+                customers and boost sales.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Sales Analytics</h3>
+              <p class="benefit-description">
+                Gain insights into your sales performance, customer behavior,
+                and product trends.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Customer Engagement</h3>
+              <p class="benefit-description">
+                Build customer loyalty with review management, email marketing,
+                and personalized offers.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Growth Strategies -->
+        <div class="requirements">
+          <h2 class="section-title">
+            <i class="fas fa-seedling"></i> Growth Strategies
+          </h2>
+          <div class="requirements-list">
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-star"></i>
+              </div>
+              <div class="requirement-text">
+                <p>
+                  <strong>Optimize for Search:</strong> Use relevant keywords in
+                  titles and descriptions to improve visibility
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-images"></i>
+              </div>
+              <div class="requirement-text">
+                <p>
+                  <strong>High-Quality Visuals:</strong> Invest in professional
+                  product photography
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-comment-alt"></i>
+              </div>
+              <div class="requirement-text">
+                <p>
+                  <strong>Encourage Reviews:</strong> Follow up with customers
+                  to request feedback
+                </p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-tags"></i>
+              </div>
+              <div class="requirement-text">
+                <p>
+                  <strong>Competitive Pricing:</strong> Regularly monitor
+                  competitor pricing
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+          <h2 class="section-title">
+            <i class="far fa-question-circle"></i> Marketing & Growth FAQ
+          </h2>
+          <div class="faq-container">
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How can I improve my product visibility?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Optimize your product listings with relevant keywords,
+                  high-quality images, competitive pricing, and encourage
+                  positive reviews from customers.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Are there advertising options on FactoryPrice?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Yes, we offer sponsored product placements and banner
+                  advertising options to help increase your product visibility.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How do I handle negative reviews?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Respond professionally to negative reviews, address concerns,
+                  and offer solutions. This shows potential customers you care
+                  about service quality.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#" class="back-to-top" aria-label="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+    <script src="assets/js/sellersguide.js"></script>
+  </body>
+</html>

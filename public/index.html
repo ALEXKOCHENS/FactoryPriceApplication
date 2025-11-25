@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="icon" type="image/png" href="assets/images/finallogo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- SEO Meta Tags -->
+    <meta
+      name="description"
+      content="FactoryPrice Shop offers innovative, high-quality tech products — from laptops and phones to accessories — designed to power your digital life."
+    />
+    <meta
+      name="keywords"
+      content="FactoryPrice, ecommerce, online shop, laptops, phones, accessories, tech store, Uganda, electronics"
+    />
+    <meta name="author" content="FactoryPrice" />
+    <meta name="robots" content="index, follow" />
+    <!-- Open Graph / Facebook -->
+    <meta
+      property="og:title"
+      content="FactoryPrice Shop | Smart Tech Marketplace"
+    />
+    <meta
+      property="og:description"
+      content="Shop premium tech products and accessories designed to power your digital journey."
+    />
+    <meta
+      property="og:image"
+      content="https://yourdomain.com/assets/images/preview-banner.jpg"
+    />
+    <meta property="og:url" content="https://yourdomain.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FactoryPrice Shop" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="FactoryPrice shop | Smart Tech Marketplace"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore innovative, high-quality tech solutions from FactoryPrice shop."
+    />
+    <meta
+      name="twitter:image"
+      content="https://yourdomain.com/assets/images/preview-banner.jpg"
+    />
+
+    <title>FactoryPrice - Your Ultimate Shopping Destination</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/index.css" />
+    <script src="assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-spinner">
+        <div class="loading-logo">
+          <img src="assets/images/finallogo.png" alt="Loading logo image" />
+        </div>
+      </div>
+      <div class="loading-text" id="loading-text">Creating account...</div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <img src="assets/images/finallogo.png" alt="application logo" />
+          <span class="logo-text">FactoryPrice</span>
+        </div>
+
+        <!-- Desktop Search -->
+        <div class="search-container">
+          <div class="search-box">
+            <input
+              type="text"
+              class="search-input"
+              id="search-input"
+              placeholder="Search products, brands..."
+            />
+            <button class="search-button" id="search-button">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+          <div class="search-results" id="search-results">
+            <!-- Search results will be populated here -->
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="products.html">Products</a>
+          <!-- UPDATED: Changed Categories to Sell -->
+          <a href="sellerlogin.html">Sell</a>
+          <a href="offer-promotion.html">Deals</a>
+        </nav>
+
+        <!-- Desktop Auth Buttons -->
+        <div class="auth-buttons">
+          <a
+            href="#"
+            class="auth-btn auth-support-btn login-btn"
+            id="desktop-login-btn"
+          >
+            <span>Login</span>
+          </a>
+          <a
+            href="#"
+            class="auth-btn auth-support-btn register-btn"
+            id="desktop-register-btn"
+          >
+            <span>Register</span>
+          </a>
+        </div>
+
+        <div class="header-icons">
+          <a href="#" class="icon-with-text" id="wishlist-icon">
+            <i class="far fa-heart"></i>
+            <span class="icon-label">Wishlist</span>
+            <span class="wishlist-count" id="wishlist-count">0</span>
+          </a>
+          <a href="#" class="icon-with-text" id="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="icon-label">Cart</span>
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+
+          <button class="mobile-search-toggle" id="mobile-search-toggle">
+            <i class="fas fa-search"></i>
+          </button>
+          <div
+            class="theme-toggle theme-switch-ready"
+            id="theme-toggle"
+            data-theme-class="light-theme"
+            role="switch"
+            tabindex="0"
+            aria-checked="false"
+          >
+            <i class="theme-toggle__icon" aria-hidden="true"></i>
+            <label class="theme-switch">
+              <input type="checkbox" aria-label="Toggle theme" />
+              <span class="slider"></span>
+            </label>
+            <span class="theme-label">Theme</span>
+          </div>
+        </div>
+
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="mobile-search-container" id="mobile-search-container">
+        <div class="mobile-search-box">
+          <input
+            type="text"
+            class="mobile-search-input"
+            id="mobile-search-input"
+            placeholder="Search products..."
+          />
+          <button class="mobile-search-button" id="mobile-search-button">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+        <div class="mobile-search-results" id="mobile-search-results">
+          <!-- Mobile search results will be populated here -->
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-header">
+        <span style="color: gold; font-size: 25px">Menu</span>
+        <button class="close-menu" id="close-menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="mobile-menu-links">
+        <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+        <a href="products.html"><i class="fas fa-box"></i> Products</a>
+        <!-- UPDATED: Changed Categories to Sell -->
+        <a href="sellerlogin.html"
+          ><i class="fa-solid fa-money-bill-wave"></i> Sell</a
+        >
+        <a href="offer-promotion.html"><i class="fas fa-tag"></i> Deals</a>
+
+        <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+        <a href="useracc.html"><i class="far fa-user"></i> Your Account</a>
+        <a href="#" class="login-link" id="mobile-login-link"
+          ><i class="fas fa-sign-in-alt"></i> Login</a
+        >
+        <a href="#" class="register-link" id="mobile-register-link"
+          ><i class="fas fa-user-plus"></i> Register</a
+        >
+        <a href="#" class="cart-link" id="mobile-cart-link"
+          ><i class="fas fa-shopping-cart"></i>Your Cart</a
+        >
+        <a href="#" class="wishlist-link" id="mobile-wishlist-link"
+          ><i class="far fa-heart"></i>Your Wishlist</a
+        >
+      </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-slides">
+          <div
+            class="hero-slide active"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            "
+          >
+            <div class="hero-content">
+              <h1 class="hero-title">Summer Sale Up To 70% Off</h1>
+              <p class="hero-subtitle" style="color: white">
+                Discover amazing deals on your favorite products. Limited time
+                offer!
+              </p>
+              <a href="####" class="hero-btn">Shop Now</a>
+            </div>
+          </div>
+          <div
+            class="hero-slide"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            "
+          >
+            <div class="hero-content">
+              <h1 class="hero-title">New Arrivals Just Landed</h1>
+              <p class="hero-subtitle" style="color: white">
+                Be the first to explore our latest collection of premium
+                products.
+              </p>
+              <a href="#" class="hero-btn">Explore New Arrivals</a>
+            </div>
+          </div>
+          <div
+            class="hero-slide"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            "
+          >
+            <div class="hero-content">
+              <h1 class="hero-title">Free Shipping On Orders Over $50</h1>
+              <p class="hero-subtitle" style="color: white">
+                Shop with confidence and enjoy free delivery on eligible items.
+              </p>
+              <a href="products.html" class="hero-btn">Start Shopping</a>
+            </div>
+          </div>
+          <div
+            class="hero-slide"
+            style="
+              background-image: url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            "
+          >
+            <div class="hero-content">
+              <h1 class="hero-title">Premium Quality Guaranteed</h1>
+              <p class="hero-subtitle" style="color: white">
+                Shop from thousands of trusted brands with satisfaction
+                guarantee.
+              </p>
+              <a href="#" class="hero-btn">Discover Brands</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero-indicators">
+          <div class="hero-indicator active" data-slide="0"></div>
+          <div class="hero-indicator" data-slide="1"></div>
+          <div class="hero-indicator" data-slide="2"></div>
+          <div class="hero-indicator" data-slide="3"></div>
+        </div>
+      </section>
+
+      <!-- UPDATED: Trending Products Section moved to come first -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Trending Products</h2>
+          <p class="section-subtitle">
+            Discover our most popular products this week
+          </p>
+        </div>
+        <div class="products-grid" id="trending-products">
+          <!-- Trending products will be loaded by JavaScript -->
+        </div>
+      </section>
+
+      <!-- UPDATED: Shop by Category Section moved to come after Trending Products -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Shop By Category</h2>
+          <p class="section-subtitle">
+            Browse through our wide range of product categories
+          </p>
+        </div>
+        <div class="categories-grid" id="categories-grid">
+          <!-- Categories will be loaded by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Featured Products</h2>
+          <p class="section-subtitle">
+            Handpicked selection of our best products
+          </p>
+        </div>
+        <div class="products-grid" id="featured-products">
+          <!-- Featured products will be loaded by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Promotional Banner Section -->
+      <section class="promo-section">
+        <div class="promo-container">
+          <div class="promo-slides">
+            <div class="promo-slide active" style="background-color: #ffd700">
+              <div class="promo-content">
+                <h2 class="promo-title">Flash Sale!</h2>
+                <p class="promo-subtitle">
+                  Up to 60% off on electronics. Limited time offer!
+                </p>
+                <a href="#" class="promo-btn">Shop Now</a>
+              </div>
+              <div class="promo-image">
+                <img
+                  src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                  alt="Flash Sale"
+                />
+              </div>
+            </div>
+            <div class="promo-slide" style="background-color: #ff6b6b">
+              <div class="promo-content">
+                <h2 class="promo-title">New Collection</h2>
+                <p class="promo-subtitle">
+                  Discover our latest fashion arrivals
+                </p>
+                <a href="#" class="promo-btn">Explore</a>
+              </div>
+              <div class="promo-image">
+                <img
+                  src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                  alt="New Collection"
+                />
+              </div>
+            </div>
+            <div class="promo-slide" style="background-color: #4ecdc4">
+              <div class="promo-content">
+                <h2 class="promo-title">Free Shipping</h2>
+                <p class="promo-subtitle">On all orders over $50. Shop now!</p>
+                <a href="#" class="promo-btn">Learn More</a>
+              </div>
+              <div class="promo-image">
+                <img
+                  src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                  alt="Free Shipping"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="promo-indicators">
+            <div class="promo-indicator active" data-slide="0"></div>
+            <div class="promo-indicator" data-slide="1"></div>
+            <div class="promo-indicator" data-slide="2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Best Sellers Section -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">Best Sellers</h2>
+          <p class="section-subtitle">
+            Our most popular products loved by customers
+          </p>
+        </div>
+        <div class="products-grid" id="best-sellers">
+          <!-- Best sellers will be loaded by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">What Our Customers Say</h2>
+          <p class="section-subtitle">Hear from our satisfied customers</p>
+        </div>
+        <div class="testimonials-container" id="testimonials-container">
+          <!-- Testimonials will be loaded by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Trust Section -->
+      <section class="trust-section">
+        <div class="section-header">
+          <h2 class="section-title">Why Customers Trust Us</h2>
+          <p class="section-subtitle">
+            Join thousands of satisfied customers who choose FactoryPrice for
+            quality and reliability
+          </p>
+        </div>
+        <div class="trust-stats">
+          <div class="trust-stat">
+            <div class="trust-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="trust-number">10K+</div>
+            <div class="trust-label">Happy Customers</div>
+            <div class="trust-description">Served with excellence</div>
+          </div>
+          <div class="trust-stat">
+            <div class="trust-icon">
+              <i class="fas fa-box-open"></i>
+            </div>
+            <div class="trust-number">5K+</div>
+            <div class="trust-label">Products</div>
+            <div class="trust-description">Wide selection available</div>
+          </div>
+          <div class="trust-stat">
+            <div class="trust-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <div class="trust-number">100+</div>
+            <div class="trust-label">Brands</div>
+            <div class="trust-description">Trusted partners</div>
+          </div>
+          <div class="trust-stat">
+            <div class="trust-icon">
+              <i class="fas fa-headset"></i>
+            </div>
+            <div class="trust-number">24/7</div>
+            <div class="trust-label">Support</div>
+            <div class="trust-description">Always here to help</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter Section -->
+      <section class="newsletter-section">
+        <div class="newsletter-container">
+          <h2 class="section-title">Subscribe to Our Newsletter</h2>
+          <p class="section-subtitle">
+            Get the latest updates on new products and exclusive offers
+          </p>
+          <form class="newsletter-form">
+            <input
+              type="email"
+              class="newsletter-input"
+              placeholder="Enter your email address"
+              required
+            />
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>FactoryPrice</h3>
+          <p>
+            Your one-stop destination for all your shopping needs. Discover
+            amazing products from sellers worldwide.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Company</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Customer Support</h3>
+          <ul class="footer-links">
+            <li><a href="FAQs.html">FAQs</a></li>
+            <li><a href="refund.html">Returns & Refunds</a></li>
+            <li><a href="shipping.html">Shipping Info</a></li>
+            <li><a href="sellersguide.html">Seller guide</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Payment Methods</h3>
+          <div class="payment-methods">
+            <a
+              href="payment.html"
+              class="payment-method mtn"
+              title="MTN Mobile Money"
+            >
+              <i class="payment-icon">MTN</i>
+            </a>
+            <a
+              href="payment.html"
+              class="payment-method airtel"
+              title="Airtel Money"
+            >
+              <i class="payment-icon">Airtel</i>
+            </a>
+            <a
+              href="payment.html"
+              class="payment-method credit"
+              title="Credit Card"
+            >
+              <i class="payment-icon fas fa-credit-card"></i>
+            </a>
+            <a
+              href="payment.html"
+              class="payment-method wallet"
+              title="FactoryPrice Wallet"
+            >
+              <i class="payment-icon fas fa-wallet"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>
+          &copy;FactoryPrice 2026 |
+          <a href="privacyPolicy.html" class="terms-link">Privacy Policy</a> |
+          <a href="terms-of-service.html" class="terms-link"
+            >Terms of Service</a
+          >
+        </p>
+      </div>
+    </footer>
+
+    <!-- Mobile Footer -->
+    <div class="mobile-footer">
+      <div class="mobile-footer-nav">
+        <a href="index.html" class="mobile-footer-item active">
+          <i class="fas fa-home"></i>
+          <span class="mobile-footer-label">Home</span>
+        </a>
+        <a href="products.html" class="mobile-footer-item">
+          <i class="fas fa-box"></i>
+          <span class="mobile-footer-label">Products</span>
+        </a>
+        <!-- UPDATED: Changed Categories to Sell -->
+        <a href="sellers/sellers login.html" class="mobile-footer-item">
+          <i class="fa-solid fa-money-bill-wave"></i>
+          <span class="mobile-footer-label">Sell</span>
+        </a>
+        <!-- UPDATED: Changed Account to open useracc.html -->
+        <a href="useracc.html" class="mobile-footer-item">
+          <i class="far fa-user"></i>
+          <span class="mobile-footer-label">Account</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="product-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Product Details</h3>
+          <button class="close-modal" id="close-product-modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="product-detail" id="product-detail-content">
+            <!-- Product details will be loaded by JavaScript -->
+          </div>
+          <div class="related-products" id="related-products">
+            <h3>You May Also Like</h3>
+            <div class="related-products-grid" id="related-products-grid">
+              <!-- Related products will be loaded by JavaScript -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Modal - UPDATED -->
+    <div class="auth-modal" id="auth-modal">
+      <div class="auth-modal-content">
+        <div class="auth-modal-header">
+          <h3 class="auth-modal-title">Welcome to Factory Price</h3>
+          <button class="close-modal" id="close-auth-modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="auth-modal-body">
+          <div class="auth-tabs">
+            <div class="auth-tab active" data-tab="login">Login</div>
+            <div class="auth-tab" data-tab="signup">Sign Up</div>
+          </div>
+
+          <div class="auth-content">
+            <!-- Login Form -->
+            <form class="auth-form active" id="login-form">
+              <div class="form-message" id="login-message"></div>
+
+              <div class="form-group">
+                <label for="login-email" class="form-label"
+                  >Email Address</label
+                >
+                <input
+                  type="email"
+                  id="login-email"
+                  class="form-input"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="login-password" class="form-label">Password</label>
+                <input
+                  type="password"
+                  id="login-password"
+                  class="form-input"
+                  placeholder="Enter your password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-target="login-password"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+
+              <div class="form-options">
+                <label class="remember-me">
+                  <input type="checkbox" class="checkbox" id="remember-me" />
+                  <span>Remember me</span>
+                </label>
+                <a href="#" class="forgot-password">Forgot password?</a>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-sign-in-alt"></i>
+                Sign In
+              </button>
+
+              <div class="auth-footer">
+                Don't have an account?
+                <a href="#" class="auth-link" data-switch="signup">Sign up</a>
+              </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form class="auth-form" id="signup-form">
+              <div class="form-message" id="signup-message"></div>
+
+              <div class="form-group">
+                <label for="signup-name" class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  id="signup-name"
+                  class="form-input"
+                  placeholder="Enter your full name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="signup-email" class="form-label"
+                  >Email Address</label
+                >
+                <input
+                  type="email"
+                  id="signup-email"
+                  class="form-input"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="signup-password" class="form-label">Password</label>
+                <input
+                  type="password"
+                  id="signup-password"
+                  class="form-input"
+                  placeholder="Create a password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-target="signup-password"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+                <div class="password-strength">
+                  <div
+                    class="password-strength-bar"
+                    id="password-strength-bar"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="signup-confirm-password" class="form-label"
+                  >Confirm Password</label
+                >
+                <input
+                  type="password"
+                  id="signup-confirm-password"
+                  class="form-input"
+                  placeholder="Confirm your password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="password-toggle"
+                  data-target="signup-confirm-password"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i>
+                Create Account
+              </button>
+
+              <p class="terms-text">
+                By creating an account, you agree to our
+                <a href="terms-of-service.html" class="terms-link"
+                  >Terms of Service</a
+                >
+                and
+                <a href="privacyPolicy.html" class="terms-link"
+                  >Privacy Policy</a
+                >.
+              </p>
+
+              <div class="auth-footer">
+                Already have an account?
+                <a href="#" class="auth-link" data-switch="login">Sign in</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cart-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Your Cart</h3>
+          <button class="close-modal" id="close-cart-modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="cart-items" id="cart-content">
+            <!-- Cart items will be loaded by JavaScript -->
+          </div>
+          <div class="cart-summary" id="cart-summary">
+            <!-- Cart summary will be loaded by JavaScript -->
+          </div>
+          <div class="cart-actions">
+            <button class="btn btn-primary" id="checkout-btn">
+              Proceed to Checkout
+            </button>
+
+            <!-- NEW: Security message -->
+            <div class="security-message">
+              <i class="fas fa-shield-alt"></i>
+              <span>Your checkout is secure</span>
+            </div>
+
+            <!-- NEW: Continue shopping button -->
+            <a
+              href="products.html"
+              class="continue-shopping-btn"
+              id="continue-shopping-btn"
+            >
+              Continue Shopping
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="modal" id="wishlist-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Your Wishlist</h3>
+          <button class="close-modal" id="close-wishlist-modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="wishlist-items" id="wishlist-content">
+            <!-- Wishlist items will be loaded by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#" class="back-to-top" aria-label="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+    <script src="assets/js/index.js"></script>
+  </body>
+</html>

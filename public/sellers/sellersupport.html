@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seller Support - FactoryPrice</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="sellerssupport.css" />
+  <script src="../assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <img src="../assets/images/finallogo.png" alt="application logo" />
+        <span>FactoryPrice</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="offer-promotion.html">Deals</a>
+        <a href="blog.html">Blog</a>
+        <a href="sellerscommunity.html">Sellers Community</a>
+        <a href="sellersupport.html" class="active">Seller Support</a>
+      </nav>
+
+      <div class="nav-icons">
+        <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
+          <i class="theme-toggle__icon" aria-hidden="true"></i>
+          <label class="theme-switch">
+            <input type="checkbox" aria-label="Toggle theme" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-label">Theme</span>
+        </div>
+      </div>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-header">
+        <div class="logo">
+          Menu
+          <span>FactoryPrice</span>
+        </div>
+        <button class="close-menu" id="close-menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="mobile-menu-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="products.html"><i class="fas fa-box"></i> Products</a>
+        <a href="offer-promotion.html"><i class="fas fa-tag"></i> Deals</a>
+        <a href="blog.html"><i class="fas fa-blog"></i> Blog</a>
+        <a href="sellerscommunity.html"
+          ><i class="fas fa-users"></i> Sellers Community</a
+        >
+        <a href="sellersupport.html" class="active"
+          ><i class="fas fa-headset"></i> Seller Support</a
+        >
+        <a href="form.html"><i class="far fa-user"></i>Your seller Account</a>
+      </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Seller Support Page Content -->
+    <div class="seller-support-page">
+      <div class="page-header">
+        <h1 class="page-title">Seller Support Center</h1>
+        <p class="page-subtitle">
+          Get the help you need to grow your business on FactoryPrice. Our
+          dedicated support team is here for you.
+        </p>
+      </div>
+
+      <!-- Support Stats -->
+      <div class="support-stats">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-value">24/7</div>
+          <div class="stat-label">Support Available</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div class="stat-value">15 min</div>
+          <div class="stat-label">Average Response Time</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-smile"></i>
+          </div>
+          <div class="stat-value">98%</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fas fa-globe"></i>
+          </div>
+          <div class="stat-value">50+</div>
+          <div class="stat-label">Countries Supported</div>
+        </div>
+      </div>
+
+      <!-- Support Options -->
+      <div class="support-options">
+        <div class="support-card">
+          <div class="support-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h3 class="support-title">Live Chat Support</h3>
+          <p class="support-description">
+            Get instant answers to your questions with our 24/7 live chat
+            support. Perfect for urgent issues and quick questions.
+          </p>
+          <ul class="support-features">
+            <li class="support-feature">
+              <i class="fas fa-check"></i>
+              <span>Instant connection with support agents</span>
+            </li>
+            <li class="support-feature">
+              <i class="fas fa-check"></i>
+              <span>File sharing for screenshots and documents</span>
+            </li>
+            <li class="support-feature">
+              <i class="fas fa-check"></i>
+              <span>Available in multiple languages</span>
+            </li>
+          </ul>
+          <button class="btn btn-primary" id="live-chat-btn">
+            <i class="fas fa-comment"></i>
+            Start Live Chat
+          </button>
+        </div>
+
+        <div class="support-card">
+          <div class="support-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h3 class="support-title">Email Support</h3>
+          <p class="support-description">
+            Send us detailed messages about complex issues. Our team will
+            respond with comprehensive solutions.
+          </p>
+          <ul class="support-features">
+            <li class="support-feature">
+              <i class="fas fa-check"></i>
+              <span>Detailed responses within 2 hours</span>
+            </li>
+            <li class="support-feature">
+              <i class="fas fa-check"></i>
+              <span>Attachment support for documents</span>
+            </li>
+            <li class="support-feature">
+              <i class="fas fa-check"></i>
+              <span>Ticket tracking and follow-ups</span>
+            </li>
+          </ul>
+          <button class="btn btn-primary" id="email-support-btn">
+            <i class="fas fa-envelope"></i>
+            Send Email
+          </button>
+        </div>
+
+        <div class="support-card">
+          <div class="support-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h3 class="support-title">Phone Support</h3>
+          <p class="support-description">
+            Speak directly with our support specialists for complex issues that
+            require detailed discussion.
+          </p>
+          <ul class="support-features">
+            <li class="support-feature">
+              <i class="fas fa-check"></i>
+              <span>Direct conversation with experts</span>
+            </li>
+            <li class="support-feature">
+              <i class="fas fa-check"></i>
+              <span>Screen sharing capabilities</span>
+            </li>
+            <li class="support-feature">
+              <i class="fas fa-check"></i>
+              <span>Callback scheduling available</span>
+            </li>
+          </ul>
+          <button class="btn btn-primary" id="call-support-btn">
+            <i class="fas fa-phone"></i>
+            Call Now <span class="call-number">075 503 8100</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Knowledge Base -->
+      <div class="knowledge-base">
+        <h2 class="kb-title"><i class="fas fa-book"></i> Knowledge Base</h2>
+        <p
+          class="section-content"
+          style="margin-bottom: 2rem; color: var(--text-secondary)"
+        >
+          Find answers to common questions in our comprehensive knowledge base.
+        </p>
+
+        <div class="kb-categories">
+          <div class="kb-category">
+            <h3 class="kb-category-title">Getting Started</h3>
+            <ul class="kb-links">
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Setting up your seller account
+                </a>
+              </li>
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Verifying your business
+                </a>
+              </li>
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Understanding seller fees
+                </a>
+              </li>
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Creating your first listing
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="kb-category">
+            <h3 class="kb-category-title">Order Management</h3>
+            <ul class="kb-links">
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Processing orders efficiently
+                </a>
+              </li>
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Shipping and fulfillment
+                </a>
+              </li>
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Handling returns and refunds
+                </a>
+              </li>
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Managing customer communication
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="kb-category">
+            <h3 class="kb-category-title">Payments & Finance</h3>
+            <ul class="kb-links">
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Setting up payment methods
+                </a>
+              </li>
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Understanding payout schedules
+                </a>
+              </li>
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Tax compliance guide
+                </a>
+              </li>
+              <li class="kb-link">
+                <a href="#">
+                  <i class="fas fa-chevron-right"></i>
+                  Financial reporting
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Support Team -->
+      <div class="support-team">
+        <h2 class="team-title">Meet Our Support Team</h2>
+        <div class="team-grid">
+          <div class="team-member">
+            <div class="member-avatar">
+              <img src="assets/images/linic.jpg" alt="linic" />
+            </div>
+            <h3 class="member-name">Linic Mushabenta</h3>
+            <div class="member-role">Senior Support Specialist</div>
+            <p class="member-description">
+              Expert in seller onboarding and account management with 5+ years
+              of experience.
+            </p>
+            <div class="member-contact">
+              <button class="contact-btn">
+                <a href="mailto:mushabentalinic@gmail.com">
+                  <i
+                    class="fas fa-envelope"
+                    style="color: rebeccapurple; font-size: 18px"
+                    title="send email"
+                  ></i>
+                </a>
+              </button>
+              <button class="contact-btn">
+                <a
+                  href="https://wa.me/0707764215"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i
+                    class="fab fa-whatsapp"
+                    style="color: green; font-size: 18px"
+                  ></i>
+                </a>
+              </button>
+            </div>
+          </div>
+
+          <div class="team-member">
+            <div class="member-avatar">
+              <img src="assets/images/alex.jpg" alt="alex" />
+            </div>
+            <h3 class="member-name">alex kochens</h3>
+            <div class="member-role">Technical Support Lead</div>
+            <p class="member-description">
+              Specializes in API integration, technical issues, and platform
+              optimization.
+            </p>
+            <div class="member-contact">
+              <button class="contact-btn">
+                <a href="mailto:mushabentalinic@gmail.com">
+                  <i
+                    class="fas fa-envelope"
+                    style="color: rebeccapurple; font-size: 18px"
+                    title="send email"
+                  ></i>
+                </a>
+              </button>
+              <button class="contact-btn">
+                <a
+                  href="https://wa.me/0755038100"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i
+                    class="fab fa-whatsapp"
+                    style="font-size: 18px; color: green"
+                  ></i>
+                </a>
+              </button>
+            </div>
+          </div>
+
+          <div class="team-member">
+            <div class="member-avatar">
+              <img src="assets/images/finallogo.png" alt="Emily Rodriguez" />
+            </div>
+            <h3 class="member-name">Emily Rodriguez</h3>
+            <div class="member-role">Business Development Manager</div>
+            <p class="member-description">
+              Helps sellers scale their businesses and optimize their Factory
+              Price presence.
+            </p>
+            <div class="member-contact">
+              <button class="contact-btn">
+                <a href="mailto:mushabentalinic@gmail.com">
+                  <i
+                    class="fas fa-envelope"
+                    style="color: rebeccapurple; font-size: 18px"
+                    title="send email"
+                  ></i>
+                </a>
+              </button>
+              <button class="contact-btn">
+                <a
+                  href="https://wa.me/0755038100"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <i
+                    class="fab fa-whatsapp"
+                    style="font-size: 18px; color: green"
+                  ></i>
+                </a>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form-section">
+        <h2 class="form-title">Contact Our Support Team</h2>
+        <form class="contact-form" id="support-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">Full Name</label>
+              <input
+                type="text"
+                class="form-input"
+                id="name"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input
+                type="email"
+                class="form-input"
+                id="email"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="seller-id">Seller ID</label>
+              <input
+                type="text"
+                class="form-input"
+                id="seller-id"
+                placeholder="Your FactoryPrice seller ID"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="issue-type">Issue Type</label>
+              <select class="form-select" id="issue-type" required>
+                <option value="">Select issue type</option>
+                <option value="account">Account Issues</option>
+                <option value="payment">Payment & Payouts</option>
+                <option value="listing">Product Listings</option>
+                <option value="shipping">Shipping & Fulfillment</option>
+                <option value="technical">Technical Issues</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="subject">Subject</label>
+            <input
+              type="text"
+              class="form-input"
+              id="subject"
+              placeholder="Brief description of your issue"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">Message</label>
+            <textarea
+              class="form-textarea"
+              id="message"
+              placeholder="Please provide detailed information about your issue..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label
+              class="form-label"
+              for="attachments"
+              style="border: none; color: green"
+              >Attachments (Optional)</label
+            >
+            <input type="file" class="form-input" id="attachments" multiple />
+            <small
+              style="
+                color: var(--text-secondary);
+                margin-top: 0.5rem;
+                display: block;
+              "
+              >You can attach screenshots, documents, or other files that might
+              help us understand your issue better.</small
+            >
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn-secondary">
+              <i class="fas fa-redo"></i>
+              Reset Form
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-paper-plane"></i>
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- FAQ Section -->
+      <div class="faq-section">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-container">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span
+                >How long does it take to get my seller account approved?</span
+              >
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Most seller accounts are approved within 24-48 hours after
+                submitting all required documentation. During peak periods, it
+                may take up to 72 hours. You'll receive an email notification
+                once your account is approved.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span
+                >What are the commission fees for selling on Factory
+                Price?</span
+              >
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Commission fees vary by product category, ranging from 5% to
+                15%. You can view the complete fee structure in your seller
+                dashboard under "Account Settings" > "Fee Schedule". There are
+                no listing fees - you only pay when you make a sale.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How do I handle returns and refunds?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                FactoryPrice has a standardized return policy. When a customer
+                requests a return, you'll be notified in your dashboard. You can
+                accept or decline the return based on your store policy. For
+                approved returns, refunds are processed automatically once we
+                receive the returned item.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question">
+              <span
+                >Can I integrate my existing inventory management system?</span
+              >
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Yes! FactoryPrice offers API integration with most popular
+                inventory management systems. Visit our Developer Portal for
+                documentation, or contact our technical support team for
+                assistance with specific integration requirements.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Chat Window -->
+    <div class="live-chat-window" id="live-chat-window">
+      <div class="chat-header">
+        <div class="chat-title">Seller Support Live Chat</div>
+        <button class="close-chat" id="close-chat">
+          <i class="fas fa-arrow-left"></i>
+          Back
+        </button>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <div class="chat-message agent">
+          Hello! Welcome to FactoryPrice Seller Support. How can we help you
+          with your business today?
+        </div>
+      </div>
+      <div class="chat-input-container">
+        <textarea
+          class="chat-input"
+          id="chat-input"
+          placeholder="Type your message..."
+        ></textarea>
+        <button class="send-btn" id="send-btn">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>FactoryPrice</h3>
+          <p>
+            Your one-stop destination for all your shopping needs. Discover
+            amazing products from sellers worldwide.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="offer-promotion.html">Deals</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Seller Resources</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="sellersguide.html" class="active">Seller Support</a>
+            </li>
+            <li><a href="sellerscommunity.html">Seller Community</a></li>
+            <li><a href="###########">API Documentation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul class="footer-links">
+            <li><a href="privacyPolicy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+            <li><a href="##########33">Seller Agreement</a></li>
+            <li><a href="cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+    <script src="assets/js/sellerssupport.js"></script>
+  </body>
+</html>

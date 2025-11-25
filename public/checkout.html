@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - FactoryPrice</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+    />
+    <style>
+      :root {
+        --primary-bg: #121212;
+        --secondary-bg: #1e1e1e;
+        --card-bg: #2d2d2d;
+        --text-primary: #ffffff;
+        --text-secondary: #b0b0b0;
+        --accent-color: #ffd700;
+        --accent-secondary: #ffed4e;
+        --success-color: #4caf50;
+        --danger-color: #f44336;
+        --border-radius: 12px;
+        --transition: all 0.3s ease;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .light-theme {
+        --primary-bg: #f5f5f5;
+        --secondary-bg: #ffffff;
+        --card-bg: #f9f9f9;
+        --text-primary: #333333;
+        --text-secondary: #666666;
+        --accent-color: #d4af37;
+        --accent-secondary: #b8941f;
+        --success-color: #388e3c;
+        --danger-color: #d32f2f;
+        --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--primary-bg);
+        color: var(--text-primary);
+        transition: var(--transition);
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: var(--secondary-bg);
+        padding: 1rem 2rem;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: var(--transition);
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        transition: var(--transition);
+      }
+
+      .logo img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        margin-right: 0.5rem;
+      }
+      .logo span {
+        font-size: 18px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-primary);
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent-color);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--accent-color);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Header Icons with Text */
+      .nav-icons {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .icon-with-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text-primary);
+        transition: var(--transition);
+        min-width: 60px;
+      }
+
+      .icon-with-text:hover {
+        color: var(--accent-color);
+      }
+
+      .icon-with-text i {
+        font-size: 1.3rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .icon-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .theme-toggle {
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
+        font-size: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .theme-toggle:hover {
+        color: var(--accent-color);
+      }
+
+      .theme-label {
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+      }
+
+      .overlay.active {
+        display: block;
+      }
+
+      /* Checkout Page Styles */
+      .checkout-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .page-title {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+        text-align: center;
+        color: var(--accent-color);
+        font-weight: 700;
+      }
+
+      .checkout-container {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+      }
+
+      @media (max-width: 992px) {
+        .checkout-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Checkout Steps */
+      .checkout-steps {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 3rem;
+        position: relative;
+      }
+
+      .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+        padding: 0 2rem;
+      }
+
+      .step-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: var(--card-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.5rem;
+        border: 2px solid var(--text-secondary);
+        transition: var(--transition);
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      .step.active .step-circle {
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);
+        color: #121212;
+        box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+      }
+
+      .step.completed .step-circle {
+        background-color: var(--success-color);
+        border-color: var(--success-color);
+        color: white;
+      }
+
+      .step-label {
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .step.active .step-label {
+        color: var(--accent-color);
+        font-weight: 600;
+      }
+
+      .step.completed .step-label {
+        color: var(--success-color);
+      }
+
+      .steps-connector {
+        position: absolute;
+        top: 25px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: var(--text-secondary);
+        z-index: 1;
+      }
+
+      /* Location Notice */
+      .location-notice {
+        background: linear-gradient(
+          135deg,
+          var(--accent-color),
+          var(--accent-secondary)
+        );
+        color: #121212;
+        padding: 1.5rem;
+        border-radius: var(--border-radius);
+        margin: 2rem 0;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+        border-left: 4px solid var(--accent-secondary);
+      }
+
+      .location-notice-icon {
+        font-size: 2rem;
+        flex-shrink: 0;
+      }
+
+      .location-notice-content {
+        flex: 1;
+      }
+
+      .location-notice h3 {
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      .location-notice p {
+        margin-bottom: 0;
+        opacity: 0.9;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      .location-btn {
+        background: #121212;
+        color: var(--accent-color);
+        border: none;
+        border-radius: var(--border-radius);
+        padding: 0.8rem 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .location-btn:hover {
+        background: #2d2d2d;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Checkout Forms */
+      .checkout-section {
+        background-color: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .checkout-section:hover {
+        box-shadow: var(--shadow-hover);
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--text-secondary);
+        color: var(--accent-color);
+        font-weight: 600;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      @media (max-width: 576px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid var(--text-secondary);
+        background-color: var(--card-bg);
+        color: var(--text-primary);
+        border-radius: var(--border-radius);
+        transition: var(--transition);
+        font-size: 1rem;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+      }
+
+      .form-select {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border: 1px solid var(--text-secondary);
+        background-color: var(--card-bg);
+        color: var(--text-primary);
+        border-radius: var(--border-radius);
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0b0b0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1em;
+        font-size: 1rem;
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .checkbox-input {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Payment Methods */
+      .payment-methods {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .payment-method {
+        border: 2px solid var(--text-secondary);
+        border-radius: var(--border-radius);
+        padding: 1.5rem 1rem;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        background: var(--card-bg);
+      }
+
+      .payment-method:hover {
+        border-color: var(--accent-color);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .payment-method.active {
+        border-color: var(--accent-color);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.1),
+          rgba(255, 237, 78, 0.1)
+        );
+        box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+      }
+
+      .payment-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.8rem;
+        color: var(--text-secondary);
+        transition: var(--transition);
+      }
+
+      .payment-method.active .payment-icon {
+        color: var(--accent-color);
+      }
+
+      .payment-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      /* Order Summary */
+      .order-summary {
+        background-color: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        position: sticky;
+        top: 100px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        height: fit-content;
+      }
+
+      .order-summary:hover {
+        box-shadow: var(--shadow-hover);
+      }
+
+      .summary-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--text-secondary);
+        color: var(--accent-color);
+        font-weight: 600;
+      }
+
+      .cart-items {
+        margin-bottom: 1.5rem;
+      }
+
+      .cart-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--text-secondary);
+      }
+
+      .cart-item:last-child {
+        border-bottom: none;
+      }
+
+      .item-image {
+        width: 80px;
+        height: 80px;
+        border-radius: var(--border-radius);
+        background-size: cover;
+        background-position: center;
+        flex-shrink: 0;
+      }
+
+      .item-details {
+        flex: 1;
+      }
+
+      .item-name {
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+        color: var(--text-primary);
+      }
+
+      .item-price {
+        color: var(--accent-color);
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      .item-quantity {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+      }
+
+      .quantity-btn {
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--text-secondary);
+        background: var(--card-bg);
+        color: var(--text-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .quantity-btn:hover {
+        border-color: var(--accent-color);
+        color: var(--accent-color);
+      }
+
+      .quantity-input {
+        width: 40px;
+        text-align: center;
+        border: none;
+        background: none;
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .summary-line {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        padding: 0.5rem 0;
+      }
+
+      .summary-total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin: 1.5rem 0;
+        padding-top: 1rem;
+        border-top: 2px solid var(--text-secondary);
+        color: var(--accent-color);
+      }
+
+      .checkout-btn {
+        width: 100%;
+        padding: 1.2rem;
+        background: linear-gradient(
+          to right,
+          var(--accent-color),
+          var(--accent-secondary)
+        );
+        color: #121212;
+        border: none;
+        border-radius: var(--border-radius);
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .checkout-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+      }
+
+      .checkout-btn:disabled {
+        background: var(--text-secondary);
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+        opacity: 0.6;
+      }
+
+      .security-note {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        color: var(--success-color);
+        padding: 0.8rem;
+        background: rgba(76, 175, 80, 0.1);
+        border-radius: var(--border-radius);
+      }
+
+      /* Price Hidden State */
+      .price-hidden {
+        filter: blur(6px);
+        user-select: none;
+        pointer-events: none;
+        background: var(--text-secondary);
+        border-radius: 4px;
+        padding: 0.2rem 0.5rem;
+      }
+
+      .location-required-overlay {
+        position: relative;
+      }
+
+      .location-required-overlay::after {
+        content: "📍 Enable location to view prices";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.95);
+        color: var(--accent-color);
+        padding: 2rem;
+        border-radius: var(--border-radius);
+        font-weight: 700;
+        font-size: 1.2rem;
+        z-index: 10;
+        text-align: center;
+        border: 2px solid var(--accent-color);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+        width: 80%;
+      }
+
+      /* Map and Location Styles */
+      .map-container {
+        height: 300px;
+        margin-top: 1rem;
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        border: 2px solid var(--text-secondary);
+        background-color: var(--card-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .location-info {
+        margin-top: 1rem;
+        padding: 1.5rem;
+        background-color: var(--card-bg);
+        border-radius: var(--border-radius);
+        border-left: 4px solid var(--accent-color);
+      }
+
+      .location-info p {
+        margin-bottom: 0.8rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .location-distance {
+        font-weight: bold;
+        color: var(--accent-color);
+        font-size: 1.1rem;
+      }
+
+      /* Mobile Money Forms */
+      .mobile-money-form {
+        background: linear-gradient(
+          135deg,
+          var(--card-bg),
+          var(--secondary-bg)
+        );
+        padding: 1.5rem;
+        border-radius: var(--border-radius);
+        margin-top: 1rem;
+        border: 1px solid var(--text-secondary);
+      }
+
+      .mobile-money-form .form-group {
+        margin-bottom: 1rem;
+      }
+
+      .mobile-money-form .form-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+      }
+
+      .mobile-money-form .form-label i {
+        color: var(--accent-color);
+        font-size: 1.2rem;
+      }
+
+      .mobile-money-form small {
+        color: var(--text-secondary);
+        margin-top: 0.5rem;
+        display: block;
+        font-size: 0.85rem;
+        line-height: 1.4;
+      }
+
+      /* Order Confirmation Page */
+      .confirmation-page {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .confirmation-icon {
+        font-size: 5rem;
+        color: var(--success-color);
+        margin-bottom: 2rem;
+      }
+
+      .confirmation-title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(to right, var(--success-color), #66bb6a);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .confirmation-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.6;
+      }
+
+      .order-details {
+        background-color: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        text-align: left;
+        box-shadow: var(--shadow);
+      }
+
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--text-secondary);
+      }
+
+      .detail-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .detail-label {
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .order-number {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--accent-color);
+      }
+
+      .confirmation-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+      }
+
+      .action-btn {
+        padding: 1rem 2rem;
+        border-radius: var(--border-radius);
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .primary-btn {
+        background: linear-gradient(
+          to right,
+          var(--accent-color),
+          var(--accent-secondary)
+        );
+        color: #121212;
+      }
+
+      .secondary-btn {
+        background-color: var(--card-bg);
+        color: var(--text-primary);
+        border: 2px solid var(--text-secondary);
+      }
+
+      .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--secondary-bg);
+        padding: 3rem 2rem;
+        margin-top: 3rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .footer-column h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.8rem;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-color);
+        padding-left: 5px;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .social-icons a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--card-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-primary);
+        transition: var(--transition);
+      }
+
+      .social-icons a:hover {
+        background-color: var(--accent-color);
+        color: #121212;
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--text-secondary);
+        color: var(--text-secondary);
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 992px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        .location-notice {
+          flex-direction: column;
+          text-align: center;
+          gap: 1rem;
+        }
+
+        .location-btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        header {
+          padding: 1rem;
+        }
+
+        .checkout-page,
+        .confirmation-page {
+          padding: 1rem;
+        }
+
+        .page-title,
+        .confirmation-title {
+          font-size: 2rem;
+        }
+
+        .step {
+          padding: 0 1rem;
+        }
+
+        .confirmation-actions {
+          flex-direction: column;
+        }
+
+        .action-btn {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .logo span {
+          display: none;
+        }
+
+        .logo i {
+          margin-right: 0;
+          font-size: 2rem;
+        }
+
+        .icon-label {
+          display: none;
+        }
+
+        .theme-label {
+          display: none;
+        }
+
+        .payment-methods {
+          grid-template-columns: 1fr;
+        }
+
+        .location-notice {
+          padding: 1rem;
+        }
+
+        .location-notice h3 {
+          font-size: 1.1rem;
+        }
+
+        .location-notice p {
+          font-size: 0.9rem;
+        }
+      }
+
+      /* Loading Spinner */
+      .spinner {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #fff;
+        animation: spin 1s ease-in-out infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Shipping Calculator Styles */
+      .shipping-calculator {
+        background: var(--card-bg);
+        padding: 1.5rem;
+        border-radius: var(--border-radius);
+        margin-top: 1rem;
+        border: 1px solid var(--text-secondary);
+      }
+
+      .shipping-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .shipping-option {
+        border: 2px solid var(--text-secondary);
+        border-radius: var(--border-radius);
+        padding: 1rem;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        background: var(--secondary-bg);
+      }
+
+      .shipping-option:hover {
+        border-color: var(--accent-color);
+      }
+
+      .shipping-option.active {
+        border-color: var(--accent-color);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.1),
+          rgba(255, 237, 78, 0.1)
+        );
+      }
+
+      .shipping-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-secondary);
+      }
+
+      .shipping-option.active .shipping-icon {
+        color: var(--accent-color);
+      }
+
+      .shipping-name {
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+      }
+
+      .shipping-days {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+
+      .shipping-result {
+        background: var(--secondary-bg);
+        padding: 1.5rem;
+        border-radius: var(--border-radius);
+        margin-top: 1rem;
+        border-left: 4px solid var(--accent-color);
+        display: none;
+      }
+
+      .shipping-result.active {
+        display: block;
+      }
+
+      .shipping-result h4 {
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+      }
+
+      .shipping-details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+      }
+
+      .shipping-detail {
+        text-align: center;
+        padding: 1rem;
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+      }
+
+      .shipping-detail .value {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        margin-bottom: 0.3rem;
+      }
+
+      .shipping-detail .label {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+      }
+    </style>
+  <script src="assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <a href="index.html" class="logo">
+        <img src="assets/images/finallogo.png" alt="application logo" />
+        <span>FactoryPrice</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="offer-promotion.html">Deals</a>
+      </nav>
+
+      <div class="nav-icons">
+        <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
+          <i class="theme-toggle__icon" aria-hidden="true"></i>
+          <label class="theme-switch">
+            <input type="checkbox" aria-label="Toggle theme" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-label">Theme</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Checkout Page Content -->
+    <div id="checkout-content">
+      <div class="checkout-page">
+        <h1 class="page-title">Checkout</h1>
+
+        <!-- Checkout Steps -->
+        <div class="checkout-steps">
+          <div class="steps-connector"></div>
+          <div class="step active">
+            <div class="step-circle">1</div>
+            <div class="step-label">Shipping</div>
+          </div>
+          <div class="step">
+            <div class="step-circle">2</div>
+            <div class="step-label">Payment</div>
+          </div>
+          <div class="step">
+            <div class="step-circle">3</div>
+            <div class="step-label">Confirmation</div>
+          </div>
+        </div>
+
+        <!-- Location Notice -->
+        <div class="location-notice" id="location-notice">
+          <div class="location-notice-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="location-notice-content">
+            <h3>Location Access Required</h3>
+            <p>
+              Enable location access to view accurate pricing and shipping costs
+              based on your distance from our warehouse in Kampala.
+            </p>
+          </div>
+          <button class="location-btn" id="enable-location">
+            <i class="fas fa-location-arrow"></i>
+            Enable Location
+          </button>
+        </div>
+
+        <div class="checkout-container">
+          <!-- Checkout Form -->
+          <div class="checkout-form">
+            <!-- Shipping Information -->
+            <section class="checkout-section">
+              <h2 class="section-title">Shipping Information</h2>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-input"
+                  placeholder="your@email.com"
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="firstName">First Name</label>
+                  <input
+                    type="text"
+                    id="firstName"
+                    class="form-input"
+                    placeholder="John"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="lastName">Last Name</label>
+                  <input
+                    type="text"
+                    id="lastName"
+                    class="form-input"
+                    placeholder="Doe"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="address">Address</label>
+                <input
+                  type="text"
+                  id="address"
+                  class="form-input"
+                  placeholder="123 Main Street"
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="city">City</label>
+                  <input
+                    type="text"
+                    id="city"
+                    class="form-input"
+                    placeholder="New York"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="state">State</label>
+                  <select id="state" class="form-select">
+                    <option value="">Select State</option>
+                    <option value="EN">Entebbe</option>
+                    <option value="MA">Masaka</option>
+                    <option value="NT">Ntinda</option>
+                    <option value="WA">Wakiso</option>
+                    <option value="KA">Kampala</option>
+                    <option value="BY">Byogerere</option>
+                    <option value="GA">Gayaza</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="zipCode">ZIP Code</label>
+                  <input
+                    type="text"
+                    id="zipCode"
+                    class="form-input"
+                    placeholder="10001"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="country">Country</label>
+                  <select id="country" class="form-select">
+                    <option value="UG">Uganda</option>
+                    <option value="KE">Kenya</option>
+                    <option value="TZ">Tanzania</option>
+                    <option value="DRC">Congo</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Location Selection -->
+              <div class="form-group">
+                <label class="form-label">Your Location</label>
+                <div class="map-container" id="map">
+                  <p>Map will appear once location is enabled</p>
+                </div>
+                <div class="location-info" id="location-info">
+                  <p>
+                    Detected Location:
+                    <span id="selected-location" class="location-distance"
+                      >Enable location to see details</span
+                    >
+                  </p>
+                  <p>
+                    Distance from our warehouse:
+                    <span id="distance" class="location-distance"
+                      >Enable location to calculate</span
+                    >
+                  </p>
+                </div>
+              </div>
+
+              <!-- Shipping Calculator -->
+              <div class="shipping-calculator">
+                <h3>Shipping Options</h3>
+                <div class="shipping-options">
+                  <div class="shipping-option active" data-method="standard">
+                    <div class="shipping-icon">
+                      <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="shipping-name">Standard</div>
+                    <div class="shipping-days">3-5 business days</div>
+                  </div>
+                  <div class="shipping-option" data-method="express">
+                    <div class="shipping-icon">
+                      <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="shipping-name">Express</div>
+                    <div class="shipping-days">1-2 business days</div>
+                  </div>
+                  <div class="shipping-option" data-method="overnight">
+                    <div class="shipping-icon">
+                      <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="shipping-name">Overnight</div>
+                    <div class="shipping-days">Next business day</div>
+                  </div>
+                </div>
+
+                <div class="shipping-result" id="shipping-result">
+                  <h4>Shipping Calculation</h4>
+                  <div class="shipping-details">
+                    <div class="shipping-detail">
+                      <div class="value" id="distance-value">0 km</div>
+                      <div class="label">Distance</div>
+                    </div>
+                    <div class="shipping-detail">
+                      <div class="value" id="shipping-cost">UGX 0</div>
+                      <div class="label">Shipping Cost</div>
+                    </div>
+                    <div class="shipping-detail">
+                      <div class="value" id="delivery-estimate">3-5 days</div>
+                      <div class="label">Delivery Estimate</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="checkbox-group">
+                <input
+                  type="checkbox"
+                  id="saveAddress"
+                  class="checkbox-input"
+                />
+                <label for="saveAddress"
+                  >Save this address for future purchases</label
+                >
+              </div>
+            </section>
+
+            <!-- Payment Method -->
+            <section class="checkout-section">
+              <h2 class="section-title">Payment Method</h2>
+
+              <div class="payment-methods">
+                <div class="payment-method active" data-method="credit">
+                  <div class="payment-icon">
+                    <i class="far fa-credit-card"></i>
+                  </div>
+                  <div class="payment-name">Credit Card</div>
+                </div>
+                <div class="payment-method" data-method="mtn">
+                  <div class="payment-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                  </div>
+                  <div class="payment-name">MTN Mobile Money</div>
+                </div>
+                <div class="payment-method" data-method="airtel">
+                  <div class="payment-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                  </div>
+                  <div class="payment-name">Airtel Mobile Money</div>
+                </div>
+                <div class="payment-method" data-method="wallet">
+                  <div class="payment-icon">
+                    <i class="fas fa-wallet"></i>
+                  </div>
+                  <div class="payment-name">FactoryPrice Wallet</div>
+                </div>
+              </div>
+
+              <div id="credit-card-form">
+                <div class="form-group">
+                  <label class="form-label" for="cardNumber">Card Number</label>
+                  <input
+                    type="text"
+                    id="cardNumber"
+                    class="form-input"
+                    placeholder="1234 5678 9012 3456"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label" for="expiryDate"
+                      >Expiry Date</label
+                    >
+                    <input
+                      type="text"
+                      id="expiryDate"
+                      class="form-input"
+                      placeholder="MM/YY"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="cvv">CVV</label>
+                    <input
+                      type="text"
+                      id="cvv"
+                      class="form-input"
+                      placeholder="123"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cardName">Name on Card</label>
+                  <input
+                    type="text"
+                    id="cardName"
+                    class="form-input"
+                    placeholder="John Doe"
+                  />
+                </div>
+              </div>
+
+              <!-- MTN Mobile Money Form -->
+              <div
+                id="mtn-form"
+                class="mobile-money-form"
+                style="display: none"
+              >
+                <div class="form-group">
+                  <label class="form-label" for="mtn-phone">
+                    <i class="fas fa-phone"></i>
+                    MTN Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    id="mtn-phone"
+                    class="form-input"
+                    placeholder="0775506426"
+                    pattern="[0-9]{10}"
+                  />
+                  <small
+                    >Enter your MTN mobile money number (10 digits starting with
+                    077, 078, or 076)</small
+                  >
+                </div>
+              </div>
+
+              <!-- Airtel Mobile Money Form -->
+              <div
+                id="airtel-form"
+                class="mobile-money-form"
+                style="display: none"
+              >
+                <div class="form-group">
+                  <label class="form-label" for="airtel-phone">
+                    <i class="fas fa-phone"></i>
+                    Airtel Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    id="airtel-phone"
+                    class="form-input"
+                    placeholder="0755038100"
+                    pattern="[0-9]{10}"
+                  />
+                  <small
+                    >Enter your Airtel mobile money number (10 digits starting
+                    with 075, 074, or 070)</small
+                  >
+                </div>
+              </div>
+
+              <!-- FactoryPrice Wallet Form -->
+              <div
+                id="wallet-form"
+                class="mobile-money-form"
+                style="display: none"
+              >
+                <div class="form-group">
+                  <label class="form-label" for="wallet-phone">
+                    <i class="fas fa-phone"></i>
+                    FactoryPrice Wallet Number
+                  </label>
+                  <input
+                    type="tel"
+                    id="wallet-phone"
+                    class="form-input"
+                    placeholder="0775506426"
+                    pattern="[0-9]{10}"
+                    value="0775506426"
+                    readonly
+                  />
+                  <small
+                    >Payment will be initiated using the FactoryPrice company
+                    line. You will receive a prompt on your phone to complete
+                    the payment.</small
+                  >
+                </div>
+              </div>
+
+              <div class="checkbox-group">
+                <input type="checkbox" id="saveCard" class="checkbox-input" />
+                <label for="saveCard"
+                  >Save this payment method for future purchases</label
+                >
+              </div>
+            </section>
+          </div>
+
+          <!-- Order Summary -->
+          <aside
+            class="order-summary location-required-overlay"
+            id="order-summary"
+          >
+            <h2 class="summary-title">Order Summary</h2>
+
+            <div class="cart-items">
+              <div class="cart-item" data-id="1" data-price="480000">
+                <div
+                  class="item-image"
+                  style="
+                    background-image: url('https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');
+                  "
+                ></div>
+                <div class="item-details">
+                  <div class="item-name">Wireless Bluetooth Headphones</div>
+                  <div class="item-price price-hidden" id="item-price-1">
+                    UGX 480,000
+                  </div>
+                  <div class="item-quantity">
+                    <button class="quantity-btn decrease">-</button>
+                    <input
+                      type="text"
+                      class="quantity-input"
+                      value="1"
+                      readonly
+                    />
+                    <button class="quantity-btn increase">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cart-item" data-id="2" data-price="920000">
+                <div
+                  class="item-image"
+                  style="
+                    background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');
+                  "
+                ></div>
+                <div class="item-details">
+                  <div class="item-name">Smart Watch Series 5</div>
+                  <div class="item-price price-hidden" id="item-price-2">
+                    UGX 920,000
+                  </div>
+                  <div class="item-quantity">
+                    <button class="quantity-btn decrease">-</button>
+                    <input
+                      type="text"
+                      class="quantity-input"
+                      value="1"
+                      readonly
+                    />
+                    <button class="quantity-btn increase">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <span class="price-hidden" id="subtotal">UGX 1,400,000</span>
+            </div>
+            <div class="summary-line">
+              <span>Shipping</span>
+              <span class="price-hidden" id="shipping-summary"
+                >Enable location</span
+              >
+            </div>
+            <div class="summary-line">
+              <span>Tax</span>
+              <span class="price-hidden" id="tax">UGX 112,000</span>
+            </div>
+
+            <div class="summary-total">
+              <span>Total</span>
+              <span class="price-hidden" id="total">Enable location</span>
+            </div>
+
+            <button class="checkout-btn" id="place-order-btn" disabled>
+              <i class="fas fa-lock"></i>
+              Place Order
+            </button>
+            <div class="security-note">
+              <i class="fas fa-shield-alt"></i>
+              Your order is secure!
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+      // DOM Elements
+      const themeToggle = document.getElementById("theme-toggle");
+      const overlay = document.getElementById("overlay");
+      const enableLocationBtn = document.getElementById("enable-location");
+      const locationNotice = document.getElementById("location-notice");
+      const orderSummary = document.getElementById("order-summary");
+      const placeOrderBtn = document.getElementById("place-order-btn");
+      const paymentMethods = document.querySelectorAll(".payment-method");
+      const selectedLocation = document.getElementById("selected-location");
+      const distance = document.getElementById("distance");
+      const shippingCost = document.getElementById("shipping-cost");
+      const shippingSummary = document.getElementById("shipping-summary");
+      const total = document.getElementById("total");
+      const map = document.getElementById("map");
+      const shippingOptions = document.querySelectorAll(".shipping-option");
+      const shippingResult = document.getElementById("shipping-result");
+      const distanceValue = document.getElementById("distance-value");
+      const deliveryEstimate = document.getElementById("delivery-estimate");
+      const locationInfo = document.getElementById("location-info");
+
+      // Product data for calculations
+      const products = {
+        1: { price: 480000, quantity: 1 },
+        2: { price: 920000, quantity: 1 },
+      };
+
+      // Factory location (Kampala, Uganda)
+      const factoryLocation = [0.3476, 32.5825]; // Kampala coordinates
+
+      // Variables to store user location and distance
+      let userLocation = null;
+      let calculatedDistance = 0;
+      let leafletMap = null;
+      let selectedShippingMethod = "standard";
+
+      // Theme Toggle
+      themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("light-theme");
+        const icon = themeToggle.querySelector("i");
+        if (document.body.classList.contains("light-theme")) {
+          icon.classList.remove("fa-moon");
+          icon.classList.add("fa-sun");
+        } else {
+          icon.classList.remove("fa-sun");
+          icon.classList.add("fa-moon");
+        }
+      });
+
+      overlay.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+        overlay.classList.remove("active");
+      });
+
+      // Payment Method Selection
+      paymentMethods.forEach((method) => {
+        method.addEventListener("click", () => {
+          // Remove active class from all methods
+          paymentMethods.forEach((m) => m.classList.remove("active"));
+          // Add active class to clicked method
+          method.classList.add("active");
+
+          // Show/hide payment forms
+          const methodType = method.getAttribute("data-method");
+          document.getElementById("credit-card-form").style.display =
+            methodType === "credit" ? "block" : "none";
+          document.getElementById("mtn-form").style.display =
+            methodType === "mtn" ? "block" : "none";
+          document.getElementById("airtel-form").style.display =
+            methodType === "airtel" ? "block" : "none";
+          document.getElementById("wallet-form").style.display =
+            methodType === "wallet" ? "block" : "none";
+        });
+      });
+
+      // Shipping Options Selection
+      shippingOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+          // Remove active class from all options
+          shippingOptions.forEach((o) => o.classList.remove("active"));
+          // Add active class to clicked option
+          option.classList.add("active");
+
+          selectedShippingMethod = option.getAttribute("data-method");
+
+          // Recalculate shipping if location is already enabled
+          if (userLocation) {
+            calculateShipping();
+          }
+        });
+      });
+
+      // Location Services
+      enableLocationBtn.addEventListener("click", () => {
+        enableLocationBtn.innerHTML =
+          '<div class="spinner"></div> Detecting...';
+
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              userLocation = [
+                position.coords.latitude,
+                position.coords.longitude,
+              ];
+              calculateDistance();
+              getLocationDetails(userLocation);
+              enableLocationBtn.innerHTML =
+                '<i class="fas fa-check"></i> Location Enabled';
+              enableLocationBtn.disabled = true;
+
+              // Hide location notice after a delay
+              setTimeout(() => {
+                locationNotice.style.display = "none";
+              }, 2000);
+            },
+            (error) => {
+              console.error("Error getting location:", error);
+              enableLocationBtn.innerHTML =
+                '<i class="fas fa-exclamation-triangle"></i> Failed';
+              setTimeout(() => {
+                enableLocationBtn.innerHTML =
+                  '<i class="fas fa-location-arrow"></i> Enable Location';
+              }, 2000);
+            },
+            {
+              enableHighAccuracy: true,
+              timeout: 10000,
+              maximumAge: 60000,
+            }
+          );
+        } else {
+          alert("Geolocation is not supported by this browser.");
+          enableLocationBtn.innerHTML =
+            '<i class="fas fa-location-arrow"></i> Enable Location';
+        }
+      });
+
+      // Get detailed location information
+      function getLocationDetails(coords) {
+        // Use OpenStreetMap Nominatim API for reverse geocoding
+        fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords[0]}&lon=${coords[1]}`
+        )
+          .then((response) => response.json())
+          .then((data) => {
+            const locationName = data.display_name || "Location detected";
+            selectedLocation.textContent = locationName;
+            locationInfo.classList.add("active");
+
+            // Initialize map
+            initMap();
+          })
+          .catch((error) => {
+            console.error("Error getting location details:", error);
+            selectedLocation.textContent = "Location detected";
+            locationInfo.classList.add("active");
+
+            // Initialize map
+            initMap();
+          });
+      }
+
+      // Calculate distance between user location and factory
+      function calculateDistance() {
+        if (!userLocation) return;
+
+        // Calculate distance using Haversine formula
+        const R = 6371; // Earth's radius in kilometers
+        const dLat = ((factoryLocation[0] - userLocation[0]) * Math.PI) / 180;
+        const dLon = ((factoryLocation[1] - userLocation[1]) * Math.PI) / 180;
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos((userLocation[0] * Math.PI) / 180) *
+            Math.cos((factoryLocation[0] * Math.PI) / 180) *
+            Math.sin(dLon / 2) *
+            Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        calculatedDistance = R * c;
+
+        distance.textContent = `${calculatedDistance.toFixed(1)} km`;
+
+        // Calculate shipping cost
+        calculateShipping();
+      }
+
+      // Initialize the map
+      function initMap() {
+        if (!userLocation) return;
+
+        map.innerHTML = ""; // Clear the map container
+        map.classList.add("active");
+
+        // Create map centered between user location and factory
+        const centerLat = (userLocation[0] + factoryLocation[0]) / 2;
+        const centerLon = (userLocation[1] + factoryLocation[1]) / 2;
+
+        leafletMap = L.map("map").setView([centerLat, centerLon], 10);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        }).addTo(leafletMap);
+
+        // Add markers
+        L.marker(userLocation)
+          .addTo(leafletMap)
+          .bindPopup("Your Location")
+          .openPopup();
+
+        L.marker(factoryLocation)
+          .addTo(leafletMap)
+          .bindPopup("FactoryPrice Warehouse");
+
+        // Add line between points
+        L.polyline([userLocation, factoryLocation], { color: "red" }).addTo(
+          leafletMap
+        );
+
+        // Remove price blur and location overlay
+        document.querySelectorAll(".price-hidden").forEach((el) => {
+          el.classList.remove("price-hidden");
+        });
+        orderSummary.classList.remove("location-required-overlay");
+      }
+
+      // Calculate shipping cost
+      function calculateShipping() {
+        if (!userLocation) return;
+
+        // Base cost per km (UGX 2000 per km)
+        const costPerKm = 2000;
+        let baseCost = calculatedDistance * costPerKm;
+
+        // Apply shipping method multiplier
+        let methodMultiplier = 1;
+        let deliveryDays = "3-5";
+
+        switch (selectedShippingMethod) {
+          case "express":
+            methodMultiplier = 1.5;
+            deliveryDays = "1-2";
+            break;
+          case "overnight":
+            methodMultiplier = 2;
+            deliveryDays = "1";
+            break;
+        }
+
+        // Calculate final cost
+        let finalCost = baseCost * methodMultiplier;
+
+        // Apply free shipping for orders over shs.150,000 with standard shipping
+        const subtotal = calculateSubtotal();
+        if (selectedShippingMethod === "standard" && subtotal >= 150000) {
+          finalCost = 0;
+        }
+
+        // Ensure minimum shipping cost
+        if (finalCost < 5000 && finalCost > 0) {
+          finalCost = 5000;
+        }
+
+        // Format and display results
+        shippingCost.textContent = `UGX ${finalCost.toLocaleString()}`;
+        deliveryEstimate.textContent = `${deliveryDays} business days`;
+        distanceValue.textContent = `${calculatedDistance.toFixed(1)} km`;
+
+        // Update order summary
+        updateOrderSummary(finalCost);
+
+        // Show results
+        shippingResult.classList.add("active");
+      }
+
+      // Quantity buttons
+      document.querySelectorAll(".quantity-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const cartItem = this.closest(".cart-item");
+          const itemId = cartItem.getAttribute("data-id");
+          const input = cartItem.querySelector(".quantity-input");
+          let value = parseInt(input.value);
+
+          if (this.classList.contains("increase")) {
+            value++;
+          } else if (this.classList.contains("decrease") && value > 1) {
+            value--;
+          }
+
+          input.value = value;
+          products[itemId].quantity = value;
+          updateOrderSummary();
+        });
+      });
+
+      // Calculate subtotal
+      function calculateSubtotal() {
+        let subtotal = 0;
+        Object.keys(products).forEach((id) => {
+          const product = products[id];
+          subtotal += product.price * product.quantity;
+        });
+        return subtotal;
+      }
+
+      // Update order summary when quantities change
+      function updateOrderSummary(shippingCost = 0) {
+        // Calculate subtotal
+        const subtotal = calculateSubtotal();
+
+        // Calculate tax (8% of subtotal)
+        const tax = Math.round(subtotal * 0.08);
+
+        // Calculate total
+        const totalAmount = subtotal + tax + shippingCost;
+
+        // Update summary display
+        const subtotalElement = document.getElementById("subtotal");
+        const taxElement = document.getElementById("tax");
+        const totalElement = document.getElementById("total");
+        const shippingSummaryElement =
+          document.getElementById("shipping-summary");
+
+        if (
+          subtotalElement &&
+          !subtotalElement.classList.contains("price-hidden")
+        ) {
+          subtotalElement.textContent = `UGX ${subtotal.toLocaleString()}`;
+        }
+
+        if (taxElement && !taxElement.classList.contains("price-hidden")) {
+          taxElement.textContent = `UGX ${tax.toLocaleString()}`;
+        }
+
+        if (totalElement && !totalElement.classList.contains("price-hidden")) {
+          totalElement.textContent = `UGX ${totalAmount.toLocaleString()}`;
+        }
+
+        if (
+          shippingSummaryElement &&
+          !shippingSummaryElement.classList.contains("price-hidden")
+        ) {
+          shippingSummaryElement.textContent = `UGX ${shippingCost.toLocaleString()}`;
+        }
+      }
+
+      // Form validation
+      document
+        .querySelectorAll(".form-input, .form-select")
+        .forEach((input) => {
+          input.addEventListener("blur", function () {
+            validateForm();
+          });
+        });
+
+      function validateForm() {
+        // In a real implementation, you would validate all form fields
+        // For this demo, we'll just check if location is enabled and required fields are filled
+        const isLocationEnabled = userLocation !== null;
+        const isFormValid =
+          document.getElementById("email").value &&
+          document.getElementById("firstName").value &&
+          document.getElementById("lastName").value &&
+          document.getElementById("address").value;
+
+        placeOrderBtn.disabled = !(isLocationEnabled && isFormValid);
+      }
+
+      // Place order button
+      placeOrderBtn.addEventListener("click", function () {
+        if (this.disabled) return;
+
+        // Show loading state
+        this.innerHTML = '<div class="spinner"></div> Processing...';
+        this.disabled = true;
+
+        // Get selected payment method
+        const selectedMethod = document
+          .querySelector(".payment-method.active")
+          .getAttribute("data-method");
+
+        // For FactoryPrice Wallet, initiate payment to company line
+        if (selectedMethod === "wallet") {
+          initiateWalletPayment();
+        } else {
+          // For other payment methods, proceed with normal order processing
+          processOrder();
+        }
+      });
+
+      // Initiate FactoryPrice Wallet payment
+      function initiateWalletPayment() {
+        // In a real implementation, this would call your backend API
+        // to initiate payment to the company line (0775506426)
+
+        // Simulate API call
+        setTimeout(() => {
+          // Show payment initiation message
+          alert(
+            "Payment request sent to FactoryPrice company line (0775506426). Please check your phone to complete the payment."
+          );
+
+          // After payment is confirmed, process the order
+          processOrder();
+        }, 1500);
+      }
+
+      // Process the order after payment
+      function processOrder() {
+        // Simulate order processing
+        setTimeout(() => {
+          // Show confirmation page
+          document.getElementById("checkout-content").innerHTML = `
+                    <div class="confirmation-page">
+                        <div class="confirmation-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h1 class="confirmation-title">Order Confirmed!</h1>
+                        <p class="confirmation-subtitle">Thank you for your purchase. Your order has been successfully placed and is being processed.</p>
+                        
+                        <div class="order-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Order Number:</span>
+                                <span class="order-number">#FP${Math.floor(
+                                  100000 + Math.random() * 900000
+                                )}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Estimated Delivery Date:</span>
+                                <span>${new Date(
+                                  Date.now() + 5 * 24 * 60 * 60 * 1000
+                                ).toLocaleDateString()}</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Shipping Address:</span>
+                                <span>${
+                                  document.getElementById("address").value
+                                }, ${
+            document.getElementById("city").value
+          }</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Payment Method:</span>
+                                <span>${
+                                  document.querySelector(
+                                    ".payment-method.active .payment-name"
+                                  ).textContent
+                                }</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Total Amount:</span>
+                                <span class="order-number">${
+                                  document.getElementById("total").textContent
+                                }</span>
+                            </div>
+                        </div>
+                        
+                        <div class="confirmation-actions">
+                            <a href="index.html" class="action-btn primary-btn">
+                                <i class="fas fa-home"></i>
+                                Back to Home
+                            </a>
+                            <a href="products.html" class="action-btn secondary-btn">
+                                <i class="fas fa-shopping-bag"></i>
+                                Continue Shopping
+                            </a>
+                        </div>
+                    </div>
+                `;
+        }, 2000);
+      }
+
+      // Initialize the page
+      document.addEventListener("DOMContentLoaded", function () {
+        // Check if location is already enabled (for returning users)
+        if (localStorage.getItem("locationEnabled") === "true") {
+          // In a real implementation, you would retrieve the stored location
+          // For this demo, we'll simulate it
+          userLocation = [
+            0.3476 + (Math.random() - 0.5) * 0.1,
+            32.5825 + (Math.random() - 0.5) * 0.1,
+          ];
+          calculateDistance();
+          selectedLocation.textContent = "Kampala, Uganda (Default)";
+          locationNotice.style.display = "none";
+          enableLocationBtn.innerHTML =
+            '<i class="fas fa-check"></i> Location Enabled';
+          enableLocationBtn.disabled = true;
+          locationInfo.classList.add("active");
+          initMap();
+        }
+      });
+    </script>
+  </body>
+</html>

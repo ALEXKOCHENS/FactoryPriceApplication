@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FactoryPrice - How to Buy & Become a Seller</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Add jsPDF library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+      /* All the CSS styles remain exactly as provided */
+      :root {
+        --primary-bg: #121212;
+        --secondary-bg: #1e1e1e;
+        --card-bg: #2d2d2d;
+        --text-primary: #ffffff;
+        --text-secondary: #b0b0b0;
+        --accent-color: #ffd700;
+        --accent-secondary: #ffed4e;
+        --success-color: #4caf50;
+        --danger-color: #f44336;
+        --border-radius: 8px;
+        --transition: all 0.3s ease;
+      }
+
+      .light-theme {
+        --primary-bg: #f5f5f5;
+        --secondary-bg: #ffffff;
+        --card-bg: #f9f9f9;
+        --text-primary: #333333;
+        --text-secondary: #666666;
+        --accent-color: #d4af37;
+        --accent-secondary: #b8941f;
+        --success-color: #388e3c;
+        --danger-color: #d32f2f;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--primary-bg);
+        color: var(--text-primary);
+        transition: var(--transition);
+        min-height: 100vh;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: var(--secondary-bg);
+        padding: 1rem 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: var(--transition);
+      }
+
+      .logo {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        transition: var(--transition);
+      }
+
+      .logo img {
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        margin-right: 0.5rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-primary);
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent-color);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--accent-color);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Header Icons with Text */
+      .nav-icons {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .icon-with-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text-primary);
+        transition: var(--transition);
+        min-width: 60px;
+      }
+
+      .icon-with-text:hover {
+        color: var(--accent-color);
+      }
+
+      .icon-with-text i {
+        font-size: 1.3rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .icon-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .theme-toggle {
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
+        font-size: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .theme-toggle:hover {
+        color: var(--accent-color);
+      }
+
+      .theme-label {
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        display: none;
+      }
+
+      .overlay.active {
+        display: block;
+      }
+
+      /* Page Content Styles */
+      .guide-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .page-title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+      }
+
+      .page-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Tab Navigation */
+      .tab-navigation {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 3rem;
+        border-bottom: 1px solid var(--text-secondary);
+      }
+
+      .tab-btn {
+        padding: 1rem 2rem;
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .tab-btn.active {
+        color: var(--accent-color);
+      }
+
+      .tab-btn.active::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--accent-color);
+      }
+
+      .tab-btn:hover:not(.active) {
+        color: var(--text-primary);
+      }
+
+      /* Tab Content */
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      /* How to Buy Section */
+      .buying-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .step-card {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        text-align: center;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .step-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(
+          to right,
+          var(--accent-color),
+          var(--accent-secondary)
+        );
+      }
+
+      .step-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .step-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-color),
+          var(--accent-secondary)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: #121212;
+      }
+
+      .step-number {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: var(--card-bg);
+        color: var(--text-secondary);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+
+      .step-title {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+
+      .step-description {
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      /* Become a Seller Section */
+      .seller-benefits {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .benefit-card {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        display: flex;
+        gap: 1.5rem;
+        transition: var(--transition);
+      }
+
+      .benefit-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .benefit-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--card-bg);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--accent-color);
+        flex-shrink: 0;
+      }
+
+      .benefit-content {
+        flex: 1;
+      }
+
+      .benefit-title {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      .benefit-description {
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      /* Requirements Section */
+      .requirements {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .section-title i {
+        color: var(--accent-color);
+      }
+
+      .requirements-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .requirement-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .requirement-icon {
+        width: 24px;
+        height: 24px;
+        background: var(--accent-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        color: #121212;
+        flex-shrink: 0;
+        margin-top: 0.2rem;
+      }
+
+      .requirement-text {
+        flex: 1;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        background: linear-gradient(
+          135deg,
+          var(--secondary-bg),
+          var(--card-bg)
+        );
+        border-radius: var(--border-radius);
+        padding: 3rem 2rem;
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .cta-title {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .cta-description {
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 0 auto 2rem;
+        line-height: 1.6;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary {
+        background: var(--accent-color);
+        color: #121212;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-secondary);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: var(--card-bg);
+        color: var(--text-primary);
+        border: 1px solid var(--text-secondary);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent-color);
+        color: var(--accent-color);
+      }
+
+      /* FAQ Section */
+      .faq-section {
+        margin-bottom: 3rem;
+      }
+
+      .faq-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .faq-item {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        transition: var(--transition);
+      }
+
+      .faq-question {
+        padding: 1.5rem;
+        background: var(--card-bg);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .faq-question:hover {
+        background: rgba(255, 215, 0, 0.1);
+      }
+
+      .faq-answer {
+        padding: 0 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: var(--transition);
+      }
+
+      .faq-item.active .faq-answer {
+        padding: 1.5rem;
+        max-height: 500px;
+      }
+
+      .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--secondary-bg);
+        padding: 3rem 2rem;
+        margin-top: 3rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .footer-column h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.8rem;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-color);
+        padding-left: 5px;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .social-icons a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--card-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-primary);
+        transition: var(--transition);
+      }
+
+      .social-icons a:hover {
+        background-color: var(--accent-color);
+        color: #121212;
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--text-secondary);
+        color: var(--text-secondary);
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 992px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        .buying-steps,
+        .seller-benefits {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        header {
+          padding: 1rem;
+        }
+
+        .guide-page {
+          padding: 1rem;
+        }
+
+        .page-title {
+          font-size: 2rem;
+        }
+
+        .tab-navigation {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .tab-btn {
+          width: 100%;
+          text-align: center;
+        }
+
+        .benefit-card {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .cta-buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .logo span {
+          display: none;
+        }
+
+        .logo i {
+          margin-right: 0;
+          font-size: 2rem;
+        }
+
+        .icon-label {
+          display: none;
+        }
+
+        .theme-label {
+          display: none;
+        }
+      }
+
+      /* Back to Top Button Styles */
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background-color: #ba1568;
+        color: #f9f5f5;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+      }
+
+      .back-to-top.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .back-to-top:hover {
+        background-color: #f02f69;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .back-to-top:active {
+        transform: translateY(-1px);
+      }
+
+      .back-to-top i {
+        font-size: 1.5rem;
+      }
+
+      /* Responsive adjustments */
+
+      @media (max-width: 1200px) {
+        .back-to-top {
+          bottom: 90px;
+          right: 20px;
+          width: 49px;
+          height: 49px;
+        }
+      }
+      @media (max-width: 768px) {
+        .back-to-top {
+          bottom: 20px;
+          right: 20px;
+          width: 45px;
+          height: 45px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .back-to-top {
+          bottom: 59px;
+          right: 15px;
+          width: 30px;
+          height: 30px;
+        }
+
+        .back-to-top i {
+          font-size: 1rem;
+        }
+      }
+
+      /* Mobile Footer Styles */
+      .mobile-footer {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--secondary-bg);
+        padding: 0.8rem 0;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+        z-index: 999;
+      }
+
+      .mobile-footer-nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+
+      .mobile-footer-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .mobile-footer-item.active,
+      .mobile-footer-item:hover {
+        color: var(--accent-color);
+      }
+
+      .mobile-footer-icon {
+        font-size: 1.2rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .mobile-footer-label {
+        font-size: 0.7rem;
+        font-weight: 500;
+      }
+
+      .kebab-menu {
+        position: relative;
+        cursor: pointer;
+      }
+
+      .kebab-dropdown {
+        position: absolute;
+        bottom: 100%;
+        right: 0;
+        background-color: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        padding: 0.5rem 0;
+        min-width: 150px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: var(--transition);
+        z-index: 1000;
+      }
+
+      .kebab-dropdown.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .kebab-dropdown a {
+        display: block;
+        padding: 0.8rem 1rem;
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: var(--transition);
+        font-size: 0.9rem;
+      }
+
+      .kebab-dropdown a:hover {
+        background-color: var(--card-bg);
+        color: var(--accent-color);
+      }
+
+      /* Show mobile footer only on small screens */
+      @media (max-width: 768px) {
+        .mobile-footer {
+          display: block;
+        }
+
+        /* Add padding to the bottom of the page to avoid content being hidden behind the footer */
+        body {
+          padding-bottom: 60px;
+        }
+
+        /* Adjust back to top button position */
+        .back-to-top {
+          bottom: 80px;
+        }
+      }
+
+      /* PDF Download Loading Indicator */
+      .pdf-loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        color: white;
+        font-size: 1.2rem;
+      }
+
+      .pdf-loading .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: var(--accent-color);
+        animation: spin 1s ease-in-out infinite;
+        margin-bottom: 1rem;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  <script src="assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <img src="assets/images/finallogo.png" alt="application logo" />
+        <span>FactoryPrice</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="offer-promotion.html">Deals</a>
+        <a href="blog.html">Blog</a>
+      </nav>
+
+      <div class="nav-icons">
+        <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
+          <i class="theme-toggle__icon" aria-hidden="true"></i>
+          <label class="theme-switch">
+            <input type="checkbox" aria-label="Toggle theme" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-label">Theme</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Guide Page Content -->
+    <div class="guide-page">
+      <div class="page-header">
+        <h1 class="page-title">FactoryPrice Guides</h1>
+        <p class="page-subtitle">
+          Learn how to make the most of your FactoryPrice experience, whether
+          you're shopping or selling.
+        </p>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="tab-navigation">
+        <button class="tab-btn active" data-tab="buying">How to Buy</button>
+        <button class="tab-btn" data-tab="selling">Become a Seller</button>
+      </div>
+
+      <!-- How to Buy Tab -->
+      <div class="tab-content active" id="buying-tab">
+        <div class="buying-steps">
+          <!-- Step 1 -->
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <h3 class="step-title">Browse & Discover</h3>
+            <p class="step-description">
+              Explore thousands of products across various categories. Use
+              filters to narrow down your search and find exactly what you're
+              looking for.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-icon">
+              <i class="fas fa-info-circle"></i>
+            </div>
+            <h3 class="step-title">Product Details</h3>
+            <p class="step-description">
+              Check product descriptions, specifications, customer reviews, and
+              seller ratings to make informed purchasing decisions.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-icon">
+              <i class="fas fa-cart-plus"></i>
+            </div>
+            <h3 class="step-title">Add to Cart</h3>
+            <p class="step-description">
+              Select your desired products, choose options like size or color,
+              and add them to your shopping cart for later purchase.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <div class="step-icon">
+              <i class="fas fa-credit-card"></i>
+            </div>
+            <h3 class="step-title">Secure Checkout</h3>
+            <p class="step-description">
+              Review your order, apply promo codes, select shipping options, and
+              complete your purchase with our secure payment system.
+            </p>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="step-card">
+            <div class="step-number">5</div>
+            <div class="step-icon">
+              <i class="fas fa-shipping-fast"></i>
+            </div>
+            <h3 class="step-title">Track Your Order</h3>
+            <p class="step-description">
+              Monitor your order status with real-time tracking. Receive
+              notifications about shipping updates and delivery estimates.
+            </p>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="step-card">
+            <div class="step-number">6</div>
+            <div class="step-icon">
+              <i class="fas fa-gift"></i>
+            </div>
+            <h3 class="step-title">Receive & Review</h3>
+            <p class="step-description">
+              Get your products delivered to your doorstep. Share your
+              experience by leaving reviews to help other shoppers.
+            </p>
+          </div>
+        </div>
+
+        <!-- Buying FAQ -->
+        <div class="faq-section">
+          <h2 class="section-title">
+            <i class="far fa-question-circle"></i> Frequently Asked Questions
+            (Buying)
+          </h2>
+          <div class="faq-container">
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How do I create an account?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Click on the "Sign Up" button at the top right corner of the
+                  page. You can register using your email address or connect
+                  with your social media accounts for faster registration.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>What payment methods are accepted?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  We accept all major credit cards (Visa, MasterCard), MTN
+                  Mobile Money, Airtel Mobile Money and FactoryPrice Wallet for
+                  secure transactions.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How can I track my order?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  After your order ships, you'll receive a tracking number via
+                  email. You can also check your order status in the "My Orders"
+                  section of your account dashboard.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>What is your return policy?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  We offer a 30-day return policy for most items. Products must
+                  be in original condition with tags attached. Some items may
+                  have specific return conditions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+          <h2 class="cta-title">Ready to Start Shopping?</h2>
+          <p class="cta-description">
+            Join millions of satisfied customers who shop on FactoryPrice. Find
+            great deals, unique products, and enjoy a seamless shopping
+            experience.
+          </p>
+          <div class="cta-buttons">
+            <a href="products.html">
+              <button class="btn btn-primary">
+                <i class="fas fa-shopping-bag"></i>
+                Start Shopping Now
+              </button>
+            </a>
+
+            <button class="btn btn-secondary">
+              <i class="fas fa-play-circle"></i>
+              Watch Tutorial Video
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Become a Seller Tab -->
+      <div class="tab-content" id="selling-tab">
+        <!-- Benefits Section -->
+        <div class="seller-benefits">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Large Customer Base</h3>
+              <p class="benefit-description">
+                Access millions of active shoppers looking for unique products.
+                No need to build your own customer base from scratch.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Powerful Tools</h3>
+              <p class="benefit-description">
+                Use our seller dashboard to manage inventory, track orders,
+                analyze performance, and optimize your listings.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Secure Payments</h3>
+              <p class="benefit-description">
+                Get paid securely and on time. We handle all payment processing
+                with buyer protection and fraud prevention.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Marketing Support</h3>
+              <p class="benefit-description">
+                Promote your products through our marketing channels, including
+                featured listings, email campaigns, and social media.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-headset"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Seller Support</h3>
+              <p class="benefit-description">
+                Get help when you need it with our dedicated seller support
+                team, available 24/7 to answer your questions.
+              </p>
+            </div>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="benefit-content">
+              <h3 class="benefit-title">Growth Opportunities</h3>
+              <p class="benefit-description">
+                Scale your business with our seller programs, wholesale
+                opportunities, and international selling options.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Requirements Section -->
+        <div class="requirements">
+          <h2 class="section-title">
+            <i class="fas fa-clipboard-check"></i> Seller Requirements
+          </h2>
+          <div class="requirements-list">
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Valid government-issued ID for verification</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Bank account for receiving payments</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Tax information for compliance</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Product inventory ready to sell</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>High-quality product images</p>
+              </div>
+            </div>
+
+            <div class="requirement-item">
+              <div class="requirement-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="requirement-text">
+                <p>Understanding of seller policies</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selling FAQ -->
+        <div class="faq-section">
+          <h2 class="section-title">
+            <i class="far fa-question-circle"></i> Frequently Asked Questions
+            (Selling)
+          </h2>
+          <div class="faq-container">
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How much does it cost to sell on FactoryPrice?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  It's free to create a seller account and list your products.
+                  We charge a commission fee only when you make a sale, which
+                  varies by product category.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How do I get paid for my sales?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Payments are deposited directly to your bank account every two
+                  weeks. You can track all payments in your seller dashboard.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>Can I sell internationally?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Yes! We offer international selling options. You can choose
+                  which countries you want to ship to and we'll handle customs
+                  documentation.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>What support is available for sellers?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  We offer 24/7 seller support, educational resources, seller
+                  community forums, and dedicated account managers for
+                  high-volume sellers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+          <h2 class="cta-title">Ready to Start Selling?</h2>
+          <p class="cta-description">
+            Join thousands of successful sellers on FactoryPrice. Turn your
+            passion into profit and grow your business with our powerful
+            platform.
+          </p>
+          <div class="cta-buttons">
+            <a href="./sellers/sellers login.html">
+              <button class="btn btn-primary">
+                <i class="fas fa-store"></i>
+                Start Selling Now
+              </button>
+            </a>
+
+            <button class="btn btn-secondary" id="download-seller-guide">
+              <i class="fas fa-file-alt"></i>
+              Download Seller Guide
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Footer -->
+    <div class="mobile-footer">
+      <nav class="mobile-footer-nav">
+        <a href="index.html" class="mobile-footer-item">
+          <i class="fas fa-home mobile-footer-icon"></i>
+          <span class="mobile-footer-label">Home</span>
+        </a>
+        <a href="products.html" class="mobile-footer-item">
+          <i class="fas fa-shopping-bag mobile-footer-icon"></i>
+          <span class="mobile-footer-label">Shop</span>
+        </a>
+        <a href="offer-promotion.html" class="mobile-footer-item">
+          <i class="fas fa-tag mobile-footer-icon"></i>
+          <span class="mobile-footer-label">Deals</span>
+        </a>
+        <div class="mobile-footer-item kebab-menu" id="kebab-menu">
+          <i class="fas fa-ellipsis-v mobile-footer-icon"></i>
+          <span class="mobile-footer-label">More</span>
+          <div class="kebab-dropdown" id="kebab-dropdown">
+            <a href="privacyPolicy.html">Privacy Policy</a>
+            <a href="terms-of-service.html">Terms of Service</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <a href="#backtotop" class="back-to-top" aria-label="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- PDF Loading Indicator -->
+    <div class="pdf-loading" id="pdf-loading" style="display: none">
+      <div class="spinner"></div>
+      <p>Generating PDF Guide...</p>
+    </div>
+
+    <script>
+      // Theme Toggle Functionality
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIcon = themeToggle.querySelector("i");
+      const themeLabel = themeToggle.querySelector(".theme-label");
+
+      // Check for saved theme preference or default to dark
+      const currentTheme = localStorage.getItem("theme") || "dark";
+
+      // Apply the saved theme on page load
+      if (currentTheme === "light") {
+        document.body.classList.add("light-theme");
+        themeIcon.classList.remove("fa-moon");
+        themeIcon.classList.add("fa-sun");
+        themeLabel.textContent = "Light";
+      }
+
+      themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("light-theme");
+
+        if (document.body.classList.contains("light-theme")) {
+          themeIcon.classList.remove("fa-moon");
+          themeIcon.classList.add("fa-sun");
+          themeLabel.textContent = "Light";
+          localStorage.setItem("theme", "light");
+        } else {
+          themeIcon.classList.remove("fa-sun");
+          themeIcon.classList.add("fa-moon");
+          themeLabel.textContent = "Dark";
+          localStorage.setItem("theme", "dark");
+        }
+      });
+
+      overlay.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+        overlay.classList.remove("active");
+        document.body.style.overflow = "";
+      });
+
+      // Tab Navigation Functionality
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          // Remove active class from all buttons and contents
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          tabContents.forEach((c) => c.classList.remove("active"));
+
+          // Add active class to clicked button
+          btn.classList.add("active");
+
+          // Show corresponding content
+          const tabId = btn.getAttribute("data-tab");
+          document.getElementById(`${tabId}-tab`).classList.add("active");
+        });
+      });
+
+      // FAQ Accordion Functionality
+      const faqItems = document.querySelectorAll(".faq-item");
+
+      faqItems.forEach((item) => {
+        const question = item.querySelector(".faq-question");
+
+        question.addEventListener("click", () => {
+          // Close all other FAQ items
+          faqItems.forEach((otherItem) => {
+            if (otherItem !== item) {
+              otherItem.classList.remove("active");
+            }
+          });
+
+          // Toggle current item
+          item.classList.toggle("active");
+        });
+      });
+
+      // Button click handlers
+      document.querySelectorAll(".btn").forEach((button) => {
+        button.addEventListener("click", function () {
+          if (this.classList.contains("btn-primary")) {
+            if (this.querySelector(".fa-shopping-bag")) {
+              // Already handled by the link
+            } else if (this.querySelector(".fa-store")) {
+              // Already handled by the link
+            }
+          } else if (this.classList.contains("btn-secondary")) {
+            if (this.querySelector(".fa-play-circle")) {
+              alert("Opening tutorial video...");
+            }
+          }
+        });
+      });
+
+      // Get the back to top button
+      document.addEventListener("DOMContentLoaded", function () {
+        const backToTopButton = document.querySelector(".back-to-top");
+
+        // Function to show/hide the button based on scroll position
+        function toggleBackToTopButton() {
+          if (window.pageYOffset > 300) {
+            backToTopButton.classList.add("show");
+          } else {
+            backToTopButton.classList.remove("show");
+          }
+        }
+
+        // Function to scroll to top smoothly
+        function scrollToTop() {
+          window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+          });
+        }
+
+        // Add scroll event listener
+        window.addEventListener("scroll", toggleBackToTopButton);
+
+        // Add click event listener to the button
+        backToTopButton.addEventListener("click", function (e) {
+          e.preventDefault();
+          scrollToTop();
+        });
+
+        // Initialize the button visibility
+        toggleBackToTopButton();
+      });
+
+      // Kebab menu functionality
+      const kebabMenu = document.getElementById("kebab-menu");
+      const kebabDropdown = document.getElementById("kebab-dropdown");
+
+      kebabMenu.addEventListener("click", function (e) {
+        e.stopPropagation();
+        kebabDropdown.classList.toggle("active");
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function () {
+        kebabDropdown.classList.remove("active");
+      });
+
+      // Prevent dropdown from closing when clicking inside
+      kebabDropdown.addEventListener("click", function (e) {
+        e.stopPropagation();
+      });
+
+      // PDF Generation for Seller Guide
+      document
+        .getElementById("download-seller-guide")
+        .addEventListener("click", function () {
+          // Show loading indicator
+          document.getElementById("pdf-loading").style.display = "flex";
+
+          // Use setTimeout to allow the UI to update before generating the PDF
+          setTimeout(() => {
+            generateSellerGuidePDF();
+          }, 100);
+        });
+
+      function generateSellerGuidePDF() {
+        // Create a new PDF document with higher resolution
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({
+          orientation: "portrait",
+          unit: "mm",
+          format: "a4",
+          compress: true,
+        });
+
+        // Set document properties
+        doc.setProperties({
+          title: "FactoryPrice Seller Guide",
+          subject: "Complete guide for sellers on FactoryPrice platform",
+          author: "FactoryPrice",
+          keywords: "selling, guide, factoryprice, ecommerce",
+          creator: "FactoryPrice",
+        });
+
+        // Set default font
+        doc.setFont("helvetica");
+
+        // Add watermark function
+        function addWatermark() {
+          doc.setFontSize(40);
+          doc.setTextColor(200, 200, 200);
+          doc.setFont("helvetica", "normal");
+
+          // Calculate center position
+          const pageWidth = doc.internal.pageSize.getWidth();
+          const pageHeight = doc.internal.pageSize.getHeight();
+
+          // Save graphics state
+          doc.saveGraphicsState();
+
+          // Set transparency
+          doc.setGState(new doc.GState({ opacity: 0.1 }));
+
+          // Add watermark text at 45 degree angle
+          const watermarkText = "FactoryPrice\nSellers Guide";
+          const lines = watermarkText.split("\n");
+
+          // Calculate text dimensions
+          const textWidth = doc.getTextWidth(lines[0]);
+          const lineHeight = doc.getFontSize() * 1.2;
+
+          // Center the watermark
+          const x = pageWidth / 2;
+          const y = pageHeight / 2;
+
+          // Rotate and position the text
+          doc.text(lines, x, y, {
+            align: "center",
+            angle: 45,
+            maxWidth: pageWidth - 40,
+          });
+
+          // Restore graphics state
+          doc.restoreGraphicsState();
+        }
+
+        // Add cover page
+        doc.setFillColor(41, 128, 185);
+        doc.rect(
+          0,
+          0,
+          doc.internal.pageSize.getWidth(),
+          doc.internal.pageSize.getHeight(),
+          "F"
+        );
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(28);
+        doc.setFont("helvetica", "bold");
+        doc.text("FactoryPrice", 105, 60, { align: "center" });
+
+        doc.setFontSize(20);
+        doc.text("Seller Guide", 105, 80, { align: "center" });
+
+        doc.setFontSize(16);
+        doc.setFont("helvetica", "normal");
+        doc.text("Your Complete Guide to Selling Success", 105, 100, {
+          align: "center",
+        });
+
+        doc.setFontSize(12);
+        doc.text("Generated on: " + new Date().toLocaleDateString(), 105, 250, {
+          align: "center",
+        });
+
+        // Add new page for content
+        doc.addPage();
+        addWatermark();
+
+        // Reset text color for content
+        doc.setTextColor(0, 0, 0);
+
+        // Add introduction
+        doc.setFontSize(18);
+        doc.setFont("helvetica", "bold");
+        doc.text("Introduction", 20, 30);
+
+        doc.setFontSize(11);
+        doc.setFont("helvetica", "normal");
+        const introText =
+          "Welcome to the FactoryPrice Seller Guide! This comprehensive guide will walk you through everything you need to know to start and grow your business on our platform. Whether you're new to e-commerce or an experienced seller, this guide will provide valuable insights to help you succeed.";
+        const introLines = doc.splitTextToSize(introText, 170);
+        doc.text(introLines, 20, 45);
+
+        // Add benefits section
+        doc.setFontSize(16);
+        doc.setFont("helvetica", "bold");
+        doc.text("Benefits of Selling on FactoryPrice", 20, 80);
+
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+
+        const benefits = [
+          "• Large Customer Base: Access millions of active shoppers",
+          "• Powerful Tools: Manage inventory, track orders, and analyze performance",
+          "• Secure Payments: Get paid securely with our payment system",
+          "• Marketing Support: Promote products through various channels",
+          "• Seller Support: 24/7 assistance for all your questions",
+          "• Growth Opportunities: Scale with wholesale and international options",
+        ];
+
+        let yPos = 95;
+        benefits.forEach((benefit) => {
+          const lines = doc.splitTextToSize(benefit, 170);
+          doc.text(lines, 25, yPos);
+          yPos += lines.length * 6;
+        });
+
+        // Add requirements section
+        doc.addPage();
+        addWatermark();
+
+        doc.setFontSize(16);
+        doc.setFont("helvetica", "bold");
+        doc.text("Seller Requirements", 20, 30);
+
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+
+        const requirements = [
+          "✓ Valid government-issued ID for verification",
+          "✓ Bank account for receiving payments",
+          "✓ Tax information for compliance",
+          "✓ Product inventory ready to sell",
+          "✓ High-quality product images",
+          "✓ Understanding of seller policies",
+        ];
+
+        yPos = 45;
+        requirements.forEach((requirement) => {
+          doc.text(requirement, 25, yPos);
+          yPos += 7;
+        });
+
+        // Add getting started section
+        doc.setFontSize(16);
+        doc.setFont("helvetica", "bold");
+        doc.text("Getting Started", 20, 100);
+
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+
+        const steps = [
+          "1. Create your seller account",
+          "2. Complete your seller profile",
+          "3. Set up your payment information",
+          "4. Add your products with high-quality images",
+          "5. Set competitive pricing and shipping options",
+          "6. Launch your store and start selling!",
+        ];
+
+        yPos = 115;
+        steps.forEach((step) => {
+          doc.text(step, 25, yPos);
+          yPos += 7;
+        });
+
+        // Add FAQ section
+        doc.addPage();
+        addWatermark();
+
+        doc.setFontSize(16);
+        doc.setFont("helvetica", "bold");
+        doc.text("Frequently Asked Questions", 20, 30);
+
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+
+        const faqs = [
+          {
+            question: "How much does it cost to sell on FactoryPrice?",
+            answer:
+              "It's free to create a seller account and list your products. We charge a commission fee only when you make a sale, which varies by product category.",
+          },
+          {
+            question: "How do I get paid for my sales?",
+            answer:
+              "Payments are deposited directly to your bank account every two weeks. You can track all payments in your seller dashboard.",
+          },
+          {
+            question: "Can I sell internationally?",
+            answer:
+              "Yes! We offer international selling options. You can choose which countries you want to ship to and we'll handle customs documentation.",
+          },
+          {
+            question: "What support is available for sellers?",
+            answer:
+              "We offer 24/7 seller support, educational resources, seller community forums, and dedicated account managers for high-volume sellers.",
+          },
+        ];
+
+        yPos = 45;
+        faqs.forEach((faq, index) => {
+          doc.setFont("helvetica", "bold");
+          const questionLines = doc.splitTextToSize(`Q: ${faq.question}`, 170);
+          doc.text(questionLines, 20, yPos);
+          yPos += questionLines.length * 6;
+
+          doc.setFont("helvetica", "normal");
+          const answerLines = doc.splitTextToSize(`A: ${faq.answer}`, 170);
+          doc.text(answerLines, 20, yPos);
+          yPos += answerLines.length * 6 + 5;
+
+          // Add new page if content exceeds page height
+          if (yPos > 250 && index < faqs.length - 1) {
+            doc.addPage();
+            addWatermark();
+            yPos = 30;
+          }
+        });
+
+        // Add best practices section
+        doc.addPage();
+        addWatermark();
+
+        doc.setFontSize(16);
+        doc.setFont("helvetica", "bold");
+        doc.text("Best Practices for Success", 20, 30);
+
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+
+        const bestPractices = [
+          "• Use high-quality, professional product images",
+          "• Write detailed and accurate product descriptions",
+          "• Price your products competitively",
+          "• Offer excellent customer service",
+          "• Ship orders promptly",
+          "• Encourage customer reviews",
+          "• Optimize listings with relevant keywords",
+          "• Monitor your seller performance metrics",
+          "• Stay updated with platform policies",
+          "• Utilize promotional tools and marketing features",
+        ];
+
+        yPos = 45;
+        bestPractices.forEach((practice) => {
+          doc.text(practice, 25, yPos);
+          yPos += 7;
+        });
+
+        // Add contact information
+        doc.setFontSize(16);
+        doc.setFont("helvetica", "bold");
+        doc.text("Need Help?", 20, 140);
+
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "normal");
+        doc.text(
+          "If you have any questions or need assistance, our seller support team is here to help:",
+          20,
+          155
+        );
+        doc.text("• Email: sellersupport@factoryprice.com", 25, 165);
+        doc.text("• Phone: 1-800-FACTORY", 25, 172);
+        doc.text(
+          "• Live Chat: Available 24/7 in your seller dashboard",
+          25,
+          179
+        );
+
+        // Add final page with thank you note
+        doc.addPage();
+        addWatermark();
+
+        doc.setFontSize(18);
+        doc.setFont("helvetica", "bold");
+        doc.text("Thank You for Choosing FactoryPrice!", 105, 100, {
+          align: "center",
+        });
+
+        doc.setFontSize(12);
+        doc.setFont("helvetica", "normal");
+        doc.text(
+          "We look forward to helping you build a successful business.",
+          105,
+          120,
+          { align: "center" }
+        );
+
+        doc.setFontSize(10);
+        doc.text(
+          "For the latest updates and seller resources, visit our Seller Center at sellers.factoryprice.com",
+          105,
+          140,
+          { align: "center" }
+        );
+
+        // Save the PDF
+        doc.save("FactoryPrice_Seller_Guide.pdf");
+
+        // Hide loading indicator
+        document.getElementById("pdf-loading").style.display = "none";
+      }
+    </script>
+  </body>
+</html>

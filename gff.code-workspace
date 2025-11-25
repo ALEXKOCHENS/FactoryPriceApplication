@@ -1,0 +1,16 @@
+{
+  "folders": [
+    {
+      "path": "."
+    },
+    {
+      "path": "../../Downloads/IPV2"
+    }
+  ],
+  "settings": {
+    "liveServer.settings.multiRootWorkspaceName": "FactoryPriceEnterpriseEcommerceApplication",
+    "cSpell.words": ["brainstack"],
+    "liveServer.settings.port": 5501,
+    "postman.settings.dotenv-detection-notification-visibility": false
+  }
+}

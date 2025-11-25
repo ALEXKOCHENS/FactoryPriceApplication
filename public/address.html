@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Address Book - Factory Price</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/address.css" />
+  <script src="assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <img src="assets/images/finallogo.png" alt="application logo" />
+        <span>Factory Price</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="offer-promotion.html">Deals</a>
+        <a href="blog.html">Blog</a>
+        <a href="sellerscommunity.html">Sellers Community</a>
+      </nav>
+
+      <div class="nav-icons">
+        <a href="favorite.html" class="icon-with-text">
+          <i class="far fa-heart"></i>
+          <span class="icon-label">Wishlist</span>
+        </a>
+        <a href="cart.html" class="icon-with-text">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="icon-label">Cart</span>
+        </a>
+        <a href="form.html" class="icon-with-text">
+          <i class="far fa-user"></i>
+          <span class="icon-label">Account</span>
+        </a>
+        <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
+          <i class="theme-toggle__icon" aria-hidden="true"></i>
+          <label class="theme-switch">
+            <input type="checkbox" aria-label="Toggle theme" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-label">Theme</span>
+        </div>
+      </div>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-header">
+        <div class="logo">Menu</div>
+        <button class="close-menu" id="close-menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="mobile-menu-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="products.html"><i class="fas fa-box"></i> Products</a>
+        <a href="offer-promotion.html"><i class="fas fa-tag"></i> Deals</a>
+
+        <a href="address.html" class="active"
+          ><i class="fas fa-address-book"></i> Address Book</a
+        >
+        <a href="favorite.html"><i class="far fa-heart"></i>Your Wishlist</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i>Your Cart</a>
+        <a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Address Book Page Content -->
+    <div class="address-page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Your Address Book</h1>
+          <p class="page-subtitle">
+            Manage your shipping and billing addresses
+          </p>
+        </div>
+        <div class="address-actions">
+          <button class="btn btn-primary" id="add-address-btn">
+            <i class="fas fa-plus"></i>
+            Add New Address
+          </button>
+        </div>
+      </div>
+
+      <!-- Address List -->
+      <div class="address-list" id="address-list">
+        <!-- Default Shipping Address -->
+        <div class="address-card default">
+          <div class="default-badge">Default</div>
+          <span class="address-type">Shipping Address</span>
+          <h3 class="address-name">John Smith</h3>
+          <div class="address-details">
+            <p>123 Main Street</p>
+            <p>Apartment 4B</p>
+            <p>Entebbe,10001</p>
+            <p>Kampala</p>
+            <div class="address-phone">
+              <i class="fas fa-phone"></i>
+              <span>+256 755 038 100</span>
+            </div>
+          </div>
+          <div class="address-actions">
+            <button class="action-btn edit" data-id="1">
+              <i class="fas fa-edit"></i>
+              Edit
+            </button>
+            <button class="action-btn set-default" data-id="1">
+              <i class="fas fa-star"></i>
+              Default
+            </button>
+            <button class="action-btn delete" data-id="1">
+              <i class="fas fa-trash"></i>
+              Delete
+            </button>
+          </div>
+        </div>
+
+        <!-- Billing Address -->
+        <div class="address-card">
+          <span class="address-type">Billing Address</span>
+          <h3 class="address-name">Alex kochens</h3>
+          <div class="address-details">
+            <p>456 Business Avenue</p>
+            <p>Suite 200</p>
+            <p>Entebbe 10002</p>
+            <p>Uganda</p>
+            <div class="address-phone">
+              <i class="fas fa-phone"></i>
+              <span>+303-009 700 9</span>
+            </div>
+          </div>
+          <div class="address-actions">
+            <button class="action-btn edit" data-id="2">
+              <i class="fas fa-edit"></i>
+              Edit
+            </button>
+            <button class="action-btn set-default" data-id="2">
+              <i class="fas fa-star"></i>
+              Default
+            </button>
+            <button class="action-btn delete" data-id="2">
+              <i class="fas fa-trash"></i>
+              Delete
+            </button>
+          </div>
+        </div>
+
+        <!-- Additional Address -->
+        <div class="address-card">
+          <span class="address-type">Shipping Address</span>
+          <h3 class="address-name">mushabenta linic</h3>
+          <div class="address-details">
+            <p>789 Family Home Lane</p>
+            <p>Kibuli 11201</p>
+            <p>Uganda</p>
+            <div class="address-phone">
+              <i class="fas fa-phone"></i>
+              <span>+1 (555) 456-7890</span>
+            </div>
+          </div>
+          <div class="address-actions">
+            <button class="action-btn edit" data-id="3">
+              <i class="fas fa-edit"></i>
+              Edit
+            </button>
+            <button class="action-btn set-default" data-id="3">
+              <i class="fas fa-star"></i>
+              Default
+            </button>
+            <button class="action-btn delete" data-id="3">
+              <i class="fas fa-trash"></i>
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State (Hidden by default) -->
+      <div class="empty-state" id="empty-state" style="display: none">
+        <div class="empty-icon">
+          <i class="fas fa-address-book"></i>
+        </div>
+        <h3 class="empty-title">No Addresses Yet</h3>
+        <p class="empty-description">
+          You haven't added any addresses to your address book. Add your first
+          address to get started with faster checkout.
+        </p>
+        <button class="btn btn-primary" id="add-first-address">
+          <i class="fas fa-plus"></i>
+          Add Your First Address
+        </button>
+      </div>
+    </div>
+
+    <!-- Add/Edit Address Modal -->
+    <div class="modal" id="address-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modal-title">Add New Address</h3>
+          <button class="modal-close" id="modal-close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="address-form">
+            <input type="hidden" id="address-id" />
+
+            <div class="form-group">
+              <label class="form-label" for="address-type">Address Type</label>
+              <select class="form-select" id="address-type" required>
+                <option value="">Select Address Type</option>
+                <option value="shipping">Shipping Address</option>
+                <option value="billing">Billing Address</option>
+                <option value="both">Both Shipping & Billing</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="full-name">Full Name</label>
+              <input
+                type="text"
+                class="form-input"
+                id="full-name"
+                placeholder="Enter full name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input
+                type="tel"
+                class="form-input"
+                id="phone"
+                placeholder="Enter phone number"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="address-line1"
+                >Address Line 1</label
+              >
+              <input
+                type="text"
+                class="form-input"
+                id="address-line1"
+                placeholder="Street address, P.O. box"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="address-line2"
+                >Address Line 2 (Optional)</label
+              >
+              <input
+                type="text"
+                class="form-input"
+                id="address-line2"
+                placeholder="Apartment, suite, unit, building, floor, etc."
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="city">City</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="city"
+                  placeholder="Enter city"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="state">State/Province</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="state"
+                  placeholder="Enter state"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="zip-code">ZIP/Postal Code</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="zip-code"
+                  placeholder="Enter ZIP code"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="country">Country</label>
+                <select class="form-select" id="country" required>
+                  <option value="">Select Country</option>
+                  <option value="UG">Uganda</option>
+                  <option value="KE">Kenya</option>
+                  <option value="TZ">Tanzania</option>
+                  <option value="DRC">Congo</option>
+                  <option value="NG">Nigeria</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" class="checkbox" id="set-default" />
+              <label for="set-default">Set as default address</label>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancel-btn">Cancel</button>
+          <button class="btn btn-primary" id="save-btn">Save Address</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Factory Price</h3>
+          <p>
+            Your one-stop destination for all your shopping needs. Discover
+            amazing products from sellers worldwide.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="offer-promotion.html">Deals</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Customer Service</h3>
+          <ul class="footer-links">
+            <li><a href="Guide.html">Help Center</a></li>
+            <li><a href="refund.html">Returns & Refunds</a></li>
+            <li><a href="shipping.html">Shipping Policy</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul class="footer-links">
+            <li><a href="privacyPolicy.html">Privacy Policy</a></li>
+            <li><a href="terms-of-service.html">Terms of Service</a></li>
+            <li><a href="payment.html">Payment Methods</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>from brainstack developers</p>
+      </div>
+    </footer>
+
+    <script src="assets/js/address.js"></script>
+  </body>
+</html>

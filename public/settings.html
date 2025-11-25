@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seller Settings - FactoryPrice</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/settings.css" />
+  <script src="assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <img src="assets/images/finallogo.png" alt="application logo" />
+        <span>FactoryPrice</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="offer-promotion.html">Deals</a>
+        <a href="blog.html">Blog</a>
+        <a href="sellerscommunity.html">Sellers Community</a>
+      </nav>
+
+      <div class="nav-icons">
+        <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
+          <i class="theme-toggle__icon" aria-hidden="true"></i>
+          <label class="theme-switch">
+            <input type="checkbox" aria-label="Toggle theme" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-label">Theme</span>
+        </div>
+      </div>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-header">
+        <span style="color: gold; padding: 0 140px 0 0; font-size: 25px"
+          >Menu</span
+        >
+        <button class="close-menu" id="close-menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="mobile-menu-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="products.html"><i class="fas fa-box"></i> Products</a>
+        <a href="offer-promotion.html"
+          ><i class="fas fa-tag"></i>Latest Deals</a
+        >
+        <a href="settings.html" class="active"
+          ><i class="fas fa-cog"></i> Settings</a
+        >
+
+        <a href="form.html"><i class="far fa-user"></i>Your Account</a>
+        <a href="favorite.html"><i class="far fa-heart"></i>Your Wishlist</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i>Your Cart</a>
+        <a href="logout.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Settings Page Content -->
+    <div class="settings-page">
+      <h1 class="page-title">Manage your Seller Account</h1>
+      <p class="page-subtitle">
+        Manage your seller profile, store settings, products, and sales
+        analytics.
+      </p>
+
+      <div class="settings-container">
+        <!-- Settings Sidebar -->
+        <aside class="settings-sidebar">
+          <div class="user-profile">
+            <div class="user-avatar">
+              <img src="assets/images/alex.jpg" alt="Seller Avatar" />
+            </div>
+            <div class="user-info">
+              <div class="user-name">Alex Kochens</div>
+              <div class="user-role">
+                <span>Verified Seller</span>
+                <span class="role-badge">Pro</span>
+              </div>
+            </div>
+          </div>
+
+          <ul class="settings-menu">
+            <li class="menu-item">
+              <a href="#profile" class="menu-link active">
+                <i class="fas fa-user"></i>
+                <span>Profile Information</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="#account" class="menu-link">
+                <i class="fas fa-cog"></i>
+                <span>Account Settings</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="#security" class="menu-link">
+                <i class="fas fa-shield-alt"></i>
+                <span>Security</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="#notifications" class="menu-link">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="#seller" class="menu-link">
+                <i class="fas fa-store"></i>
+                <span>Seller Settings</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Settings Content -->
+        <div class="settings-content">
+          <!-- Profile Information Section -->
+          <section id="profile" class="settings-section active-section">
+            <div class="section-header">
+              <h2 class="section-title">
+                <i class="fas fa-user"></i> Profile Information
+              </h2>
+              <div class="section-actions">
+                <button class="section-btn" id="view-public-profile">
+                  <i class="fas fa-eye"></i>
+                  View Public Profile
+                </button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="firstName">First Name</label>
+                <input
+                  type="text"
+                  id="firstName"
+                  class="form-input"
+                  value="John"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Last Name</label>
+                <input
+                  type="text"
+                  id="lastName"
+                  class="form-input"
+                  value="Smith"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-input"
+                  value="john.smith@example.com"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  class="form-input"
+                  value="+1 (555) 123-4567"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bio">Bio</label>
+              <textarea
+                id="bio"
+                class="form-textarea"
+                placeholder="Tell us about yourself..."
+              >
+I'm a passionate shopper and small business owner. I love discovering unique products and supporting independent sellers.</textarea
+              >
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-secondary">Cancel</button>
+              <button class="btn btn-primary save-btn">Save Changes</button>
+            </div>
+          </section>
+
+          <!-- Account Settings Section -->
+          <section id="account" class="settings-section">
+            <div class="section-header">
+              <h2 class="section-title">
+                <i class="fas fa-cog"></i> Account Settings
+              </h2>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="username">Username</label>
+              <input
+                type="text"
+                id="username"
+                class="form-input"
+                value="johnsmith"
+              />
+              <div
+                style="
+                  font-size: 0.8rem;
+                  color: var(--text-secondary);
+                  margin-top: 0.5rem;
+                "
+              >
+                This is your unique identifier on Factory Price
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="language">Language</label>
+              <select id="language" class="form-select">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="timezone">Timezone</label>
+              <select id="timezone" class="form-select">
+                <option value="est">Eastern Time (ET)</option>
+                <option value="cst">Central Time (CT)</option>
+                <option value="mst">Mountain Time (MT)</option>
+                <option value="pst" selected>Pacific Time (PT)</option>
+              </select>
+            </div>
+
+            <div class="checkbox-group">
+              <input
+                type="checkbox"
+                id="marketingEmails"
+                class="checkbox-input"
+                checked
+              />
+              <label for="marketingEmails" class="checkbox-label"
+                >Receive marketing emails and promotional offers</label
+              >
+            </div>
+
+            <div class="checkbox-group">
+              <input
+                type="checkbox"
+                id="productUpdates"
+                class="checkbox-input"
+                checked
+              />
+              <label for="productUpdates" class="checkbox-label"
+                >Receive product updates and new feature announcements</label
+              >
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-secondary">Cancel</button>
+              <button class="btn btn-primary save-btn">Save Changes</button>
+            </div>
+          </section>
+
+          <!-- Security Section -->
+          <section id="security" class="settings-section">
+            <div class="section-header">
+              <h2 class="section-title">
+                <i class="fas fa-shield-alt"></i> Security
+              </h2>
+            </div>
+
+            <div class="security-status">
+              <div class="status-icon">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="status-info">
+                <div class="status-title">Your account security is strong</div>
+                <div class="status-desc">
+                  All recommended security measures are enabled.
+                </div>
+              </div>
+            </div>
+
+            <div class="security-actions">
+              <div class="security-action" id="change-password">
+                <div class="action-icon">
+                  <i class="fas fa-key"></i>
+                </div>
+                <div class="action-title">Change Password</div>
+                <div class="action-desc">Last changed 3 months ago</div>
+              </div>
+
+              <div class="security-action" id="two-factor">
+                <div class="action-icon">
+                  <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="action-title">Two-Factor Authentication</div>
+                <div class="action-desc">Enabled • SMS</div>
+              </div>
+
+              <div class="security-action" id="sessions">
+                <div class="action-icon">
+                  <i class="fas fa-desktop"></i>
+                </div>
+                <div class="action-title">Active Sessions</div>
+                <div class="action-desc">2 devices • Manage</div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 2rem">
+              <label class="form-label" for="securityQuestions"
+                >Security Questions</label
+              >
+              <select id="securityQuestions" class="form-select">
+                <option value="">Select a security question</option>
+                <option value="1">What was your first pet's name?</option>
+                <option value="2" selected>
+                  What elementary school did you attend?
+                </option>
+                <option value="3">What is your mother's maiden name?</option>
+              </select>
+              <input
+                type="text"
+                class="form-input"
+                style="margin-top: 1rem"
+                placeholder="Your answer"
+                value="Maple Street Elementary"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary save-btn">
+                Update Security Settings
+              </button>
+            </div>
+          </section>
+
+          <!-- Notifications Section -->
+          <section id="notifications" class="settings-section">
+            <div class="section-header">
+              <h2 class="section-title">
+                <i class="fas fa-bell"></i> Notification Preferences
+              </h2>
+              <div class="section-actions">
+                <button class="section-btn" id="mute-toggle">
+                  <i class="fas fa-bell-slash"></i>
+                  Mute All
+                </button>
+              </div>
+            </div>
+
+            <div class="notification-category">
+              <h3 class="category-title">Order & Shipping</h3>
+              <div class="notification-options">
+                <div class="notification-item">
+                  <div class="notification-info">
+                    <div class="notification-name">Order Confirmation</div>
+                    <div class="notification-desc">When you place an order</div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="notification-item">
+                  <div class="notification-info">
+                    <div class="notification-name">Shipping Updates</div>
+                    <div class="notification-desc">
+                      When your order ships or delivery status changes
+                    </div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="notification-category">
+              <h3 class="category-title">Promotions & Offers</h3>
+              <div class="notification-options">
+                <div class="notification-item">
+                  <div class="notification-info">
+                    <div class="notification-name">Sales & Discounts</div>
+                    <div class="notification-desc">
+                      Special offers from your favorite sellers
+                    </div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="notification-item">
+                  <div class="notification-info">
+                    <div class="notification-name">Price Drops</div>
+                    <div class="notification-desc">
+                      When items in your wishlist go on sale
+                    </div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="notification-category">
+              <h3 class="category-title">Seller Notifications</h3>
+              <div class="notification-options">
+                <div class="notification-item">
+                  <div class="notification-info">
+                    <div class="notification-name">New Orders</div>
+                    <div class="notification-desc">
+                      When you receive a new order
+                    </div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="notification-item">
+                  <div class="notification-info">
+                    <div class="notification-name">Customer Messages</div>
+                    <div class="notification-desc">
+                      When customers contact you
+                    </div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+
+                <div class="notification-item">
+                  <div class="notification-info">
+                    <div class="notification-name">Review Notifications</div>
+                    <div class="notification-desc">
+                      When customers leave reviews
+                    </div>
+                  </div>
+                  <label class="toggle-switch">
+                    <input type="checkbox" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary save-btn">
+                Save Notification Settings
+              </button>
+            </div>
+          </section>
+
+          <!-- Seller Settings Section -->
+          <section id="seller" class="settings-section">
+            <div class="section-header">
+              <h2 class="section-title">
+                <i class="fas fa-store"></i> Seller Settings
+              </h2>
+              <div class="section-actions">
+                <button class="section-btn primary">
+                  <i class="fas fa-plus"></i>
+                  Add New Product
+                </button>
+              </div>
+            </div>
+
+            <div class="store-stats">
+              <div class="stat-card">
+                <div class="stat-value">24</div>
+                <div class="stat-label">Active Products</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">156</div>
+                <div class="stat-label">Total Orders</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">4.8</div>
+                <div class="stat-label">Average Rating</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">$3,842</div>
+                <div class="stat-label">Revenue</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="storeName">Store Name</label>
+              <input
+                type="text"
+                id="storeName"
+                class="form-input"
+                value="Smith's Crafts"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="storeDescription"
+                >Store Description</label
+              >
+              <textarea id="storeDescription" class="form-textarea">
+Handmade crafts and unique gifts for every occasion. Each item is carefully crafted with attention to detail and quality.</textarea
+              >
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="storeCategory"
+                  >Store Category</label
+                >
+                <select id="storeCategory" class="form-select">
+                  <option value="handmade">Handmade Crafts</option>
+                  <option value="art">Art & Collectibles</option>
+                  <option value="clothing">Clothing & Accessories</option>
+                  <option value="home">Home & Living</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="storeLocation"
+                  >Store Location</label
+                >
+                <input
+                  type="text"
+                  id="storeLocation"
+                  class="form-input"
+                  value="Portland, OR"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="returnPolicy">Return Policy</label>
+              <select id="returnPolicy" class="form-select">
+                <option value="30days">30-day return policy</option>
+                <option value="14days">14-day return policy</option>
+                <option value="none" selected>No returns accepted</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-secondary" id="view-store-dashboard">
+                View Store Dashboard
+              </button>
+              <button class="btn btn-primary save-btn">
+                Save Seller Settings
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Public Profile Section -->
+      <div class="public-profile" id="public-profile">
+        <div class="profile-header">
+          <img
+            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80"
+            alt="Seller Avatar"
+            class="profile-avatar"
+          />
+          <div class="profile-info">
+            <h1 class="profile-name">John Smith</h1>
+            <p class="profile-bio">
+              I'm a passionate shopper and small business owner. I love
+              discovering unique products and supporting independent sellers.
+            </p>
+            <div class="profile-stats">
+              <div class="profile-stat">
+                <div class="profile-stat-value">156</div>
+                <div class="profile-stat-label">Sales</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-value">4.8</div>
+                <div class="profile-stat-label">Rating</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-value">24</div>
+                <div class="profile-stat-label">Products</div>
+              </div>
+              <div class="profile-stat">
+                <div class="profile-stat-value">2</div>
+                <div class="profile-stat-label">Years</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="profile-products">
+          <h2 class="section-title">Featured Products</h2>
+          <div class="products-grid">
+            <div class="product-card">
+              <img
+                src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80"
+                alt="Product"
+                class="product-card-image"
+              />
+              <div class="product-card-info">
+                <div class="product-card-name">Handmade Ceramic Mug</div>
+                <div class="product-card-price">$24.99</div>
+              </div>
+            </div>
+            <div class="product-card">
+              <img
+                src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80"
+                alt="Product"
+                class="product-card-image"
+              />
+              <div class="product-card-info">
+                <div class="product-card-name">Wooden Cutting Board</div>
+                <div class="product-card-price">$34.99</div>
+              </div>
+            </div>
+            <div class="product-card">
+              <img
+                src="https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80"
+                alt="Product"
+                class="product-card-image"
+              />
+              <div class="product-card-info">
+                <div class="product-card-name">Leather Journal</div>
+                <div class="product-card-price">$19.99</div>
+              </div>
+            </div>
+            <div class="product-card">
+              <img
+                src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80"
+                alt="Product"
+                class="product-card-image"
+              />
+              <div class="product-card-info">
+                <div class="product-card-name">Hand-painted Vase</div>
+                <div class="product-card-price">$42.99</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Store Dashboard -->
+      <div class="store-dashboard" id="store-dashboard">
+        <div class="dashboard-header">
+          <h2 class="dashboard-title">Smith's Crafts Dashboard</h2>
+          <button class="btn btn-secondary" id="close-dashboard">
+            <i class="fas fa-times"></i> Close Dashboard
+          </button>
+        </div>
+
+        <div class="dashboard-stats">
+          <div class="dashboard-stat">
+            <div class="dashboard-stat-value">$3,842</div>
+            <div class="dashboard-stat-label">Total Revenue</div>
+          </div>
+          <div class="dashboard-stat">
+            <div class="dashboard-stat-value">156</div>
+            <div class="dashboard-stat-label">Total Orders</div>
+          </div>
+          <div class="dashboard-stat">
+            <div class="dashboard-stat-value">24</div>
+            <div class="dashboard-stat-label">Active Products</div>
+          </div>
+          <div class="dashboard-stat">
+            <div class="dashboard-stat-value">4.8</div>
+            <div class="dashboard-stat-label">Average Rating</div>
+          </div>
+        </div>
+
+        <div class="dashboard-sections">
+          <div class="dashboard-section">
+            <h3 class="section-title">Recent Orders</h3>
+            <ul class="order-list">
+              <li class="order-item">
+                <div class="order-header">
+                  <span class="order-id">#ORD-7842</span>
+                  <span class="order-date">Today</span>
+                </div>
+                <div class="order-customer">Sarah Johnson</div>
+                <div class="order-status pending">Pending</div>
+              </li>
+              <li class="order-item">
+                <div class="order-header">
+                  <span class="order-id">#ORD-7839</span>
+                  <span class="order-date">Yesterday</span>
+                </div>
+                <div class="order-customer">Michael Brown</div>
+                <div class="order-status shipped">Shipped</div>
+              </li>
+              <li class="order-item">
+                <div class="order-header">
+                  <span class="order-id">#ORD-7835</span>
+                  <span class="order-date">2 days ago</span>
+                </div>
+                <div class="order-customer">Emily Davis</div>
+                <div class="order-status">Delivered</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="dashboard-section">
+            <h3 class="section-title">Top Products</h3>
+            <ul class="product-list">
+              <li class="product-item">
+                <img
+                  src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80"
+                  alt="Product"
+                  class="product-image"
+                />
+                <div class="product-info">
+                  <div class="product-name">Handmade Ceramic Mug</div>
+                  <div class="product-price">$24.99</div>
+                  <div class="product-stock">42 in stock</div>
+                </div>
+              </li>
+              <li class="product-item">
+                <img
+                  src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80"
+                  alt="Product"
+                  class="product-image"
+                />
+                <div class="product-info">
+                  <div class="product-name">Wooden Cutting Board</div>
+                  <div class="product-price">$34.99</div>
+                  <div class="product-stock">18 in stock</div>
+                </div>
+              </li>
+              <li class="product-item">
+                <img
+                  src="https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80"
+                  alt="Product"
+                  class="product-image"
+                />
+                <div class="product-info">
+                  <div class="product-name">Leather Journal</div>
+                  <div class="product-price">$19.99</div>
+                  <div class="product-stock">27 in stock</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>FactoryPrice</h3>
+          <p>
+            Your one-stop destination for unique products from sellers
+            worldwide. Experience personalized shopping like never before.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="offer-promotion.html">Deals</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="sellerscommunity.html">Sellers Community</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Account</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">Order History</a></li>
+            <li><a href="favorite.html">Wishlist</a></li>
+            <li><a href="address.html">Address Book</a></li>
+            <li><a href="payment.html">Payment Methods</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Newsletter</h3>
+          <p>
+            Subscribe to get special offers, free giveaways, and exclusive
+            deals.
+          </p>
+          <form>
+            <input
+              type="email"
+              placeholder="Your email address"
+              style="
+                width: 100%;
+                padding: 0.8rem;
+                margin: 1rem 0;
+                border-radius: 5px;
+                border: 1px solid var(--text-secondary);
+                background: var(--card-bg);
+                color: var(--text-primary);
+              "
+            />
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="width: 100%; margin: 0"
+            >
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">&copy;FactoryPrice 2026</div>
+    </footer>
+    <script src="assets/js/settings.js"></script>
+  </body>
+</html>

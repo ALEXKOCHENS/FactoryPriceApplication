@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FactoryPrice - Sellers Community</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="sellerscommunity.css" />
+  <script src="../assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <img src="../assets/images/finallogo.png" alt="application logo" />
+          <span class="logo-text">FactoryPrice</span>
+        </div>
+
+        <nav class="nav-links">
+          <a href="../index.html">Home</a>
+          <a href="../products.html">Products</a>
+          <a href="../offer-promotion.html">Deals</a>
+          <a href="../blog.html">Blog</a>
+          <a href="..sellerscommunity.html" class="active">Sellers Community</a>
+        </nav>
+
+        <div class="header-icons">
+          <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
+            <i class="theme-toggle__icon" aria-hidden="true"></i>
+            <label class="theme-switch">
+              <input type="checkbox" aria-label="Toggle theme" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-menu-header">
+        <span style="color: gold; font-size: 25px">Menu</span>
+        <button class="close-menu" id="close-menu">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="mobile-menu-links">
+        <a href="/index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="/products.html"><i class="fas fa-box"></i> Products</a>
+        <a href="/offer-promotion.html"><i class="fas fa-tag"></i> Deals</a>
+        <a href="/blog.html"><i class="fas fa-blog"></i> Blog</a>
+        <a href="sellers-community.html" class="active"
+          ><i class="fas fa-users"></i> Sellers Community</a
+        >
+        <a href="#" id="mobile-theme-toggle"
+          ><i class="fas fa-moon"></i> Toggle Theme</a
+        >
+      </div>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sellers Community Page -->
+    <main class="sellers-community">
+      <div class="page-header">
+        <h1 class="page-title">Sellers Community</h1>
+        <p class="page-subtitle">
+          Connect, collaborate, and grow with fellow sellers on FactoryPrice
+        </p>
+      </div>
+
+      <div class="community-stats">
+        <div class="stat-card">
+          <div class="stat-number">1,250+</div>
+          <div class="stat-label">Active Sellers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">85%</div>
+          <div class="stat-label">Response Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Support Available</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">98%</div>
+          <div class="stat-label">Satisfaction Rate</div>
+        </div>
+      </div>
+
+      <div class="community-content">
+        <div class="sellers-grid">
+          <!-- Seller 1 -->
+          <div class="seller-card">
+            <div class="seller-header">
+              <img
+                src="https://randomuser.me/api/portraits/men/32.jpg"
+                alt="Seller"
+                class="seller-avatar"
+              />
+              <h3 class="seller-name">James Wilson</h3>
+              <p class="seller-category">Electronics & Gadgets</p>
+              <div class="seller-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+                <span>4.7</span>
+              </div>
+              <div class="seller-stats">
+                <div class="seller-stat">
+                  <div class="seller-stat-value">245</div>
+                  <div class="seller-stat-label">Products</div>
+                </div>
+                <div class="seller-stat">
+                  <div class="seller-stat-value">1.2K</div>
+                  <div class="seller-stat-label">Sales</div>
+                </div>
+                <div class="seller-stat">
+                  <div class="seller-stat-value">98%</div>
+                  <div class="seller-stat-label">Rating</div>
+                </div>
+                <div class="seller-stat">
+                  <div class="seller-stat-value">100+</div>
+                  <div class="seller-stat-label">Followers</div>
+                </div>
+              </div>
+            </div>
+            <div class="seller-body">
+              <p class="seller-bio">
+                Specializing in high-quality electronics and gadgets with 5
+                years of experience. Fast shipping and excellent customer
+                service.
+              </p>
+              <div class="seller-products">
+                <img
+                  src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cHJvZHVjdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60"
+                  alt="Product"
+                  class="seller-product"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cHJvZHVjdHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60"
+                  alt="Product"
+                  class="seller-product"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHByb2R1Y3R8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60"
+                  alt="Product"
+                  class="seller-product"
+                />
+              </div>
+              <div class="seller-actions">
+                <button
+                  class="btn btn-primary"
+                  onclick="openChatModal('James Wilson')"
+                >
+                  <i class="fas fa-comment"></i> Chat
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  id="connect-btn-1"
+                  onclick="sendConnectionRequest('connect-btn-1')"
+                >
+                  <span class="btn-text"
+                    ><i class="fas fa-user-plus"></i> Connect</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seller 2 -->
+          <div class="seller-card">
+            <div class="seller-header">
+              <img
+                src="https://randomuser.me/api/portraits/women/44.jpg"
+                alt="Seller"
+                class="seller-avatar"
+              />
+              <h3 class="seller-name">Sarah Johnson</h3>
+              <p class="seller-category">Fashion & Accessories</p>
+              <div class="seller-rating">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="far fa-star"></i>
+                <span>4.2</span>
+              </div>
+              <div class="seller-stats">
+                <div class="seller-stat">
+                  <div class="seller-stat-value">189</div>
+                  <div class="seller-stat-label">Products</div>
+                </div>
+                <div class="seller-stat">
+                  <div class="seller-stat-value">856</div>
+                  <div class="seller-stat-label">Sales</div>
+                </div>
+                <div class="seller-stat">
+                  <div class="seller-stat-value">95%</div>
+                  <div class="seller-stat-label">Rating</div>
+                </div>
+                <div class="seller-stat">
+                  <div class="seller-stat-value">90+</div>
+                  <div class="seller-stat-label">Followers</div>
+                </div>
+              </div>
+            </div>
+            <div class="seller-body">
+              <p class="seller-bio">
+                Fashion designer with a passion for creating unique and trendy
+                accessories. All items are handmade with love and attention to
+                detail.
+              </p>
+              <div class="seller-products">
+                <img
+                  src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHByb2R1Y3R8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60"
+                  alt="Product"
+                  class="seller-product"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1585155770447-2f66e2a397b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHByb2R1Y3R8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60"
+                  alt="Product"
+                  class="seller-product"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHByb2R1Y3R8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60"
+                  alt="Product"
+                  class="seller-product"
+                />
+              </div>
+              <div class="seller-actions">
+                <button
+                  class="btn btn-primary"
+                  onclick="openChatModal('Sarah Johnson')"
+                >
+                  <i class="fas fa-comment"></i> Chat
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  id="connect-btn-2"
+                  onclick="sendConnectionRequest('connect-btn-2')"
+                >
+                  <span class="btn-text"
+                    ><i class="fas fa-user-plus"></i> Connect</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Additional sellers would go here -->
+        </div>
+
+        <div class="community-sidebar">
+          <div class="sidebar-card">
+            <h3 class="sidebar-title">
+              <i class="fas fa-users"></i> Online Sellers
+            </h3>
+            <div class="online-sellers">
+              <div
+                class="online-seller"
+                onclick="openChatModal('James Wilson')"
+              >
+                <img
+                  src="https://randomuser.me/api/portraits/men/32.jpg"
+                  alt="Seller"
+                  class="online-seller-avatar"
+                />
+                <div class="online-seller-info">
+                  <div class="online-seller-name">James Wilson</div>
+                  <div class="online-seller-category">Electronics</div>
+                </div>
+                <div class="online-status"></div>
+              </div>
+              <div
+                class="online-seller"
+                onclick="openChatModal('Sarah Johnson')"
+              >
+                <img
+                  src="https://randomuser.me/api/portraits/women/44.jpg"
+                  alt="Seller"
+                  class="online-seller-avatar"
+                />
+                <div class="online-seller-info">
+                  <div class="online-seller-name">Sarah Johnson</div>
+                  <div class="online-seller-category">Fashion</div>
+                </div>
+                <div class="online-status"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h3 class="sidebar-title">
+              <i class="fas fa-calendar-alt"></i> Community Events
+            </h3>
+            <div class="community-events">
+              <div class="event-item">
+                <div class="event-title">Seller Meetup: Digital Marketing</div>
+                <div class="event-date">June 15, 2023 | 2:00 PM</div>
+              </div>
+              <div class="event-item">
+                <div class="event-title">Product Photography Workshop</div>
+                <div class="event-date">June 22, 2023 | 10:00 AM</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Community Chat Platform -->
+      <div class="community-chat">
+        <div class="community-chat-header">
+          <h3 class="community-chat-title">
+            <i class="fas fa-comments"></i> Community Chat
+          </h3>
+          <span>Connect with fellow sellers</span>
+        </div>
+        <div class="community-chat-container">
+          <div class="community-chat-sidebar">
+            <div class="community-chat-rooms">
+              <div class="chat-room active" data-room="general">
+                <div class="chat-room-name">General Discussion</div>
+                <div class="chat-room-desc">
+                  Talk about anything related to selling
+                </div>
+              </div>
+              <div class="chat-room" data-room="success">
+                <div class="chat-room-name">Success Stories</div>
+                <div class="chat-room-desc">
+                  Share your selling achievements
+                </div>
+              </div>
+              <div class="chat-room" data-room="tips">
+                <div class="chat-room-name">Tips & Tricks</div>
+                <div class="chat-room-desc">
+                  Share selling strategies and advice
+                </div>
+              </div>
+              <div class="chat-room" data-room="support">
+                <div class="chat-room-name">Seller Support</div>
+                <div class="chat-room-desc">
+                  Get help with selling challenges
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="community-chat-main">
+            <div class="community-chat-messages" id="community-chat-messages">
+              <div class="message received">
+                Welcome to the General Discussion room! Feel free to introduce
+                yourself and share your experiences.
+                <div class="message-time">2:30 PM</div>
+              </div>
+              <div class="message sent">
+                Hi everyone! I'm James and I sell electronics. Looking forward
+                to connecting with other sellers!
+                <div class="message-time">2:32 PM</div>
+              </div>
+              <div class="message received">
+                Hello James! I'm Sarah, I sell fashion accessories. Great to
+                have you here!
+                <div class="message-time">2:33 PM</div>
+              </div>
+            </div>
+            <div class="community-chat-input">
+              <input
+                type="text"
+                id="community-chat-input"
+                placeholder="Type your message..."
+              />
+              <button onclick="sendCommunityMessage()">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Chat Modal -->
+    <div class="modal" id="chat-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Live Chat</h3>
+          <button class="close-modal" onclick="closeChatModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="chat-container">
+            <div class="chat-header">
+              <img
+                src="https://randomuser.me/api/portraits/men/32.jpg"
+                alt="Seller"
+                class="chat-avatar"
+                id="chat-seller-avatar"
+              />
+              <div class="chat-info">
+                <h3 id="chat-seller-name">James Wilson</h3>
+                <p id="chat-seller-category">Electronics & Gadgets</p>
+              </div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+              <div class="message received">
+                Hello! How can I help you today?
+                <div class="message-time">2:30 PM</div>
+              </div>
+              <div class="message sent">
+                I'm interested in your wireless headphones. Do you have them in
+                stock?
+                <div class="message-time">2:32 PM</div>
+              </div>
+              <div class="message received">
+                Yes, we have them in stock. They're available in black, white,
+                and blue.
+                <div class="message-time">2:33 PM</div>
+              </div>
+            </div>
+            <div class="chat-input">
+              <input
+                type="text"
+                id="chat-input"
+                placeholder="Type your message..."
+              />
+              <button onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>FactoryPrice</h3>
+          <p>
+            Your one-stop destination for all your shopping needs. Discover
+            amazing products from sellers worldwide.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h3>Seller Resources</h3>
+          <ul class="footer-links">
+            <li><a href="../Guide.html">Become a Seller</a></li>
+            <li><a href="../sellersguide.html">Seller Guidelines</a></li>
+            <li><a href="sellerscommunity.html">Seller Community</a></li>
+            <li><a href="../sellersupport.html">Seller Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>from brainstack developers</p>
+      </div>
+    </footer>
+
+    <script src="../js/sellerscommunity.js"></script>
+  </body>
+</html>

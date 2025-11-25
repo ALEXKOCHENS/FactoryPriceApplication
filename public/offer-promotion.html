@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FactoryPrice - Deals & Promotions</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/offer-promotion.css" />
+  <script src="assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <img src="assets/images/finallogo.png" alt="" />
+          <span class="logo-text">FactoryPrice</span>
+        </div>
+
+        <!-- Desktop Search -->
+        <div class="search-container">
+          <div class="search-box">
+            <input
+              type="text"
+              class="search-input"
+              id="search-input"
+              placeholder="Search deals, promotions..."
+            />
+            <button class="search-button">
+              <i class="fas fa-search"></i>
+            </button>
+            <div class="search-suggestions" id="search-suggestions">
+              <!-- Search suggestions will be populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="categories.html">Categories</a>
+          <a href="deals.html" class="active">Deals</a>
+          <a href="blog.html">Blog</a>
+        </nav>
+
+        <div class="header-icons">
+          <!-- Mobile User Icon -->
+
+          <button class="mobile-search-toggle" id="mobile-search-toggle">
+            <i class="fas fa-search"></i>
+          </button>
+          <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
+            <i class="theme-toggle__icon" aria-hidden="true"></i>
+            <label class="theme-switch">
+              <input type="checkbox" aria-label="Toggle theme" />
+              <span class="slider"></span>
+            </label>
+            <span class="theme-label">Theme</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="mobile-search-container" id="mobile-search-container">
+        <div class="mobile-search-box">
+          <input
+            type="text"
+            class="mobile-search-input"
+            id="mobile-search-input"
+            placeholder="Search deals..."
+          />
+          <button class="mobile-search-button">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+        <div class="search-suggestions" id="mobile-search-suggestions">
+          <!-- Mobile search suggestions will be populated by JavaScript -->
+        </div>
+      </div>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main Content -->
+    <main id="deals-page">
+      <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+          <div class="hero-slider" id="hero-slider">
+            <!-- Slides will be populated by JavaScript -->
+          </div>
+          <div class="hero-content">
+            <h1 class="hero-title">Amazing Deals Await You!</h1>
+            <p class="hero-subtitle">
+              Discover incredible discounts on your favorite products
+            </p>
+            <a href="#flash-deals" class="hero-btn">Explore All Deals</a>
+          </div>
+          <div class="hero-indicators" id="hero-indicators">
+            <!-- Indicators will be populated by JavaScript -->
+          </div>
+        </section>
+
+        <!-- Flash Deals Section -->
+        <section class="section" id="flash-deals">
+          <div class="section-header">
+            <h2 class="section-title">Flash Deals</h2>
+            <p class="section-subtitle">
+              Limited time offers with massive discounts. Don't miss out!
+            </p>
+          </div>
+
+          <div class="flash-deals">
+            <div class="flash-header">
+              <h3 class="flash-title">Ending Soon</h3>
+              <div class="countdown">
+                <span class="countdown-text">Ends in:</span>
+                <div class="countdown-timer">
+                  <div class="countdown-item">
+                    <div class="countdown-value" id="countdown-hours">12</div>
+                    <div class="countdown-label">Hours</div>
+                  </div>
+                  <div class="countdown-item">
+                    <div class="countdown-value" id="countdown-minutes">45</div>
+                    <div class="countdown-label">Minutes</div>
+                  </div>
+                  <div class="countdown-item">
+                    <div class="countdown-value" id="countdown-seconds">30</div>
+                    <div class="countdown-label">Seconds</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="deals-grid" id="flash-deals-grid">
+              <!-- Flash deals will be loaded by JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Promotions Section -->
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Special Promotions</h2>
+            <p class="section-subtitle">
+              Exciting offers and discount codes for our valued customers
+            </p>
+          </div>
+
+          <div class="promotions-grid" id="promotions-grid">
+            <!-- Promotions will be loaded by JavaScript -->
+          </div>
+        </section>
+
+        <!-- Special Offers Section -->
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Special Offers</h2>
+            <p class="section-subtitle">
+              Exclusive deals tailored just for you
+            </p>
+          </div>
+
+          <div class="offers-container" id="offers-container">
+            <!-- Special offers will be loaded by JavaScript -->
+          </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter">
+          <h2 class="newsletter-title">Never Miss a Deal Again!</h2>
+          <p class="newsletter-subtitle">
+            Subscribe to our newsletter and be the first to know about exclusive
+            offers
+          </p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input
+              type="email"
+              class="newsletter-input"
+              placeholder="Enter your email address"
+              required
+            />
+            <button type="submit" class="newsletter-button">
+              Subscribe Now
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- Search Results Page (initially hidden) -->
+    <main id="search-results-page" class="search-results-page">
+      <div class="container">
+        <div class="page-navigation">
+          <a href="#" class="back-to-deals" onclick="showDealsPage()">
+            <i class="fas fa-arrow-left"></i> Back to All Deals
+          </a>
+        </div>
+        <div class="search-results-header">
+          <h2 class="section-title">Search Results</h2>
+          <p class="section-subtitle">
+            Showing results for: "<span
+              id="search-query"
+              class="search-query"
+            ></span
+            >"
+          </p>
+          <p id="results-count" class="results-count"></p>
+        </div>
+
+        <div id="search-loading" class="search-loading" style="display: none">
+          <div class="loading-spinner"></div>
+          <p>Searching for the best deals...</p>
+        </div>
+
+        <div id="search-results-container">
+          <!-- Results will be populated by JavaScript -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Search Detail Page (initially hidden) -->
+    <main id="search-detail-page" class="search-detail-page">
+      <div class="container">
+        <div class="page-navigation">
+          <a href="#" class="back-to-deals" onclick="goBackFromDetail()">
+            <i class="fas fa-arrow-left"></i> Back to Search Results
+          </a>
+        </div>
+        <div id="search-detail-container">
+          <!-- Single result details will be populated by JavaScript -->
+        </div>
+      </div>
+    </main>
+    <br /><br /><br /><br /><br /><br />
+    <!-- Mobile Footer -->
+    <div class="mobile-footer">
+      <div class="mobile-footer-nav">
+        <a href="index.html" class="mobile-footer-item">
+          <i class="fas fa-home"></i>
+          <span class="mobile-footer-label">Home</span>
+        </a>
+        <a href="products.html" class="mobile-footer-item">
+          <i class="fas fa-box"></i>
+          <span class="mobile-footer-label">Products</span>
+        </a>
+        <a href="offer-promotion.html" class="mobile-footer-item active">
+          <i class="fas fa-tag"></i>
+          <span class="mobile-footer-label">Deals</span>
+        </a>
+        <a href="useracc.html" class="mobile-footer-item">
+          <i class="fas fa-user"></i>
+          <span class="mobile-footer-label">Account</span>
+        </a>
+      </div>
+    </div>
+
+    <a href="#" class="back-to-top" aria-label="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+    <script src="assets/js/offer-promotion.js"></script>
+  </body>
+</html>

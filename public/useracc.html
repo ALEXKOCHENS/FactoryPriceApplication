@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Account Dashboard</title>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/useracc.css" />
+    <style>
+      :root {
+        --primary-bg: #0f0f0f;
+        --secondary-bg: #1a1a1a;
+        --card-bg: #232323;
+        --text-primary: #ffffff;
+        --text-secondary: #b5b5b5;
+        --accent-color: #ffd700;
+        --accent-secondary: #ffd700;
+        --border-color: #2f2f2f;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --danger-color: #ef4444;
+        --info-color: #3b82f6;
+        --shipped-color: #3b82f6;
+        --delivered-color: #10b981;
+        --pending-color: #f59e0b;
+        --border-radius: 8px;
+        --transition: all 0.3s ease;
+      }
+
+      .light-theme {
+        --primary-bg: #f5f7fa;
+        --secondary-bg: #f5f7fa;
+        --card-bg: #ffffff;
+        --text-primary: #121212;
+        --text-secondary: #6b6b6b;
+        --accent-color: #d4af37;
+        --accent-secondary: #d4af37;
+        --border-color: #e5e7eb;
+        --success-color: #059669;
+        --warning-color: #d97706;
+        --danger-color: #dc2626;
+        --info-color: #2563eb;
+        --shipped-color: #2563eb;
+        --delivered-color: #059669;
+        --pending-color: #d97706;
+      }
+
+      .theme-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+
+      .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--text-secondary);
+        transition: var(--transition);
+        border-radius: 24px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: var(--transition);
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--accent-color);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+
+      /* Mobile account grid styling */
+      @media (max-width: 768px) {
+        .mobile-account-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1rem;
+          margin-bottom: 2rem;
+        }
+
+        .mobile-account-section {
+          background: var(--card-bg);
+          border-radius: var(--border-radius);
+          padding: 1rem;
+          display: flex;
+          align-items: flex-start;
+          gap: 1rem;
+          cursor: pointer;
+          transition: var(--transition);
+          border: 1px solid var(--border-color);
+        }
+
+        .mobile-account-section:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-section-icon {
+          font-size: 1.2rem;
+          color: var(--accent-color);
+          min-width: 30px;
+        }
+
+        .mobile-section-content h4 {
+          margin-bottom: 0.25rem;
+          color: var(--text-primary);
+          font-size: 0.9rem;
+        }
+
+        .mobile-section-content p {
+          color: var(--text-secondary);
+          font-size: 0.8rem;
+          margin: 0;
+        }
+
+        .mobile-detail-section {
+          margin-bottom: 2rem;
+        }
+
+        .mobile-detail-section h3 {
+          margin-bottom: 1rem;
+          color: var(--text-primary);
+        }
+
+        .mobile-detail-card {
+          background: var(--card-bg);
+          border-radius: var(--border-radius);
+          padding: 1rem;
+          border: 1px solid var(--border-color);
+        }
+
+        .mobile-order-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0.8rem 0;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .mobile-order-item:last-child {
+          border-bottom: none;
+        }
+
+        .mobile-wallet-info {
+          text-align: center;
+        }
+
+        .mobile-balance-amount {
+          font-size: 2rem;
+          font-weight: 700;
+          color: var(--accent-color);
+          margin: 0.5rem 0;
+        }
+
+        .mobile-wishlist-item {
+          display: flex;
+          gap: 1rem;
+          padding: 0.8rem 0;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .mobile-wishlist-item:last-child {
+          border-bottom: none;
+        }
+
+        .mobile-wishlist-item img {
+          border-radius: var(--border-radius);
+        }
+
+        .mobile-item-details h5 {
+          margin-bottom: 0.25rem;
+        }
+
+        .mobile-setting-item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0.8rem 0;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .mobile-setting-item:last-child {
+          border-bottom: none;
+        }
+
+        .mobile-setting-item h5 {
+          margin-bottom: 0.25rem;
+        }
+
+        .mobile-setting-item p {
+          color: var(--text-secondary);
+          font-size: 0.9rem;
+        }
+
+        .btn-sm {
+          padding: 0.4rem 0.8rem;
+          font-size: 0.8rem;
+        }
+
+        .order-item {
+          border-radius: 1.5px;
+        }
+
+        .mobile-support-buttons {
+          display: flex;
+          gap: 0.5rem;
+          margin: 1rem 0;
+          padding: 0 1rem;
+        }
+
+        .support-btn {
+          flex: 1;
+          padding: 0.75rem;
+          border: none;
+          border-radius: 4px;
+          font-weight: 600;
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+          transition: var(--transition);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .support-btn span {
+          background: linear-gradient(
+            45deg,
+            #ff6b6b,
+            #4ecdc4,
+            #45b7d1,
+            #96ceb4,
+            #feca57,
+            #ff9ff3,
+            #54a0ff
+          );
+          background-size: 400% 400%;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          animation: gradientCarousel 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientCarousel {
+          0% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+          100% {
+            background-position: 0% 50%;
+          }
+        }
+
+        .whatsapp-btn {
+          background: var(--card-bg);
+          border: 1px solid var(--border-color);
+        }
+
+        .livechat-btn {
+          background: var(--card-bg);
+          border: 1px solid var(--border-color);
+        }
+      }
+
+      /* Desktop icon colors */
+      @media (min-width: 769px) {
+        .dashboard-card-desktop .card-icon {
+          background-color: transparent !important;
+          color: var(--accent-color) !important;
+        }
+
+        .sidebar .sidebar-item i {
+          color: var(--accent-color) !important;
+        }
+
+        .sidebar .sidebar-item.active i {
+          color: var(--primary-bg) !important;
+        }
+
+        .desktop-container {
+          padding-bottom: 3rem;
+        }
+
+        /* Hide mobile footer on desktop */
+        .bottom-nav {
+          display: none;
+        }
+
+        /* Center navigation links in header */
+        .desktop-navbar {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 0 2rem;
+        }
+
+        .navbar-left {
+          display: flex;
+          align-items: center;
+          gap: 3rem;
+        }
+
+        .navbar-left .nav-link {
+          margin-left: 2rem;
+        }
+      }
+
+      /* Mobile Accordions */
+      @media (max-width: 768px) {
+        .accordion {
+          background: var(--card-bg);
+          border-radius: var(--border-radius);
+          margin-top: 1rem;
+          overflow: hidden;
+          max-height: 0;
+          transition: max-height 0.3s ease;
+        }
+
+        .accordion.expanded {
+          max-height: 700px;
+        }
+
+        .accordion-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+          padding: 1rem;
+        }
+
+        .accordion-card {
+          background: var(--secondary-bg);
+          border-radius: var(--border-radius);
+          padding: 1rem;
+          text-align: center;
+          cursor: pointer;
+          transition: var(--transition);
+        }
+
+        .accordion-card:hover {
+          background: var(--accent-color);
+          color: var(--primary-bg);
+        }
+
+        .accordion-icon {
+          font-size: 1.5rem;
+          margin-bottom: 0.5rem;
+          color: var(--accent-color);
+        }
+
+        .accordion-card:hover .accordion-icon {
+          color: var(--primary-bg);
+        }
+
+        .accordion-list {
+          padding: 1rem;
+        }
+
+        .accordion-item {
+          background: var(--secondary-bg);
+          border-radius: var(--border-radius);
+          padding: 0.8rem;
+          margin-bottom: 0.5rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .accordion-item:last-child {
+          margin-bottom: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Mobile Layout -->
+    <div class="mobile-container">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <a
+          href="index.html"
+          class="app-logo"
+          aria-label="FactoryPrice homepage"
+          style="text-decoration: none"
+        >
+          <img
+            src="./assets/images/finallogo.png"
+            alt="FactoryPrice logo"
+            class="logo-img"
+          />
+          <span class="logo-text">FactoryPrice</span>
+        </a>
+        <div style="display: flex; align-items: center; gap: 1rem">
+          <label class="theme-switch">
+            <input type="checkbox" id="theme-toggle" onchange="toggleTheme()" />
+            <span class="slider"></span>
+          </label>
+          <div class="account-icon" onclick="handleAccountClick()">
+            <i class="far fa-user fa-icon" aria-hidden="true"></i>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Support Buttons -->
+      <div class="mobile-support-buttons">
+        <a
+          href="https://wa.me/256755038100"
+          class="support-btn whatsapp-btn"
+          target="_blank"
+        >
+          <i class="fab fa-whatsapp" style="color: #25d366"></i>
+          <span>WhatsApp</span>
+        </a>
+        <button
+          class="support-btn livechat-btn"
+          onclick="openModal('supportModal')"
+        >
+          <i class="fas fa-comments" style="color: var(--text-primary)"></i>
+          <span>Live Chat</span>
+        </button>
+      </div>
+
+      <!-- Profile Hero Card -->
+      <section class="card profile-hero">
+        <img
+          src="https://via.placeholder.com/100"
+          alt="Profile"
+          class="profile-pic"
+        />
+        <div
+          class="badge"
+          style="
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            margin-bottom: 8px;
+          "
+        >
+          Gold Member
+        </div>
+        <h2>Alex Johnson</h2>
+        <div class="profile-stats">
+          <div class="stat-item">
+            <div class="stat-value">UGX 920,000</div>
+            <div class="stat-label">Wallet</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">12</div>
+            <div class="stat-label">Orders</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">850</div>
+            <div class="stat-label">Points</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mobile Account Grid -->
+      <section>
+        <h3 style="margin-bottom: 12px">Your Account</h3>
+        <div class="mobile-account-grid">
+          <div
+            class="mobile-account-section"
+            onclick="scrollToSection('mobile-orders-detail')"
+          >
+            <div class="mobile-section-icon">
+              <i class="fa-solid fa-box"></i>
+            </div>
+            <div class="mobile-section-content">
+              <h4>Your Orders</h4>
+              <p>Track, return, or buy things again</p>
+            </div>
+          </div>
+
+          <div
+            class="mobile-account-section"
+            onclick="scrollToSection('mobile-security-detail')"
+          >
+            <div class="mobile-section-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="mobile-section-content">
+              <h4>Your login information</h4>
+              <p>Edit login, name, and mobile number</p>
+            </div>
+          </div>
+
+          <div class="mobile-account-section">
+            <div class="mobile-section-icon">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <div class="mobile-section-content">
+              <h4>Gold Membership</h4>
+              <p>View benefits and payment settings</p>
+            </div>
+          </div>
+
+          <div
+            class="mobile-account-section"
+            onclick="scrollToSection('mobile-address-detail')"
+          >
+            <div class="mobile-section-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="mobile-section-content">
+              <h4>Your Addresses</h4>
+              <p>Edit addresses for orders and gifts</p>
+            </div>
+          </div>
+
+          <div
+            class="mobile-account-section"
+            onclick="scrollToSection('mobile-wallet-detail')"
+          >
+            <div class="mobile-section-icon">
+              <i class="fa-solid fa-credit-card"></i>
+            </div>
+            <div class="mobile-section-content">
+              <h4>Payment options</h4>
+              <p>Edit or add payment methods</p>
+            </div>
+          </div>
+
+          <div
+            class="mobile-account-section"
+            onclick="scrollToSection('mobile-wishlist-detail')"
+          >
+            <div class="mobile-section-icon">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <div class="mobile-section-content">
+              <h4>Your Lists</h4>
+              <p>View, modify, and share your lists</p>
+            </div>
+          </div>
+
+          <div class="mobile-account-section">
+            <div class="mobile-section-icon">
+              <i class="fa-solid fa-download"></i>
+            </div>
+            <div class="mobile-section-content">
+              <h4>Digital content</h4>
+              <p>Manage apps, software, and more</p>
+            </div>
+          </div>
+
+          <div
+            class="mobile-account-section"
+            onclick="toggleSupportAccordion()"
+          >
+            <div class="mobile-section-icon">
+              <i class="fa-solid fa-headset"></i>
+            </div>
+            <div class="mobile-section-content">
+              <h4>Customer Service</h4>
+              <p>Browse self service options</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Support Accordion -->
+        <div class="accordion" id="supportAccordion">
+          <div class="accordion-grid">
+            <div
+              class="accordion-card"
+              onclick="window.open('livechat.html', '_blank')"
+            >
+              <div class="accordion-icon">
+                <i class="fa-solid fa-comments"></i>
+              </div>
+              <div>Live Chat</div>
+            </div>
+            <div
+              class="accordion-card"
+              onclick="window.open('https://wa.me/256755038100', '_blank')"
+            >
+              <div class="accordion-icon">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+              <div>WhatsApp</div>
+            </div>
+            <div class="accordion-card" onclick="window.open('tel:0755038100')">
+              <div class="accordion-icon">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>Call Us</div>
+            </div>
+            <div
+              class="accordion-card"
+              onclick="window.open('contact.html', '_blank')"
+            >
+              <div class="accordion-icon">
+                <i class="fa-solid fa-circle-question"></i>
+              </div>
+              <div>Help Center</div>
+            </div>
+            <div
+              class="accordion-card"
+              onclick="window.open('size.html', '_blank')"
+            >
+              <div class="accordion-icon">
+                <i class="fa-solid fa-ruler"></i>
+              </div>
+              <div>Size Guide</div>
+            </div>
+            <div
+              class="accordion-card"
+              onclick="window.open('shipping.html', '_blank')"
+            >
+              <div class="accordion-icon">
+                <i class="fa-solid fa-truck"></i>
+              </div>
+              <div>Shipping</div>
+            </div>
+            <div
+              class="accordion-card"
+              onclick="window.open('refund.html', '_blank')"
+            >
+              <div class="accordion-icon">
+                <i class="fa-solid fa-money-bill-wave"></i>
+              </div>
+              <div>Refund</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Detail Sections -->
+        <div id="mobile-orders-detail" class="mobile-detail-section">
+          <h3>Your Orders</h3>
+          <div class="mobile-detail-card">
+            <div class="mobile-order-item">
+              <div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem">
+                  #ORD12345
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary)">
+                  Wireless Headphones
+                </div>
+              </div>
+              <div style="text-align: right">
+                <div style="color: var(--info-color); font-size: 0.8rem">
+                  Shipped
+                </div>
+                <div style="font-weight: 600">$129.99</div>
+              </div>
+            </div>
+            <div class="mobile-order-item">
+              <div>
+                <div style="font-weight: 600; margin-bottom: 0.25rem">
+                  #ORD12344
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary)">
+                  Smart Watch
+                </div>
+              </div>
+              <div style="text-align: right">
+                <div style="color: var(--success-color); font-size: 0.8rem">
+                  Delivered
+                </div>
+                <div style="font-weight: 600">$199.99</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="mobile-wallet-detail" class="mobile-detail-section">
+          <h3>Payment Options</h3>
+          <div class="mobile-detail-card">
+            <div class="mobile-wallet-info">
+              <h4>Wallet Balance</h4>
+              <div class="mobile-balance-amount">UGX 920,000</div>
+              <p style="color: var(--text-secondary); margin-bottom: 1rem">
+                Available balance
+              </p>
+              <div class="wallet-actions">
+                <button class="btn btn-primary">Add money</button>
+                <button class="btn btn-outline">View transactions</button>
+              </div>
+            </div>
+            <div class="mobile-payment-methods">
+              <h4 style="margin: 1.5rem 0 1rem 0">Payment Methods</h4>
+              <div
+                class="current-payment-method"
+                id="mobileCurrentPaymentMethod"
+                style="display: none"
+              >
+                <h5>Your current payment method:</h5>
+                <div
+                  class="current-method-display"
+                  id="mobileCurrentMethodDisplay"
+                ></div>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="openModal('paymentModal')"
+                style="width: 100%; margin-top: 1rem"
+              >
+                Manage Payment Methods
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="mobile-wishlist-detail" class="mobile-detail-section">
+          <h3>Your Lists</h3>
+          <div class="mobile-detail-card">
+            <div class="mobile-wishlist-item">
+              <img src="https://via.placeholder.com/60" alt="Product" />
+              <div class="mobile-item-details">
+                <h5>Gaming Laptop</h5>
+                <p style="color: var(--text-secondary); font-size: 0.8rem">
+                  Added 2 days ago
+                </p>
+                <div style="font-weight: 600; color: var(--accent-color)">
+                  UGX 4,874,625
+                </div>
+              </div>
+            </div>
+            <div class="mobile-wishlist-item">
+              <img src="https://via.placeholder.com/60" alt="Product" />
+              <div class="mobile-item-details">
+                <h5>Bluetooth Speaker</h5>
+                <p style="color: var(--text-secondary); font-size: 0.8rem">
+                  Added 1 week ago
+                </p>
+                <div style="font-weight: 600; color: var(--accent-color)">
+                  UGX 299,963
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="mobile-address-detail" class="mobile-detail-section">
+          <h3>Your Addresses</h3>
+          <div class="mobile-detail-card">
+            <div class="mobile-address-info">
+              <h4>Default Address</h4>
+              <div class="mobile-address-display" id="mobileAddressDisplay">
+                <p style="color: var(--text-secondary)">No address added yet</p>
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="openModal('addressModal')"
+                style="margin-top: 1rem; width: 100%"
+              >
+                Add orEdit Address
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="mobile-security-detail" class="mobile-detail-section">
+          <h3>Your login information</h3>
+          <div class="mobile-detail-card">
+            <div class="mobile-setting-item">
+              <div class="mobile-setting-label">Name</div>
+              <div class="mobile-setting-value">alexkochens</div>
+            </div>
+            <div class="mobile-setting-item">
+              <div class="mobile-setting-label">Email</div>
+              <div class="mobile-setting-value">a@gmail.com</div>
+            </div>
+            <div class="mobile-setting-item">
+              <div class="mobile-setting-label">Password</div>
+              <div class="mobile-setting-value password-field">
+                <span class="password-text" id="mobilePasswordText"
+                  >••••••••</span
+                >
+                <span
+                  class="password-hidden"
+                  id="mobilePasswordHidden"
+                  style="display: none"
+                  >mypassword123</span
+                >
+                <i
+                  class="fas fa-eye password-toggle"
+                  onclick="toggleMobilePassword()"
+                  style="cursor: pointer; margin-left: 10px"
+                ></i>
+              </div>
+            </div>
+            <div style="text-align: center; margin-top: 1rem">
+              <button
+                class="btn btn-primary"
+                onclick="openModal('editProfileModal')"
+              >
+                Edit Profile
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order History -->
+      <section>
+        <h3 style="margin-bottom: 12px">Recent Orders</h3>
+        <div class="card card-sm">
+          <div class="order-item">
+            <img
+              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=60&h=60&fit=crop&crop=center"
+              alt="Wireless Headphones"
+              class="order-img"
+            />
+            <div class="order-details">
+              <div class="order-title">Wireless Headphones</div>
+              <div class="badge" style="background-color: var(--shipped-color)">
+                Shipped
+              </div>
+              <div class="order-meta">
+                <div>Tracking: #TRK12345</div>
+                <div class="order-amount">UGX 487,500</div>
+              </div>
+            </div>
+          </div>
+          <div class="order-item">
+            <img
+              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=60&h=60&fit=crop&crop=center"
+              alt="Smart Watch"
+              class="order-img"
+            />
+            <div class="order-details">
+              <div class="order-title">Smart Watch</div>
+              <div
+                class="badge"
+                style="background-color: var(--delivered-color)"
+              >
+                Delivered
+              </div>
+              <div class="order-meta">
+                <div>Delivered: 2 days ago</div>
+                <div class="order-amount">UGX 750,000</div>
+              </div>
+            </div>
+          </div>
+          <div class="order-item">
+            <img
+              src="https://images.unsplash.com/photo-1601593346740-925612772716?w=60&h=60&fit=crop&crop=center"
+              alt="Phone Case"
+              class="order-img"
+            />
+            <div class="order-details">
+              <div class="order-title">Phone Case</div>
+              <div class="badge" style="background-color: var(--pending-color)">
+                Pending
+              </div>
+              <div class="order-meta">
+                <div>Processing</div>
+                <div class="order-amount">UGX 93,750</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wallet Section -->
+      <section>
+        <h3 style="margin-bottom: 12px">Wallet</h3>
+        <div class="card">
+          <div class="wallet-balance">UGX 920,000</div>
+          <div style="color: var(--text-secondary)">
+            Total spent this month: UGX 337,500
+          </div>
+          <div class="wallet-actions">
+            <button class="btn btn-primary">Top Up</button>
+            <button class="btn btn-outline">Transactions</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <div class="nav-item active" onclick="window.location.href='index.html'">
+        <div class="nav-icon">
+          <i class="fa-solid fa-home fa-icon" aria-hidden="true"></i>
+        </div>
+        <div>Home</div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">
+          <i class="fa-solid fa-heart fa-icon" aria-hidden="true"></i>
+        </div>
+        <div>Wishlist</div>
+      </div>
+      <div class="nav-item">
+        <div class="nav-icon">
+          <i class="fa-solid fa-shopping-cart fa-icon" aria-hidden="true"></i>
+        </div>
+        <div>Cart</div>
+      </div>
+    </nav>
+
+    <!-- Bottom Sheet for Login/Register -->
+    <div class="overlay" id="overlay" onclick="toggleBottomSheet()"></div>
+    <div class="bottom-sheet" id="bottomSheet">
+      <h3 class="sheet-title">Account</h3>
+      <div class="sheet-actions">
+        <!-- Content will be updated by JavaScript based on auth status -->
+      </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div class="modal" id="supportModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Available Support</h3>
+          <button class="modal-close" onclick="closeModal('supportModal')">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <div class="support-grid">
+          <div
+            class="support-card"
+            onclick="window.open('livechat.html', '_blank')"
+          >
+            <div class="support-icon">
+              <i class="fa-solid fa-comments"></i>
+            </div>
+            <h4>Live Chat</h4>
+            <p>Chat with our support team</p>
+          </div>
+          <div
+            class="support-card"
+            onclick="window.open('https://wa.me/256755038100', '_blank')"
+          >
+            <div class="support-icon">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h4>WhatsApp</h4>
+            <p>Message us on WhatsApp</p>
+          </div>
+          <div class="support-card" onclick="window.open('tel:0755038100')">
+            <div class="support-icon">
+              <i class="fa-solid fa-phone"></i>
+            </div>
+            <h4>Call Us</h4>
+            <p>Speak directly with support</p>
+          </div>
+          <div
+            class="support-card"
+            onclick="window.open('helpcenter.html', '_blank')"
+          >
+            <div class="support-icon">
+              <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h4>Help Center</h4>
+            <p>Find answers to common questions</p>
+          </div>
+          <div
+            class="support-card"
+            onclick="window.open('contact.html', '_blank')"
+          >
+            <div class="support-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </div>
+            <h4>Contact</h4>
+            <p>Send us a message</p>
+          </div>
+        </div>
+
+        <div class="more-section">
+          <div class="more-header" onclick="toggleMoreSection()">
+            <h4>More</h4>
+            <i class="fa-solid fa-chevron-down" id="moreChevron"></i>
+          </div>
+          <div class="more-content" id="moreContent">
+            <a href="privacyPolicy.html" class="more-link">Privacy Policy</a>
+            <a href="refund.html" class="more-link">Return Policy</a>
+            <a href="terms-of-service.html" class="more-link"
+              >Terms of Service</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Account</h3>
+          <button class="modal-close" onclick="closeModal('authModal')">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+
+        <div class="form-tabs">
+          <button class="form-tab active" onclick="setActiveTab('login')">
+            Login
+          </button>
+          <button class="form-tab" onclick="setActiveTab('register')">
+            Register
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form class="form active" id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email</label>
+            <input
+              type="email"
+              id="loginEmail"
+              class="form-control"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              class="form-control"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="width: 100%"
+              id="loginBtn"
+            >
+              <span id="loginText">Login</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form class="form" id="registerForm">
+          <div class="form-group">
+            <label class="form-label" for="registerName">Full Name</label>
+            <input
+              type="text"
+              id="registerName"
+              class="form-control"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="registerEmail">Email</label>
+            <input
+              type="email"
+              id="registerEmail"
+              class="form-control"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="registerPhone">Phone Number</label>
+            <input
+              type="tel"
+              id="registerPhone"
+              class="form-control"
+              placeholder="Enter your phone number"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="registerPassword">Password</label>
+            <input
+              type="password"
+              id="registerPassword"
+              class="form-control"
+              placeholder="Create a password"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="registerConfirmPassword"
+              >Confirm Password</label
+            >
+            <input
+              type="password"
+              id="registerConfirmPassword"
+              class="form-control"
+              placeholder="Confirm your password"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="width: 100%"
+              id="registerBtn"
+            >
+              <span id="registerText">Create Account</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Desktop Layout -->
+    <div class="desktop-container">
+      <!-- Desktop Navbar -->
+      <header class="desktop-navbar">
+        <div class="navbar-left">
+          <a
+            href="index.html"
+            class="app-logo"
+            aria-label="FactoryPrice homepage"
+            style="text-decoration: none"
+          >
+            <img
+              src="./assets/images/finallogo.png"
+              alt="FactoryPrice logo"
+              class="logo-img"
+            />
+            <span class="logo-text">FactoryPrice</span>
+          </a>
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="products.html" class="nav-link">Products</a>
+          <a href="offer-promotion.html" class="nav-link">Deals</a>
+        </div>
+        <div class="navbar-right">
+          <label class="theme-switch">
+            <input
+              type="checkbox"
+              id="theme-toggle-desktop"
+              onchange="toggleTheme()"
+            />
+            <span class="slider"></span>
+          </label>
+          <div class="account-dropdown">
+            <div class="nav-link" onclick="handleAccountClick()">
+              <i class="far fa-user fa-icon" aria-hidden="true"></i>
+              Account
+            </div>
+            <div class="dropdown-content" id="accountDropdown">
+              <div
+                class="dropdown-item"
+                onclick="window.location.href='login.html'"
+              >
+                Login
+              </div>
+              <div
+                class="dropdown-item"
+                onclick="window.location.href='register.html'"
+              >
+                Register
+              </div>
+              <div class="dropdown-item" onclick="logout()">Logout</div>
+            </div>
+          </div>
+
+          <div class="nav-link">
+            <i class="fa-solid fa-shopping-cart fa-icon" aria-hidden="true"></i>
+            Cart
+          </div>
+        </div>
+      </header>
+
+      <!-- FactoryPrice-style Layout -->
+      <div class="factoryprice-layout">
+        <div class="factoryprice-container">
+          <!-- Welcome Header -->
+          <div class="welcome-header">
+            <div>
+              <h1>Your Account</h1>
+              <p style="color: var(--text-secondary)">Hello, Alex Johnson</p>
+            </div>
+            <div class="desktop-support-buttons">
+              <button
+                class="support-btn livechat-btn"
+                onclick="alert('Live Chat will be implemented later')"
+              >
+                <i
+                  class="fas fa-comments"
+                  style="color: var(--text-primary)"
+                ></i>
+                <span>Live Chat</span>
+              </button>
+              <a
+                href="https://wa.me/0775506426"
+                class="support-btn whatsapp-btn"
+                target="_blank"
+              >
+                <i class="fab fa-whatsapp" style="color: #25d366"></i>
+                <span>WhatsApp</span>
+              </a>
+              <button
+                class="support-btn call-btn"
+                onclick="toggleCallButton(this)"
+              >
+                <i class="fas fa-phone" style="color: var(--accent-color)"></i>
+                <span class="call-text">Call</span>
+                <span class="call-number" style="display: none"
+                  >0775506426</span
+                >
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Account Grid -->
+          <div class="account-grid">
+            <!-- Orders Section -->
+            <div
+              class="account-section"
+              onclick="scrollToSection('orders-detail')"
+            >
+              <div class="section-icon">
+                <i class="fa-solid fa-box"></i>
+              </div>
+              <div class="section-content">
+                <h3>Your Orders</h3>
+                <p>Track, return, or buy things again</p>
+              </div>
+            </div>
+
+            <!-- Login Information -->
+            <div
+              class="account-section"
+              onclick="scrollToSection('security-detail')"
+            >
+              <div class="section-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div class="section-content">
+                <h3>Your login information</h3>
+                <p>Edit login, name, and mobile number</p>
+              </div>
+            </div>
+
+            <!-- Prime -->
+            <div class="account-section">
+              <div class="section-icon">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <div class="section-content">
+                <h3>Basic Membership</h3>
+                <p>View benefits and payment settings</p>
+              </div>
+            </div>
+
+            <!-- Addresses -->
+            <div
+              class="account-section"
+              onclick="scrollToSection('address-detail')"
+            >
+              <div class="section-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="section-content">
+                <h3>Your Addresses</h3>
+                <p>Add your location information</p>
+              </div>
+            </div>
+
+            <!-- Payment Options -->
+            <div
+              class="account-section"
+              onclick="scrollToSection('wallet-detail')"
+            >
+              <div class="section-icon">
+                <i class="fa-solid fa-credit-card"></i>
+              </div>
+              <div class="section-content">
+                <h3>Payment options</h3>
+                <p>Edit or add payment methods</p>
+              </div>
+            </div>
+
+            <!-- Wishlist -->
+            <div
+              class="account-section"
+              onclick="scrollToSection('wishlist-detail')"
+            >
+              <div class="section-icon">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <div class="section-content">
+                <h3>Your Lists</h3>
+                <p>View, modify, and share your lists</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Sections -->
+          <div id="orders-detail" class="detail-section">
+            <h2>Your Orders</h2>
+            <div class="detail-card">
+              <table class="order-table">
+                <thead>
+                  <tr>
+                    <th>Order placed</th>
+                    <th>Total</th>
+                    <th>Ship to</th>
+                    <th>Order #</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>October 12, 2023</td>
+                    <td>UGX 487,500</td>
+                    <td>Alex Johnson</td>
+                    <td>#ORD12345</td>
+                  </tr>
+                  <tr>
+                    <td>October 5, 2023</td>
+                    <td>UGX 750,000</td>
+                    <td>Alex Johnson</td>
+                    <td>#ORD12344</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="wallet-detail" class="detail-section">
+            <h2>Payment Options</h2>
+            <div class="detail-card">
+              <div class="wallet-info">
+                <h3>Wallet Balance</h3>
+                <div class="balance-amount">UGX 920,000</div>
+                <p style="color: var(--text-secondary)">Available balance</p>
+                <div class="wallet-actions">
+                  <button class="btn btn-primary">Add money</button>
+                  <button class="btn btn-outline">View transactions</button>
+                </div>
+              </div>
+              <div class="payment-methods">
+                <h3 style="margin: 2rem 0 1rem 0">Payment Methods</h3>
+                <div
+                  class="current-payment-method"
+                  id="currentPaymentMethod"
+                  style="display: none"
+                >
+                  <h4>Your current payment method:</h4>
+                  <div
+                    class="current-method-display"
+                    id="currentMethodDisplay"
+                  ></div>
+                </div>
+                <button
+                  class="btn btn-primary"
+                  onclick="openModal('paymentModal')"
+                  style="width: 100%; margin-top: 1rem"
+                >
+                  Manage Payment Methods
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="wishlist-detail" class="detail-section">
+            <h2>Your Lists</h2>
+            <div class="detail-card">
+              <div class="wishlist-items">
+                <div class="wishlist-item">
+                  <img src="https://via.placeholder.com/80" alt="Product" />
+                  <div class="item-details">
+                    <h4>Gaming Laptop</h4>
+                    <p style="color: var(--text-secondary)">Added 2 days ago</p>
+                    <div class="item-price">UGX 4,874,625</div>
+                  </div>
+                </div>
+                <div class="wishlist-item">
+                  <img src="https://via.placeholder.com/80" alt="Product" />
+                  <div class="item-details">
+                    <h4>Bluetooth Speaker</h4>
+                    <p style="color: var(--text-secondary)">Added 1 week ago</p>
+                    <div class="item-price">UGX 299,963</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="address-detail" class="detail-section">
+            <h2>Your Addresses</h2>
+            <div class="detail-card">
+              <div class="address-info">
+                <h3>Default Address</h3>
+                <div class="address-display" id="addressDisplay">
+                  <p style="color: var(--text-secondary)">
+                    No address added yet
+                  </p>
+                </div>
+                <button
+                  class="btn btn-primary"
+                  onclick="openModal('addressModal')"
+                  style="margin-top: 1rem"
+                >
+                  Add or Edit Address
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="security-detail" class="detail-section">
+            <h2>Your login information</h2>
+            <div class="detail-card">
+              <div class="security-settings">
+                <div class="setting-item">
+                  <div class="setting-label">Name</div>
+                  <div class="setting-value">alexkochens</div>
+                </div>
+                <div class="setting-item">
+                  <div class="setting-label">Email</div>
+                  <div class="setting-value">a@gmail.com</div>
+                </div>
+                <div class="setting-item">
+                  <div class="setting-label">Password</div>
+                  <div class="setting-value password-field">
+                    <span class="password-text" id="passwordText"
+                      >••••••••</span
+                    >
+                    <span
+                      class="password-hidden"
+                      id="passwordHidden"
+                      style="display: none"
+                      >mypassword123</span
+                    >
+                    <i
+                      class="fas fa-eye password-toggle"
+                      onclick="togglePassword()"
+                      style="cursor: pointer; margin-left: 10px"
+                    ></i>
+                  </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem">
+                  <button
+                    class="btn btn-primary"
+                    onclick="openModal('editProfileModal')"
+                  >
+                    Edit Profile
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style>
+        @media (min-width: 769px) {
+          .factoryprice-layout {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+          }
+
+          .welcome-header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+
+          .welcome-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+          }
+
+          .account-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+          }
+
+          .account-section {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+          }
+
+          .account-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          }
+
+          .section-icon {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            min-width: 40px;
+          }
+
+          .section-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+          }
+
+          .section-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+          }
+
+          .detail-section {
+            margin-bottom: 3rem;
+          }
+
+          .detail-section h2 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+          }
+
+          .detail-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+          }
+
+          .order-table {
+            width: 100%;
+            border-collapse: collapse;
+          }
+
+          .order-table th,
+          .order-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+          }
+
+          .order-table th {
+            color: var(--text-secondary);
+            font-weight: 600;
+          }
+
+          .wallet-info {
+            text-align: center;
+          }
+
+          .balance-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin: 1rem 0;
+          }
+
+          .wishlist-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+          }
+
+          .wishlist-item:last-child {
+            border-bottom: none;
+          }
+
+          .wishlist-item img {
+            border-radius: var(--border-radius);
+          }
+
+          .item-details h4 {
+            margin-bottom: 0.5rem;
+          }
+
+          .item-price {
+            font-weight: 600;
+            color: var(--accent-color);
+          }
+
+          .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+          }
+
+          .setting-item:last-child {
+            border-bottom: none;
+          }
+
+          .setting-label {
+            font-weight: 600;
+            color: var(--text-primary);
+          }
+
+          .setting-value {
+            color: var(--text-secondary);
+          }
+
+          .password-field {
+            display: flex;
+            align-items: center;
+          }
+
+          .mobile-setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+          }
+
+          .mobile-setting-label {
+            font-weight: 600;
+            color: var(--text-primary);
+          }
+
+          .mobile-setting-value {
+            color: var(--text-secondary);
+          }
+
+          .payment-method-item,
+          .mobile-payment-method-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+          }
+
+          .payment-method-item:last-child,
+          .mobile-payment-method-item:last-child {
+            border-bottom: none;
+          }
+
+          .payment-method-info,
+          .mobile-payment-method-info {
+            display: flex;
+            align-items: center;
+          }
+
+          .payment-options {
+            display: grid;
+            gap: 1.5rem;
+          }
+
+          .payment-option {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+          }
+
+          .payment-option-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+          }
+
+          .payment-option-header i {
+            font-size: 1.5rem;
+          }
+
+          .payment-option h4 {
+            margin: 0;
+            color: var(--text-primary);
+          }
+
+          .payment-option p {
+            color: var(--text-secondary);
+            margin: 0;
+          }
+
+          .payment-option-header {
+            cursor: pointer;
+            position: relative;
+          }
+
+          .toggle-icon {
+            position: absolute;
+            right: 0;
+            transition: transform 0.3s ease;
+          }
+
+          .toggle-icon.rotated {
+            transform: rotate(180deg);
+          }
+
+          .payment-form {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+          }
+
+          .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+          }
+
+          .current-method-display {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+          }
+
+          /* Desktop Support Buttons */
+          .desktop-support-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+          }
+
+          .desktop-support-buttons .support-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            min-width: 120px;
+          }
+
+          .desktop-support-buttons .support-btn span {
+            background: linear-gradient(
+              45deg,
+              #ff6b6b,
+              #4ecdc4,
+              #45b7d1,
+              #96ceb4,
+              #feca57,
+              #ff9ff3,
+              #54a0ff
+            );
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientCarousel 3s ease-in-out infinite;
+          }
+
+          .desktop-support-buttons .support-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          }
+
+          .desktop-support-buttons .call-btn.expanded {
+            transform: scale(1.1);
+            z-index: 10;
+          }
+        }
+      </style>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-links">
+            <div class="footer-column">
+              <h3>Company</h3>
+              <a href="about.html">About Us</a>
+              <a href="#">Careers</a>
+              <a href="#">Press</a>
+            </div>
+            <div class="footer-column">
+              <h3>Support</h3>
+              <a href="contact.html">Help Center</a>
+              <a href="contact.html">Contact Us</a>
+              <a href="refund.html">Returns</a>
+            </div>
+            <div class="footer-column">
+              <h3>Legal</h3>
+              <a href="terms-of-service.html">Terms of Service</a>
+              <a href="privacyPolicy.html">Privacy Policy</a>
+              <a href="cookies.html">Cookie Policy</a>
+            </div>
+          </div>
+          <div class="newsletter">
+            <h3>Newsletter</h3>
+            <p style="color: var(--text-secondary)">
+              Subscribe to receive updates and special offers
+            </p>
+            <input
+              type="email"
+              class="newsletter-input"
+              placeholder="Your email address"
+            />
+            <button class="btn btn-primary" style="width: 100%">
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Wallet Modal -->
+    <div class="modal" id="walletModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Wallet Management</h3>
+          <button class="modal-close" onclick="closeModal('walletModal')">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <div class="support-grid">
+          <div class="support-card">
+            <div class="support-icon">
+              <i class="fa-solid fa-plus"></i>
+            </div>
+            <h4>Top Up</h4>
+            <p>Add funds to your wallet</p>
+          </div>
+          <div class="support-card">
+            <div class="support-icon">
+              <i class="fa-solid fa-list"></i>
+            </div>
+            <h4>Transactions</h4>
+            <p>View transaction history</p>
+          </div>
+          <div class="support-card">
+            <div class="support-icon">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h4>Analytics</h4>
+            <p>Spending insights</p>
+          </div>
+          <div class="support-card">
+            <div class="support-icon">
+              <i class="fa-solid fa-download"></i>
+            </div>
+            <h4>Withdraw</h4>
+            <p>Transfer to bank account</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders Modal -->
+    <div class="modal" id="ordersModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Recent Orders</h3>
+          <button class="modal-close" onclick="closeModal('ordersModal')">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <div style="max-height: 400px; overflow-y: auto">
+          <div
+            style="
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+              padding: 1rem;
+              margin-bottom: 1rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.5rem">
+                #ORD12345
+              </div>
+              <div style="color: var(--text-secondary)">
+                Wireless Headphones
+              </div>
+            </div>
+            <div style="text-align: right">
+              <div style="color: var(--info-color); margin-bottom: 0.5rem">
+                Shipped
+              </div>
+              <div style="font-weight: 600">450,000</div>
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+              padding: 1rem;
+              margin-bottom: 1rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.5rem">
+                #ORD12344
+              </div>
+              <div style="color: var(--text-secondary)">Smart Watch</div>
+            </div>
+            <div style="text-align: right">
+              <div style="color: var(--success-color); margin-bottom: 0.5rem">
+                Delivered
+              </div>
+              <div style="font-weight: 600">300,000</div>
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+              padding: 1rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.5rem">
+                #ORD12343
+              </div>
+              <div style="color: var(--text-secondary)">Phone Case</div>
+            </div>
+            <div style="text-align: right">
+              <div style="color: var(--warning-color); margin-bottom: 0.5rem">
+                Pending
+              </div>
+              <div style="font-weight: 600">$24.99</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Returns Modal -->
+    <div class="modal" id="returnsModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Returns & Refunds</h3>
+          <button class="modal-close" onclick="closeModal('returnsModal')">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <div style="max-height: 400px; overflow-y: auto">
+          <div
+            style="
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+              padding: 1rem;
+              margin-bottom: 1rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.5rem">#RET001</div>
+              <div style="color: var(--text-secondary)">
+                Defective Headphones
+              </div>
+            </div>
+            <div style="text-align: right">
+              <div style="color: var(--success-color); margin-bottom: 0.5rem">
+                Approved
+              </div>
+              <div style="font-weight: 600">300,000</div>
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+              padding: 1rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.5rem">#RET002</div>
+              <div style="color: var(--text-secondary)">Wrong Size Shoes</div>
+            </div>
+            <div style="text-align: right">
+              <div style="color: var(--warning-color); margin-bottom: 0.5rem">
+                Processing
+              </div>
+              <div style="font-weight: 600">600,000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="modal" id="wishlistModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>My Wishlist</h3>
+          <button class="modal-close" onclick="closeModal('wishlistModal')">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <div style="max-height: 400px; overflow-y: auto">
+          <div
+            style="
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+              padding: 1rem;
+              margin-bottom: 1rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.5rem">
+                Gaming Laptop
+              </div>
+              <div style="color: var(--text-secondary)">Added 2 days ago</div>
+            </div>
+            <div style="text-align: right">
+              <div style="color: var(--success-color); margin-bottom: 0.5rem">
+                In Stock
+              </div>
+              <div style="font-weight: 600">870,000</div>
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+              padding: 1rem;
+              margin-bottom: 1rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.5rem">
+                Bluetooth Speaker
+              </div>
+              <div style="color: var(--text-secondary)">Added 1 week ago</div>
+            </div>
+            <div style="text-align: right">
+              <div style="color: var(--danger-color); margin-bottom: 0.5rem">
+                Out of Stock
+              </div>
+              <div style="font-weight: 600">870,000</div>
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+              padding: 1rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.5rem">
+                Wireless Mouse
+              </div>
+              <div style="color: var(--text-secondary)">Added 3 days ago</div>
+            </div>
+            <div style="text-align: right">
+              <div style="color: var(--success-color); margin-bottom: 0.5rem">
+                In Stock
+              </div>
+              <div style="font-weight: 600">$49.99</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spaces Modal -->
+    <div class="modal" id="spacesModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Collaborative Spaces</h3>
+          <button class="modal-close" onclick="closeModal('spacesModal')">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <div style="max-height: 400px; overflow-y: auto">
+          <div
+            style="
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+              padding: 1rem;
+              margin-bottom: 1rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.5rem">
+                Family Shopping
+              </div>
+              <div style="color: var(--text-secondary)">
+                4 members • 12 items
+              </div>
+            </div>
+            <div style="text-align: right">
+              <div style="color: var(--success-color); margin-bottom: 0.5rem">
+                Active
+              </div>
+              <div style="font-weight: 600">700,000</div>
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+              padding: 1rem;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.5rem">
+                Office Supplies
+              </div>
+              <div style="color: var(--text-secondary)">
+                8 members • 25 items
+              </div>
+            </div>
+            <div style="text-align: right">
+              <div style="color: var(--info-color); margin-bottom: 0.5rem">
+                Planning
+              </div>
+              <div style="font-weight: 600">$1,234.56</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Edit Profile</h3>
+          <button class="modal-close" onclick="closeModal('editProfileModal')">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <form id="editProfileForm">
+          <div class="form-group">
+            <label class="form-label" for="editName">Full Name</label>
+            <input
+              type="text"
+              id="editName"
+              class="form-control"
+              value="Alex Johnson"
+              required
+              minlength="2"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editEmail">Email</label>
+            <input
+              type="email"
+              id="editEmail"
+              class="form-control"
+              value="alex.johnson@email.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editPassword">New Password</label>
+            <input
+              type="password"
+              id="editPassword"
+              class="form-control"
+              placeholder="Enter new password (leave blank to keep current)"
+              minlength="6"
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editConfirmPassword"
+              >Confirm New Password</label
+            >
+            <input
+              type="password"
+              id="editConfirmPassword"
+              class="form-control"
+              placeholder="Confirm new password"
+            />
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary" style="width: 100%">
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Payment Methods Modal -->
+    <div class="modal" id="paymentModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Payment Methods</h3>
+          <button class="modal-close" onclick="closeModal('paymentModal')">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <div class="payment-options">
+          <div class="payment-option">
+            <div
+              class="payment-option-header"
+              onclick="togglePaymentForm('creditCard')"
+            >
+              <i
+                class="fas fa-credit-card"
+                style="color: var(--accent-color)"
+              ></i>
+              <h4>Credit Cards</h4>
+              <i
+                class="fas fa-chevron-down toggle-icon"
+                id="creditCardIcon"
+              ></i>
+            </div>
+            <p>Add or manage your credit/debit cards</p>
+            <div class="payment-form" id="creditCardForm" style="display: none">
+              <div class="form-group">
+                <label class="form-label">Card Number</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="1234 5678 9012 3456"
+                  maxlength="19"
+                  id="cardNumber"
+                />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Expiry Date</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="MM/YY"
+                    maxlength="5"
+                    id="expiryDate"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">CVV</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="123"
+                    maxlength="3"
+                    id="cvv"
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cardholder Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="John Doe"
+                  id="cardholderName"
+                />
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="savePaymentMethod('credit-card')"
+                style="width: 100%"
+              >
+                Save Payment Method
+              </button>
+            </div>
+          </div>
+          <div class="payment-option">
+            <div
+              class="payment-option-header"
+              onclick="togglePaymentForm('mtn')"
+            >
+              <i class="fas fa-mobile-alt" style="color: #ffcc00"></i>
+              <h4>MTN Mobile Money</h4>
+              <i class="fas fa-chevron-down toggle-icon" id="mtnIcon"></i>
+            </div>
+            <p>Link your MTN Mobile Money account</p>
+            <div class="payment-form" id="mtnForm" style="display: none">
+              <div class="form-group">
+                <label class="form-label">MTN Phone Number</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  placeholder="0777123456"
+                  id="mtnNumber"
+                />
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="savePaymentMethod('mtn')"
+                style="width: 100%"
+              >
+                Save Payment Method
+              </button>
+            </div>
+          </div>
+          <div class="payment-option">
+            <div
+              class="payment-option-header"
+              onclick="togglePaymentForm('airtel')"
+            >
+              <i class="fas fa-mobile-alt" style="color: #ff0000"></i>
+              <h4>Airtel Money</h4>
+              <i class="fas fa-chevron-down toggle-icon" id="airtelIcon"></i>
+            </div>
+            <p>Link your Airtel Money account</p>
+            <div class="payment-form" id="airtelForm" style="display: none">
+              <div class="form-group">
+                <label class="form-label">Airtel Phone Number</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  placeholder="0701123456"
+                  id="airtelNumber"
+                />
+              </div>
+              <button
+                class="btn btn-primary"
+                onclick="savePaymentMethod('airtel')"
+                style="width: 100%"
+              >
+                Save Payment Method
+              </button>
+            </div>
+          </div>
+          <div class="payment-option">
+            <div
+              class="payment-option-header"
+              onclick="savePaymentMethod('factory-wallet')"
+            >
+              <i class="fas fa-wallet" style="color: var(--accent-color)"></i>
+              <h4>FactoryPrice Wallet</h4>
+            </div>
+            <p>Use your FactoryPrice wallet for transactions</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Address Modal -->
+    <div class="modal" id="addressModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Add/Edit Address</h3>
+          <button class="modal-close" onclick="closeModal('addressModal')">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <form id="addressForm">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="addressName"
+              placeholder="Enter full name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input
+              type="tel"
+              class="form-control"
+              id="addressPhone"
+              placeholder="0777123456"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Street Address</label>
+            <input
+              type="text"
+              class="form-control"
+              id="streetAddress"
+              placeholder="House number, street name"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">City</label>
+              <input
+                type="text"
+                class="form-control"
+                id="city"
+                placeholder="City"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">District</label>
+              <input
+                type="text"
+                class="form-control"
+                id="district"
+                placeholder="District"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Region</label>
+            <select class="form-control" id="region" required>
+              <option value="">Select Region</option>
+              <option value="Central">Central</option>
+              <option value="Eastern">Eastern</option>
+              <option value="Northern">Northern</option>
+              <option value="Western">Western</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Save Address
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/useracc.js"></script>
+    <script>
+      // Edit Profile Form Validation
+      document
+        .getElementById("editProfileForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById("editName").value.trim();
+          const email = document.getElementById("editEmail").value.trim();
+          const password = document.getElementById("editPassword").value;
+          const confirmPassword = document.getElementById(
+            "editConfirmPassword"
+          ).value;
+
+          // Validate name
+          if (name.length < 2) {
+            alert("Name must be at least 2 characters long");
+            return;
+          }
+
+          // Validate email
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            alert("Please enter a valid email address");
+            return;
+          }
+
+          // Validate password if provided
+          if (password && password.length < 6) {
+            alert("Password must be at least 6 characters long");
+            return;
+          }
+
+          // Validate password confirmation
+          if (password && password !== confirmPassword) {
+            alert("Passwords do not match");
+            return;
+          }
+
+          // Update profile (simulate success)
+          alert("Profile updated successfully!");
+
+          // Update displayed values
+          document
+            .querySelectorAll(".mobile-setting-item p, .setting-info p")
+            .forEach((p) => {
+              if (
+                p.previousElementSibling &&
+                p.previousElementSibling.textContent === "Name"
+              ) {
+                p.textContent = name;
+              } else if (
+                p.previousElementSibling &&
+                p.previousElementSibling.textContent === "Email"
+              ) {
+                p.textContent = email;
+              }
+            });
+
+          closeModal("editProfileModal");
+        });
+
+      // Theme toggle functionality
+      function toggleTheme() {
+        const body = document.body;
+        const toggle = document.getElementById("theme-toggle");
+        const toggleDesktop = document.getElementById("theme-toggle-desktop");
+
+        body.classList.toggle("light-theme");
+
+        const isLight = body.classList.contains("light-theme");
+
+        if (toggle) toggle.checked = isLight;
+        if (toggleDesktop) toggleDesktop.checked = isLight;
+
+        // Save theme preference
+        localStorage.setItem("theme", isLight ? "light" : "dark");
+      }
+
+      // Support accordion toggle
+      function toggleSupportAccordion() {
+        if (window.innerWidth <= 768) {
+          const accordion = document.getElementById("supportAccordion");
+          accordion.classList.toggle("expanded");
+        }
+      }
+
+      // Generic accordion toggle
+      function toggleAccordion(accordionId) {
+        if (window.innerWidth <= 768) {
+          const accordion = document.getElementById(accordionId);
+          const allAccordions = document.querySelectorAll(".accordion");
+
+          // Close all other accordions
+          allAccordions.forEach((acc) => {
+            if (acc.id !== accordionId) {
+              acc.classList.remove("expanded");
+            }
+          });
+
+          // Toggle current accordion
+          accordion.classList.toggle("expanded");
+        } else {
+          // Open corresponding modal on desktop
+          const modalMap = {
+            walletAccordion: "walletModal",
+            ordersAccordion: "ordersModal",
+            returnsAccordion: "returnsModal",
+            wishlistAccordion: "wishlistModal",
+            spacesAccordion: "spacesModal",
+          };
+          const modalId = modalMap[accordionId];
+          if (modalId) openModal(modalId);
+        }
+      }
+
+      // Close accordion when clicking outside
+      document.addEventListener("click", function (e) {
+        const accordions = document.querySelectorAll(".accordion");
+        const accountSection = e.target.closest(".mobile-account-section");
+
+        accordions.forEach((accordion) => {
+          if (
+            accordion.classList.contains("expanded") &&
+            !accountSection &&
+            !accordion.contains(e.target)
+          ) {
+            accordion.classList.remove("expanded");
+          }
+        });
+      });
+
+      // Scroll to section function
+      function scrollToSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      // Call button toggle functionality
+      function toggleCallButton(button) {
+        const callText = button.querySelector(".call-text");
+        const callNumber = button.querySelector(".call-number");
+
+        if (button.classList.contains("expanded")) {
+          button.classList.remove("expanded");
+          callText.style.display = "inline";
+          callNumber.style.display = "none";
+        } else {
+          button.classList.add("expanded");
+          callText.style.display = "none";
+          callNumber.style.display = "inline";
+        }
+      }
+
+      // Close call button when clicking outside
+      document.addEventListener("click", function (e) {
+        const callBtn = document.querySelector(".call-btn");
+        if (
+          callBtn &&
+          !callBtn.contains(e.target) &&
+          callBtn.classList.contains("expanded")
+        ) {
+          callBtn.classList.remove("expanded");
+          callBtn.querySelector(".call-text").style.display = "inline";
+          callBtn.querySelector(".call-number").style.display = "none";
+        }
+      });
+
+      // Password toggle functionality
+      function togglePassword() {
+        const passwordText = document.getElementById("passwordText");
+        const passwordHidden = document.getElementById("passwordHidden");
+        const eyeIcon = document.querySelector(
+          "#security-detail .password-toggle"
+        );
+
+        if (passwordText.style.display === "none") {
+          passwordText.style.display = "inline";
+          passwordHidden.style.display = "none";
+          eyeIcon.classList.remove("fa-eye-slash");
+          eyeIcon.classList.add("fa-eye");
+        } else {
+          passwordText.style.display = "none";
+          passwordHidden.style.display = "inline";
+          eyeIcon.classList.remove("fa-eye");
+          eyeIcon.classList.add("fa-eye-slash");
+        }
+      }
+
+      function toggleMobilePassword() {
+        const passwordText = document.getElementById("mobilePasswordText");
+        const passwordHidden = document.getElementById("mobilePasswordHidden");
+        const eyeIcon = document.querySelector(
+          "#mobile-security-detail .password-toggle"
+        );
+
+        if (passwordText.style.display === "none") {
+          passwordText.style.display = "inline";
+          passwordHidden.style.display = "none";
+          eyeIcon.classList.remove("fa-eye-slash");
+          eyeIcon.classList.add("fa-eye");
+        } else {
+          passwordText.style.display = "none";
+          passwordHidden.style.display = "inline";
+          eyeIcon.classList.remove("fa-eye");
+          eyeIcon.classList.add("fa-eye-slash");
+        }
+      }
+
+      // Payment form toggle
+      function togglePaymentForm(type) {
+        const form = document.getElementById(type + "Form");
+        const icon = document.getElementById(type + "Icon");
+
+        if (form.style.display === "none" || form.style.display === "") {
+          form.style.display = "block";
+          icon.classList.add("rotated");
+        } else {
+          form.style.display = "none";
+          icon.classList.remove("rotated");
+        }
+      }
+
+      // Save payment method
+      function savePaymentMethod(type) {
+        let methodName = "";
+        let icon = "";
+
+        // Validation for different payment methods
+        if (type === "credit-card") {
+          const cardNumber = document.getElementById("cardNumber").value.trim();
+          const expiryDate = document.getElementById("expiryDate").value.trim();
+          const cvv = document.getElementById("cvv").value.trim();
+          const cardholderName = document
+            .getElementById("cardholderName")
+            .value.trim();
+
+          if (!cardNumber || !expiryDate || !cvv || !cardholderName) {
+            alert("Please fill in all credit card fields");
+            return;
+          }
+
+          if (cardNumber.replace(/\s/g, "").length !== 16) {
+            alert("Card number must be 16 digits");
+            return;
+          }
+
+          if (!/^\d{2}\/\d{2}$/.test(expiryDate)) {
+            alert("Expiry date must be in MM/YY format");
+            return;
+          }
+
+          if (cvv.length !== 3) {
+            alert("CVV must be 3 digits");
+            return;
+          }
+
+          methodName = "Credit Card";
+          icon =
+            '<i class="fas fa-credit-card" style="color: var(--accent-color);"></i>';
+        } else if (type === "mtn") {
+          const mtnNumber = document.getElementById("mtnNumber").value.trim();
+
+          if (!mtnNumber) {
+            alert("Please enter MTN phone number");
+            return;
+          }
+
+          if (!/^07[78]\d{7}$/.test(mtnNumber)) {
+            alert("MTN number must start with 077 or 078 and be 10 digits");
+            return;
+          }
+
+          methodName = "MTN Mobile Money";
+          icon = '<i class="fas fa-mobile-alt" style="color: #FFCC00;"></i>';
+        } else if (type === "airtel") {
+          const airtelNumber = document
+            .getElementById("airtelNumber")
+            .value.trim();
+
+          if (!airtelNumber) {
+            alert("Please enter Airtel phone number");
+            return;
+          }
+
+          if (!/^070[0-6]\d{6}$/.test(airtelNumber)) {
+            alert("Airtel number must start with 0700-0706 and be 10 digits");
+            return;
+          }
+
+          methodName = "Airtel Money";
+          icon = '<i class="fas fa-mobile-alt" style="color: #FF0000;"></i>';
+        } else if (type === "factory-wallet") {
+          methodName = "FactoryPrice Wallet";
+          icon =
+            '<i class="fas fa-wallet" style="color: var(--accent-color);"></i>';
+        }
+
+        // Update current payment method display
+        const currentMethod = document.getElementById("currentPaymentMethod");
+        const mobileCurrentMethod = document.getElementById(
+          "mobileCurrentPaymentMethod"
+        );
+        const currentDisplay = document.getElementById("currentMethodDisplay");
+        const mobileCurrentDisplay = document.getElementById(
+          "mobileCurrentMethodDisplay"
+        );
+
+        currentDisplay.innerHTML = icon + " " + methodName;
+        mobileCurrentDisplay.innerHTML = icon + " " + methodName;
+
+        currentMethod.style.display = "block";
+        mobileCurrentMethod.style.display = "block";
+
+        // Close modal
+        closeModal("paymentModal");
+
+        alert("Payment method saved successfully!");
+      }
+
+      // Address form submission
+      document
+        .getElementById("addressForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById("addressName").value.trim();
+          const phone = document.getElementById("addressPhone").value.trim();
+          const street = document.getElementById("streetAddress").value.trim();
+          const city = document.getElementById("city").value.trim();
+          const district = document.getElementById("district").value.trim();
+          const region = document.getElementById("region").value;
+
+          // Validation
+          if (!name || !phone || !street || !city || !district || !region) {
+            alert("Please fill in all address fields");
+            return;
+          }
+
+          if (!/^07[0-9]{8}$/.test(phone)) {
+            alert("Phone number must be 10 digits starting with 07");
+            return;
+          }
+
+          // Save address
+          const addressText = `${name}<br>${phone}<br>${street}<br>${city}, ${district}<br>${region} Region`;
+
+          document.getElementById("addressDisplay").innerHTML = addressText;
+          document.getElementById("mobileAddressDisplay").innerHTML =
+            addressText;
+
+          closeModal("addressModal");
+          alert("Address saved successfully!");
+        });
+
+      // Handle account icon clicks
+      function handleAccountClick() {
+        if (isAuthenticated()) {
+          // User is logged in, show account options
+          if (window.innerWidth <= 768) {
+            toggleBottomSheet();
+          }
+        } else {
+          // User not logged in, redirect to registration
+          window.location.href = "register.html";
+        }
+      }
+
+      // Update bottom sheet for authenticated users
+      function toggleBottomSheet() {
+        const overlay = document.getElementById("overlay");
+        const bottomSheet = document.getElementById("bottomSheet");
+        const sheetActions = bottomSheet.querySelector(".sheet-actions");
+
+        if (isAuthenticated()) {
+          const user = getCurrentUser();
+          bottomSheet.querySelector(
+            ".sheet-title"
+          ).textContent = `Hello, ${user.name}`;
+          sheetActions.innerHTML = `
+            <button class="btn btn-outline" onclick="window.location.href='useracc.html'">
+              My Account
+            </button>
+            <button class="btn btn-primary" onclick="logout()">
+              Logout
+            </button>
+          `;
+        } else {
+          bottomSheet.querySelector(".sheet-title").textContent = "Account";
+          sheetActions.innerHTML = `
+            <button class="btn btn-outline" onclick="window.location.href='login.html'">
+              Login
+            </button>
+            <button class="btn btn-primary" onclick="window.location.href='register.html'">
+              Register
+            </button>
+          `;
+        }
+
+        overlay.classList.toggle("active");
+        bottomSheet.classList.toggle("active");
+      }
+
+      // Load saved theme on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        const savedTheme = localStorage.getItem("theme");
+        const toggle = document.getElementById("theme-toggle");
+        const toggleDesktop = document.getElementById("theme-toggle-desktop");
+
+        if (savedTheme === "light") {
+          document.body.classList.add("light-theme");
+          if (toggle) toggle.checked = true;
+          if (toggleDesktop) toggleDesktop.checked = true;
+        }
+
+        // Update interface based on auth status
+        updateUserInterface();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders - FactoryPrice</title>
+    <meta name="order-Page" description="" key words="Orders, payment" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/order.css" />
+  <script src="assets/js/theme-switcher.js" defer></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="logo">
+        <img src="assets/images/finallogo.png" alt="application logo" />
+        <span>FactoryPrice</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="categories.html">Categories</a>
+        <a href="offer-promotion.html">Deals</a>
+        <!-- <a href="#" class="active">My Orders</a> -->
+      </nav>
+
+      <div class="nav-icons">
+        <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
+          <i class="theme-toggle__icon" aria-hidden="true"></i>
+          <label class="theme-switch">
+            <input type="checkbox" aria-label="Toggle theme" />
+            <span class="slider"></span>
+          </label>
+          <span class="theme-label">Theme</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Orders Page Content -->
+    <div class="orders-page">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">My Orders</h1>
+          <p class="page-subtitle">Track and manage your purchases</p>
+        </div>
+      </div>
+
+      <!-- Orders Filter -->
+      <div class="orders-filter">
+        <button class="filter-btn active" data-filter="all">
+          <i class="fas fa-list"></i>
+          All Orders
+        </button>
+        <button class="filter-btn" data-filter="delivered">
+          <i class="fas fa-check-circle"></i>
+          Delivered
+        </button>
+        <button class="filter-btn" data-filter="shipped">
+          <i class="fas fa-shipping-fast"></i>
+          Shipped
+        </button>
+        <button class="filter-btn" data-filter="processing">
+          <i class="fas fa-clock"></i>
+          Processing
+        </button>
+        <button class="filter-btn" data-filter="cancelled">
+          <i class="fas fa-times-circle"></i>
+          Cancelled
+        </button>
+      </div>
+
+      <!-- Orders List -->
+      <div class="orders-list" id="orders-list">
+        <!-- Order 1 - Delivered -->
+        <div class="order-card" data-status="delivered">
+          <div class="order-header">
+            <div class="order-info">
+              <div class="order-id">#ORD-7842</div>
+              <div class="order-date">Placed on December 15, 2023</div>
+            </div>
+            <div class="order-status status-delivered">Delivered</div>
+          </div>
+
+          <div class="order-items">
+            <div class="order-item">
+              <div class="item-image">
+                <i class="fas fa-tshirt"></i>
+              </div>
+              <div class="item-details">
+                <div class="item-name">Premium Cotton T-Shirt</div>
+                <div class="item-sku">SKU: TSH-123-BLK</div>
+                <div class="item-price">$24.99</div>
+              </div>
+              <div class="item-quantity">Qty: 1</div>
+            </div>
+
+            <div class="order-item">
+              <div class="item-image">
+                <i class="fas fa-socks"></i>
+              </div>
+              <div class="item-details">
+                <div class="item-name">Comfort Fit Socks (3-Pack)</div>
+                <div class="item-sku">SKU: SOC-456-MUL</div>
+                <div class="item-price">$18.99</div>
+              </div>
+              <div class="item-quantity">Qty: 1</div>
+            </div>
+          </div>
+
+          <div class="order-footer">
+            <div class="order-total">Total: $43.98</div>
+            <div class="order-actions">
+              <button class="btn btn-primary" data-action="buy-again">
+                <i class="fas fa-redo"></i>
+                Buy Again
+              </button>
+              <button class="btn btn-secondary" data-action="view-invoice">
+                <i class="fas fa-file-invoice"></i>
+                View Invoice
+              </button>
+              <button class="btn btn-secondary" data-action="rate-review">
+                <i class="fas fa-star"></i>
+                Rate & Review
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order 2 - Shipped -->
+        <div class="order-card" data-status="shipped">
+          <div class="order-header">
+            <div class="order-info">
+              <div class="order-id">#ORD-7841</div>
+              <div class="order-date">Placed on December 12, 2023</div>
+            </div>
+            <div class="order-status status-shipped">Shipped</div>
+          </div>
+
+          <div class="order-items">
+            <div class="order-item">
+              <div class="item-image">
+                <i class="fas fa-laptop"></i>
+              </div>
+              <div class="item-details">
+                <div class="item-name">Wireless Bluetooth Headphones</div>
+                <div class="item-sku">SKU: AUD-789-BLK</div>
+                <div class="item-price">$89.99</div>
+              </div>
+              <div class="item-quantity">Qty: 1</div>
+            </div>
+          </div>
+
+          <div class="order-footer">
+            <div class="order-total">Total: $89.99</div>
+            <div class="order-actions">
+              <button class="btn btn-primary" data-action="track-package">
+                <i class="fas fa-truck"></i>
+                Track Package
+              </button>
+              <button class="btn btn-secondary" data-action="view-invoice">
+                <i class="fas fa-file-invoice"></i>
+                View Invoice
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order 3 - Processing -->
+        <div class="order-card" data-status="processing">
+          <div class="order-header">
+            <div class="order-info">
+              <div class="order-id">#ORD-7840</div>
+              <div class="order-date">Placed on December 10, 2023</div>
+            </div>
+            <div class="order-status status-processing">Processing</div>
+          </div>
+
+          <div class="order-items">
+            <div class="order-item">
+              <div class="item-image">
+                <i class="fas fa-book"></i>
+              </div>
+              <div class="item-details">
+                <div class="item-name">Design Thinking Handbook</div>
+                <div class="item-sku">SKU: BOK-321-DES</div>
+                <div class="item-price">$29.99</div>
+              </div>
+              <div class="item-quantity">Qty: 1</div>
+            </div>
+
+            <div class="order-item">
+              <div class="item-image">
+                <i class="fas fa-mug-hot"></i>
+              </div>
+              <div class="item-details">
+                <div class="item-name">Ceramic Coffee Mug</div>
+                <div class="item-sku">SKU: MUG-654-WHT</div>
+                <div class="item-price">$15.99</div>
+              </div>
+              <div class="item-quantity">Qty: 2</div>
+            </div>
+          </div>
+
+          <div class="order-footer">
+            <div class="order-total">Total: $61.97</div>
+            <div class="order-actions">
+              <button class="btn btn-danger" data-action="cancel-order">
+                <i class="fas fa-times"></i>
+                Cancel Order
+              </button>
+              <button class="btn btn-secondary" data-action="view-invoice">
+                <i class="fas fa-file-invoice"></i>
+                View Invoice
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order 4 - Delivered -->
+        <div class="order-card" data-status="delivered">
+          <div class="order-header">
+            <div class="order-info">
+              <div class="order-id">#ORD-7839</div>
+              <div class="order-date">Placed on December 5, 2023</div>
+            </div>
+            <div class="order-status status-delivered">Delivered</div>
+          </div>
+
+          <div class="order-items">
+            <div class="order-item">
+              <div class="item-image">
+                <i class="fas fa-mobile-alt"></i>
+              </div>
+              <div class="item-details">
+                <div class="item-name">Phone Case - Protective</div>
+                <div class="item-sku">SKU: CAS-987-BLU</div>
+                <div class="item-price">$19.99</div>
+              </div>
+              <div class="item-quantity">Qty: 1</div>
+            </div>
+          </div>
+
+          <div class="order-footer">
+            <div class="order-total">Total: $19.99</div>
+            <div class="order-actions">
+              <button class="btn btn-primary" data-action="buy-again">
+                <i class="fas fa-redo"></i>
+                Buy Again
+              </button>
+              <button class="btn btn-secondary" data-action="view-invoice">
+                <i class="fas fa-file-invoice"></i>
+                View Invoice
+              </button>
+              <button class="btn btn-secondary" data-action="rate-review">
+                <i class="fas fa-star"></i>
+                Rate & Review
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State (Hidden by default) -->
+      <div class="empty-state" id="empty-state" style="display: none">
+        <div class="empty-icon">
+          <i class="fas fa-shopping-bag"></i>
+        </div>
+        <h3 class="empty-title">No Orders Found</h3>
+        <p class="empty-description">
+          You haven't placed any orders yet. Start shopping to see your orders
+          here!
+        </p>
+        <button class="btn btn-primary" id="start-shopping-btn">
+          <i class="fas fa-shopping-cart"></i>
+          Start Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- Cancel Order Modal -->
+    <div class="modal" id="cancel-order-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Cancel Order</h3>
+          <button class="close-modal" id="close-cancel-modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Are you sure you want to cancel this order? This action cannot be
+            undone.
+          </p>
+          <div
+            class="order-info"
+            id="cancel-order-info"
+            style="
+              margin-top: 1rem;
+              padding: 1rem;
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+            "
+          >
+            <!-- Order info will be inserted here -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancel-confirm-no">
+            No, Keep Order
+          </button>
+          <button class="btn btn-danger" id="cancel-confirm-yes">
+            Yes, Cancel Order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Track Package Modal -->
+    <div class="modal" id="track-package-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Track Package</h3>
+          <button class="close-modal" id="close-track-modal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div
+            class="order-info"
+            id="track-order-info"
+            style="
+              margin-bottom: 1.5rem;
+              padding: 1rem;
+              background: var(--card-bg);
+              border-radius: var(--border-radius);
+            "
+          >
+            <!-- Order info will be inserted here -->
+          </div>
+          <div class="tracking-progress">
+            <div class="tracking-step active">
+              <div class="step-icon"><i class="fas fa-check"></i></div>
+              <div class="step-label">Order Placed</div>
+              <div class="step-date">Dec 12, 2023</div>
+            </div>
+            <div class="tracking-step active">
+              <div class="step-icon"><i class="fas fa-box"></i></div>
+              <div class="step-label">Shipped</div>
+              <div class="step-date">Dec 14, 2023</div>
+            </div>
+            <div class="tracking-step">
+              <div class="step-icon"><i class="fas fa-truck"></i></div>
+              <div class="step-label">Out for Delivery</div>
+              <div class="step-date">Expected: Dec 18, 2023</div>
+            </div>
+            <div class="tracking-step">
+              <div class="step-icon"><i class="fas fa-home"></i></div>
+              <div class="step-label">Delivered</div>
+              <div class="step-date"></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="close-track-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <a href="#" class="back-to-top" aria-label="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </a>
+    <script src="assets/js/order.js"></script>
+  </body>
+</html>
