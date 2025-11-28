@@ -39,18 +39,14 @@ const startServer = async () => {
     await knex.raw("SELECT 1");
     console.log("Database connected successfully");
 
-    console.log("Database is already up to date");
-    console.log("No seed files to run");
-    console.log("Super Admin already exists");
+    const PORT = process.env.PORT || config.port;
 
-    app.listen(config.port, () => {
-      console.log(`Server running on port ${config.port}`);
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
       console.log(`Environment: ${config.env}`);
-      console.log(
-        `Admin API: http://localhost:${config.port}/api/v1/auth/admin`
-      );
-      console.log(`Health check: http://localhost:${config.port}/health`);
-      console.log(`API Info: http://localhost:${config.port}/api`);
+      console.log(`Admin API: http://localhost:${PORT}/api/v1/auth/admin`);
+      console.log(`Health check: http://localhost:${PORT}/health`);
+      console.log(`API Info: http://localhost:${PORT}/api`);
     });
   } catch (error) {
     console.error("Failed to start server:", error);
