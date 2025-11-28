@@ -60,18 +60,25 @@ class EmailService {
     }
 
     // Verify connection configuration (optional, but good for debugging)
-    this.transporter.verify().catch((error) => {
-      console.error(
-        "Email transporter verification failed:",
-        error && error.message ? error.message : error
+    // Only verify if credentials are configured
+    if (emailConfig.auth?.user && emailConfig.auth?.pass && emailConfig.from) {
+      this.transporter.verify().catch((error) => {
+        console.error(
+          "Email transporter verification failed:",
+          error && error.message ? error.message : error
+        );
+        if (error && error.code) console.error("Error code:", error.code);
+        if (error && error.response)
+          console.error("SMTP response:", error.response);
+        console.error(
+          "Please check EMAIL_HOST, EMAIL_PORT, EMAIL_USERNAME and EMAIL_PASSWORD in your environment variables."
+        );
+      });
+    } else {
+      console.warn(
+        "Email credentials not fully configured. Email sending will be disabled until credentials are set."
       );
-      if (error && error.code) console.error("Error code:", error.code);
-      if (error && error.response)
-        console.error("SMTP response:", error.response);
-      console.error(
-        "Please check EMAIL_HOST, EMAIL_PORT, EMAIL_USERNAME and EMAIL_PASSWORD in your .env file."
-      );
-    });
+    }
   }
 
   async sendAdminWelcomeEmail(
@@ -79,6 +86,21 @@ class EmailService {
     tempPassword = null,
     registrationUrl = null
   ) {
+    // Check if email is configured
+    if (
+      !emailConfig.auth?.user ||
+      !emailConfig.auth?.pass ||
+      !emailConfig.from
+    ) {
+      console.warn(
+        "Email credentials not configured. Skipping admin welcome email send."
+      );
+      return {
+        mock: true,
+        message: "Email not configured - Admin welcome email would be sent",
+      };
+    }
+
     // HTML email with inline CTA styles for better client compatibility
     const ctaStyle = `display:inline-block;padding:14px 32px;background:${BRAND_PRIMARY};color:#fff;text-decoration:none;border-radius:999px;font-weight:600;margin-top:32px;font-size:16px;box-shadow:0 12px 32px rgba(67,97,238,0.35);`;
     const containerStyle = `max-width:640px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;`;
@@ -284,6 +306,21 @@ class EmailService {
   }
 
   async sendUserOTPEmail({ email, first_name, last_name, verificationCode }) {
+    // Check if email is configured
+    if (
+      !emailConfig.auth?.user ||
+      !emailConfig.auth?.pass ||
+      !emailConfig.from
+    ) {
+      console.warn(
+        "Email credentials not configured. Skipping OTP email send."
+      );
+      return {
+        mock: true,
+        message: "Email not configured - OTP would be sent",
+      };
+    }
+
     const ctaStyle = `display:inline-block;padding:14px 32px;background:${BRAND_PRIMARY};color:#fff;text-decoration:none;border-radius:999px;font-weight:600;margin-top:32px;font-size:16px;box-shadow:0 12px 32px rgba(67,97,238,0.35);`;
 
     const html = `
@@ -383,6 +420,21 @@ class EmailService {
   }
 
   async sendUserWelcomeEmail({ email, first_name, last_name }) {
+    // Check if email is configured
+    if (
+      !emailConfig.auth?.user ||
+      !emailConfig.auth?.pass ||
+      !emailConfig.from
+    ) {
+      console.warn(
+        "Email credentials not configured. Skipping welcome email send."
+      );
+      return {
+        mock: true,
+        message: "Email not configured - Welcome email would be sent",
+      };
+    }
+
     const ctaStyle = `display:inline-block;padding:14px 32px;background:${BRAND_PRIMARY};color:#fff;text-decoration:none;border-radius:999px;font-weight:600;margin-top:32px;font-size:16px;box-shadow:0 12px 32px rgba(67,97,238,0.35);`;
 
     const html = `
