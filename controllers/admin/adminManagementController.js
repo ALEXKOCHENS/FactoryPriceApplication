@@ -1,6 +1,5 @@
 const knex = require("../../src/config/database");
 const bcrypt = require("bcryptjs");
-const { v4: uuidv4 } = require("uuid");
 
 const getCurrentAdmin = async (req, res) => {
   try {
@@ -8,7 +7,7 @@ const getCurrentAdmin = async (req, res) => {
       .select(
         "admin_id",
         "email",
-        "first_name", 
+        "first_name",
         "last_name",
         "role",
         "status",
@@ -21,18 +20,18 @@ const getCurrentAdmin = async (req, res) => {
     if (!admin) {
       return res.status(404).json({
         status: "error",
-        message: "Admin not found"
+        message: "Admin not found",
       });
     }
 
     res.json({
       status: "success",
-      data: admin
+      data: admin,
     });
   } catch (error) {
     res.status(500).json({
       status: "error",
-      message: "Failed to fetch current admin"
+      message: "Failed to fetch current admin",
     });
   }
 };
@@ -42,7 +41,7 @@ const getAllAdmins = async (req, res) => {
     const admins = await knex("admins")
       .select(
         "admin_id",
-        "email", 
+        "email",
         "first_name",
         "last_name",
         "role",
@@ -54,12 +53,12 @@ const getAllAdmins = async (req, res) => {
 
     res.json({
       status: "success",
-      data: admins
+      data: admins,
     });
   } catch (error) {
     res.status(500).json({
       status: "error",
-      message: "Failed to fetch admins"
+      message: "Failed to fetch admins",
     });
   }
 };
@@ -70,7 +69,7 @@ const getActiveAdmins = async (req, res) => {
       .select(
         "admin_id",
         "email",
-        "first_name", 
+        "first_name",
         "last_name",
         "role",
         "status",
@@ -82,12 +81,12 @@ const getActiveAdmins = async (req, res) => {
 
     res.json({
       status: "success",
-      data: admins
+      data: admins,
     });
   } catch (error) {
     res.status(500).json({
       status: "error",
-      message: "Failed to fetch active admins"
+      message: "Failed to fetch active admins",
     });
   }
 };
@@ -99,7 +98,7 @@ const getSuspendedAdmins = async (req, res) => {
         "admin_id",
         "email",
         "first_name",
-        "last_name", 
+        "last_name",
         "role",
         "status",
         "last_login",
@@ -110,12 +109,12 @@ const getSuspendedAdmins = async (req, res) => {
 
     res.json({
       status: "success",
-      data: admins
+      data: admins,
     });
   } catch (error) {
     res.status(500).json({
       status: "error",
-      message: "Failed to fetch suspended admins"
+      message: "Failed to fetch suspended admins",
     });
   }
 };
@@ -125,21 +124,19 @@ const updateAdminStatus = async (req, res) => {
     const { adminId } = req.params;
     const { status } = req.body;
 
-    await knex("admins")
-      .where("admin_id", adminId)
-      .update({
-        status,
-        updated_at: knex.fn.now()
-      });
+    await knex("admins").where("admin_id", adminId).update({
+      status,
+      updated_at: knex.fn.now(),
+    });
 
     res.json({
       status: "success",
-      message: "Admin status updated successfully"
+      message: "Admin status updated successfully",
     });
   } catch (error) {
     res.status(500).json({
       status: "error",
-      message: "Failed to update admin status"
+      message: "Failed to update admin status",
     });
   }
 };
@@ -149,5 +146,5 @@ module.exports = {
   getAllAdmins,
   getActiveAdmins,
   getSuspendedAdmins,
-  updateAdminStatus
+  updateAdminStatus,
 };
