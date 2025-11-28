@@ -171,3 +171,23 @@ CREATE TABLE IF NOT EXISTS token_blacklist (
 CREATE INDEX IF NOT EXISTS idx_token_expiry ON token_blacklist(expires_at);
 CREATE INDEX IF NOT EXISTS idx_user_tokens_bl ON token_blacklist(user_id, token_type);
 CREATE INDEX IF NOT EXISTS idx_admin_tokens_bl ON token_blacklist(admin_id, token_type);
+
+-- Temporary registrations for two-step registration process
+CREATE TABLE IF NOT EXISTS temp_registrations (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(20),
+    password_hash VARCHAR(255) NOT NULL,
+    temp_token_hash VARCHAR(255) NOT NULL,
+    otp_hash VARCHAR(255) NOT NULL,
+    expires_at TIMESTAMP NOT NULL,
+    ip_address VARCHAR(45),
+    user_agent TEXT,
+    device_fingerprint VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_temp_token ON temp_registrations(temp_token_hash);
+CREATE INDEX IF NOT EXISTS idx_temp_email ON temp_registrations(email);
+CREATE INDEX IF NOT EXISTS idx_temp_expires ON temp_registrations(expires_at);
