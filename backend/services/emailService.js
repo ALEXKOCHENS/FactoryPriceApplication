@@ -1,6 +1,6 @@
 const nodemailer = require("nodemailer");
 const emailConfig = require("../src/config/email");
-const auditService = require("./auditService");
+// const auditService = require("./auditService"); // Optional audit service
 
 const APP_NAME = process.env.APP_NAME || "Factory Price";
 const BRAND_PRIMARY = process.env.BRAND_PRIMARY_COLOR || "#4361ee";
@@ -236,6 +236,7 @@ class EmailService {
       if (info.envelope) console.log("Envelope used:", info.envelope);
 
       // Log to audit service if available
+      /*
       try {
         auditService.logEmailEvent({
           action: "admin_welcome_email_sent",
@@ -252,6 +253,7 @@ class EmailService {
           auditError.message
         );
       }
+      */
 
       return info;
     } catch (error) {
@@ -359,6 +361,7 @@ class EmailService {
       console.log("OTP email sent successfully to:", email);
       console.log("Email message ID:", info.messageId);
 
+      /*
       try {
         auditService.logEmailEvent({
           action: "user_otp_email_sent",
@@ -368,6 +371,7 @@ class EmailService {
       } catch (e) {
         // non-fatal
       }
+      */
       return info;
     } catch (err) {
       console.error(
@@ -468,6 +472,7 @@ class EmailService {
       console.log("Welcome email sent successfully to:", email);
       console.log("Email message ID:", info.messageId);
 
+      /*
       try {
         auditService.logEmailEvent({
           action: "user_welcome_email_sent",
@@ -477,6 +482,7 @@ class EmailService {
       } catch (e) {
         // non-fatal
       }
+      */
       return info;
     } catch (err) {
       console.error(
@@ -549,6 +555,7 @@ class EmailService {
 
     try {
       const info = await this.transporter.sendMail(mailOptions);
+      /*
       try {
         auditService.logEmailEvent({
           action: "user_verification_email_sent",
@@ -558,6 +565,7 @@ class EmailService {
       } catch (e) {
         // non-fatal
       }
+      */
       return info;
     } catch (err) {
       console.error(
