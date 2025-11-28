@@ -1,3 +1,5 @@
+// server.js
+
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -14,15 +16,17 @@ const inputSanitizer = require("./middleware/inputSanitizer");
 const csrfProtection = require("./middleware/csrfProtection");
 
 const app = express();
-const PORT = 3000; // Explicitly set to port 3000
+const PORT = process.env.PORT || 3000;
+const BASE_URL = process.env.RAILWAY_PUBLIC_URL
+  ? `https://${process.env.RAILWAY_PUBLIC_URL}`
+  : `http://localhost:${PORT}`;
 
 // Trust proxy for Railway
 app.set("trust proxy", 1);
 
-// Comprehensive Helmet Security Configuration
+// === Helmet Security ===
 app.use(
   helmet({
-    // Content Security Policy
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
@@ -54,90 +58,48 @@ app.use(
       },
       reportOnly: false,
     },
-
-    // Force HTTPS in production
-    hsts: {
-      maxAge: 31536000, // 1 year
-      includeSubDomains: true,
-      preload: true,
-    },
-
-    // Prevent clickjacking
-    frameguard: {
-      action: "deny",
-    },
-
-    // XSS Protection
+    hsts: { maxAge: 31536000, includeSubDomains: true, preload: true },
+    frameguard: { action: "deny" },
     xssFilter: true,
-
-    // Prevent MIME sniffing
     noSniff: true,
-
-    // Referrer Policy
-    referrerPolicy: {
-      policy: "strict-origin-when-cross-origin",
-    },
-
-    // Hide X-Powered-By header
+    referrerPolicy: { policy: "strict-origin-when-cross-origin" },
     hidePoweredBy: true,
-
-    // Disable client-side caching
     noCache: process.env.NODE_ENV === "production",
-
     crossOriginEmbedderPolicy: false,
   })
 );
 
-// Smart CORS Configuration - Auto-detects Railway domain
+// === CORS Configuration ===
 function getAllowedOrigins() {
   const origins = [];
-
   if (process.env.NODE_ENV === "production") {
-    // Auto-detect Railway domain
-    const railwayDomain = process.env.RAILWAY_PUBLIC_DOMAIN;
-    if (railwayDomain) {
-      origins.push(`https://${railwayDomain}`);
-    }
-
-    // Add custom domains if set
+    if (process.env.RAILWAY_PUBLIC_DOMAIN)
+      origins.push(`https://${process.env.RAILWAY_PUBLIC_DOMAIN}`);
     if (process.env.FRONTEND_URL) origins.push(process.env.FRONTEND_URL);
     if (process.env.ADMIN_URL) origins.push(process.env.ADMIN_URL);
-
-    // Fallback Railway patterns
-    origins.push("https://*.railway.app");
-    origins.push("https://*.up.railway.app");
+    origins.push("https://*.railway.app", "https://*.up.railway.app");
   } else {
-    // Development origins
     origins.push(
       "http://localhost:3000",
       "http://127.0.0.1:5500",
       "http://localhost:8000"
     );
   }
-
   return origins;
 }
 
 app.use(
   cors({
     origin: function (origin, callback) {
-      // Allow requests with no origin (mobile apps, Postman, etc.)
       if (!origin) return callback(null, true);
-
       const allowedOrigins = getAllowedOrigins();
-
-      // Check exact matches
-      if (allowedOrigins.includes(origin)) {
+      if (
+        allowedOrigins.includes(origin) ||
+        origin.includes(".railway.app") ||
+        origin.includes(".up.railway.app")
+      ) {
         return callback(null, true);
       }
-
-      // Check wildcard patterns for Railway
-      const isRailwayDomain =
-        origin.includes(".railway.app") || origin.includes(".up.railway.app");
-      if (process.env.NODE_ENV === "production" && isRailwayDomain) {
-        return callback(null, true);
-      }
-
       console.log(`CORS blocked origin: ${origin}`);
       callback(new Error("Not allowed by CORS policy"));
     },
@@ -152,11 +114,11 @@ app.use(
     ],
     exposedHeaders: ["X-RateLimit-Remaining", "X-RateLimit-Reset"],
     optionsSuccessStatus: 200,
-    maxAge: 86400, // 24 hours
+    maxAge: 86400,
   })
 );
 
-// Body parsing middleware with security limits
+// === Middleware ===
 app.use(
   express.json({
     limit: "1mb",
@@ -172,26 +134,19 @@ app.use(
 );
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 app.use(cookieParser());
-
-// Advanced Input Sanitization
 app.use(inputSanitizer.sanitizeInput());
-
-// CSRF Protection Setup
 app.use(csrfProtection.setToken());
 
-// IP Blocking Check
+// IP Blocking
 app.use(async (req, res, next) => {
   const ip = req.ip || req.connection.remoteAddress;
-
   try {
     const isBlocked = await advancedRateLimit.isBlocked(ip);
     if (isBlocked) {
       console.log(`Blocked IP attempted access: ${ip}`);
-      return res.status(403).json({
-        success: false,
-        message: "Access denied",
-        type: "IP_BLOCKED",
-      });
+      return res
+        .status(403)
+        .json({ success: false, message: "Access denied", type: "IP_BLOCKED" });
     }
     next();
   } catch (error) {
@@ -200,26 +155,16 @@ app.use(async (req, res, next) => {
   }
 });
 
-// API routes with rate limiting
+// === Routes ===
 app.use("/api/auth", advancedRateLimit.createLimiter("auth-login"), authRoutes);
 app.use("/api/admin", advancedRateLimit.createLimiter("admin"), adminRoutes);
 app.use("/api/users", advancedRateLimit.createLimiter("api"), userRoutes);
-
-// API info endpoint
-app.get("/api", (req, res) => {
-  const domain = req.get("host");
-  const protocol =
-    req.secure || req.headers["x-forwarded-proto"] === "https"
-      ? "https"
-      : "http";
-  const baseUrl = `${protocol}://${domain}`;
-
+app.use("/api", (req, res) => {
   res.json({
     success: true,
     message: "FactoryPrice Authentication API",
     version: "1.0.0",
-    domain: domain,
-    baseUrl: baseUrl,
+    baseUrl: BASE_URL,
     environment: process.env.NODE_ENV || "development",
     endpoints: {
       register: "POST /api/auth/register",
@@ -233,19 +178,13 @@ app.get("/api", (req, res) => {
     },
   });
 });
-
-// Main application routes (serve frontend)
 app.use("/", appRoutes);
-
-// Serve static files (CSS, JS, images) from the public directory
 app.use(express.static(path.join(__dirname, "../../public")));
+app.get("/health", (req, res) =>
+  res.json({ status: "OK", timestamp: new Date().toISOString() })
+);
 
-// Health check endpoint
-app.get("/health", (req, res) => {
-  res.json({ status: "OK", timestamp: new Date().toISOString() });
-});
-
-// Security headers middleware
+// === Security & Logging ===
 app.use((req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
@@ -253,68 +192,44 @@ app.use((req, res, next) => {
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   next();
 });
-
-// Request logging for security
 app.use((req, res, next) => {
-  const timestamp = new Date().toISOString();
-  const ip = req.ip || req.connection.remoteAddress;
-  console.log(`[${timestamp}] ${req.method} ${req.path} - IP: ${ip}`);
+  console.log(
+    `[${new Date().toISOString()}] ${req.method} ${req.path} - IP: ${
+      req.ip || req.connection.remoteAddress
+    }`
+  );
   next();
 });
 
-// Error handling middleware
+// === Error Handling ===
 app.use((err, req, res, next) => {
-  const timestamp = new Date().toISOString();
-  const ip = req.ip || req.connection.remoteAddress;
-
-  // Log security-related errors
-  if (err.message.includes("CORS") || err.status === 429) {
-    console.error(`[${timestamp}] SECURITY ALERT - IP: ${ip} - ${err.message}`);
-  } else {
-    console.error(`[${timestamp}] Error:`, err.message);
-  }
-
-  // Don't leak error details in production
   const message =
     process.env.NODE_ENV === "production"
       ? "Internal server error"
       : err.message;
-
-  res.status(err.status || 500).json({
-    success: false,
-    message,
-    ...(process.env.NODE_ENV === "development" && { stack: err.stack }),
-  });
+  res
+    .status(err.status || 500)
+    .json({
+      success: false,
+      message,
+      ...(process.env.NODE_ENV === "development" && { stack: err.stack }),
+    });
 });
+app.use("*", (req, res) =>
+  res.status(404).json({ success: false, message: "Endpoint not found" })
+);
 
-// 404 handler with security logging
-app.use("*", (req, res) => {
-  const timestamp = new Date().toISOString();
-  const ip = req.ip || req.connection.remoteAddress;
-  console.log(
-    `[${timestamp}] 404 - IP: ${ip} - ${req.method} ${req.originalUrl}`
-  );
+// === Graceful Shutdown ===
+process.on("SIGTERM", () =>
+  console.log("SIGTERM received, container shutting down")
+);
+process.on("SIGINT", () => console.log("SIGINT received, shutting down"));
 
-  res.status(404).json({
-    success: false,
-    message: "Endpoint not found",
-  });
-});
-
-// Graceful shutdown
-process.on("SIGTERM", () => {
-  console.log("SIGTERM received, shutting down gracefully");
-  process.exit(0);
-});
-
-process.on("SIGINT", () => {
-  console.log("SIGINT received, shutting down gracefully");
-  process.exit(0);
-});
-
+// === Start Server ===
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
-  console.log(`Security: Maximum protection enabled`);
-  console.log(`Rate limiting: Active`);
+  console.log(`Base URL: ${BASE_URL}`);
+  console.log("Security: Maximum protection enabled");
+  console.log("Rate limiting: Active");
 });
