@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -366,10 +366,17 @@
         }
       }
     </style>
-  <script src="../assets/js/theme-switcher.js" defer></script>
+    <script src="../assets/js/theme-switcher.js" defer></script>
   </head>
   <body>
-    <div class="theme-toggle theme-switch-ready" id="themeToggle" data-theme-class="light-mode" role="switch" tabindex="0" aria-checked="false">
+    <div
+      class="theme-toggle theme-switch-ready"
+      id="themeToggle"
+      data-theme-class="light-mode"
+      role="switch"
+      tabindex="0"
+      aria-checked="false"
+    >
       <i class="theme-toggle__icon" aria-hidden="true"></i>
       <label class="theme-switch">
         <input type="checkbox" aria-label="Toggle theme" />
@@ -507,7 +514,8 @@
 
         // Enable login button when both fields have content
         const hasEmail = emailInput.value && emailInput.value.trim() !== "";
-        const hasPassword = passwordInput.value && passwordInput.value.trim() !== "";
+        const hasPassword =
+          passwordInput.value && passwordInput.value.trim() !== "";
         loginButton.disabled = !(hasEmail && hasPassword);
 
         return isValid;
@@ -527,75 +535,92 @@
           loginButton.disabled = true;
 
           try {
-            const response = await fetch('/api/v1/auth/admin/login', {
-              method: 'POST',
+            const response = await fetch("/api/admin/login", {
+              method: "POST",
               headers: {
-                'Content-Type': 'application/json'
+                "Content-Type": "application/json",
               },
               body: JSON.stringify({
                 email: emailInput.value,
-                password: passwordInput.value
-              })
+                password: passwordInput.value,
+              }),
             });
 
             const data = await response.json();
 
             if (data.success) {
               // Store tokens
-              localStorage.setItem('adminToken', data.accessToken);
-              localStorage.setItem('adminRefreshToken', data.refreshToken);
-              localStorage.setItem('adminUser', JSON.stringify(data.admin));
-              
+              localStorage.setItem("adminToken", data.accessToken);
+              localStorage.setItem("adminRefreshToken", data.refreshToken);
+              localStorage.setItem("adminUser", JSON.stringify(data.admin));
+
               // Show first login message if applicable
               if (data.admin.isFirstLogin) {
-                alert('Welcome! Your account has been activated. You now have full access to your dashboard.');
+                alert(
+                  "Welcome! Your account has been activated. You now have full access to your dashboard."
+                );
               }
-              
+
               // Redirect to role-based dashboard
               window.location.href = data.redirectUrl;
             } else if (data.requiresMFA) {
               // Show MFA input
-              const mfaCode = prompt('Enter your 6-digit MFA code:');
+              const mfaCode = prompt("Enter your 6-digit MFA code:");
               if (mfaCode) {
                 // Retry login with MFA code
-                const mfaResponse = await fetch('/api/v1/auth/admin/login', {
-                  method: 'POST',
+                const mfaResponse = await fetch("/api/admin/login", {
+                  method: "POST",
                   headers: {
-                    'Content-Type': 'application/json'
+                    "Content-Type": "application/json",
                   },
                   body: JSON.stringify({
                     email: emailInput.value,
                     password: passwordInput.value,
-                    mfaCode: mfaCode
-                  })
+                    mfaCode: mfaCode,
+                  }),
                 });
-                
+
                 const mfaData = await mfaResponse.json();
                 if (mfaData.success) {
-                  localStorage.setItem('adminToken', mfaData.accessToken);
-                  localStorage.setItem('adminRefreshToken', mfaData.refreshToken);
-                  localStorage.setItem('adminUser', JSON.stringify(mfaData.admin));
+                  localStorage.setItem("adminToken", mfaData.accessToken);
+                  localStorage.setItem(
+                    "adminRefreshToken",
+                    mfaData.refreshToken
+                  );
+                  localStorage.setItem(
+                    "adminUser",
+                    JSON.stringify(mfaData.admin)
+                  );
                   window.location.href = mfaData.redirectUrl;
                 } else {
-                  alert('❌ Invalid MFA Code\n\n' + (mfaData.error || 'Please try again'));
+                  alert(
+                    "❌ Invalid MFA Code\n\n" +
+                      (mfaData.error || "Please try again")
+                  );
                 }
               }
             } else {
               // Handle specific error types
               if (data.requiresVerification) {
-                alert('⚠️ Account Setup Required\n\n' + data.error);
+                alert("⚠️ Account Setup Required\n\n" + data.error);
               } else if (data.requiresPasswordSetup) {
-                alert('⚠️ Password Setup Required\n\n' + data.error);
+                alert("⚠️ Password Setup Required\n\n" + data.error);
               } else if (data.lockoutTime) {
                 const minutes = Math.ceil(data.lockoutTime / 60000);
-                alert(`🔒 Account Locked\n\n${data.error}\n\nTry again in ${minutes} minutes.`);
+                alert(
+                  `🔒 Account Locked\n\n${data.error}\n\nTry again in ${minutes} minutes.`
+                );
               } else {
-                alert('❌ Login Failed\n\n' + (data.error || 'Invalid credentials'));
+                alert(
+                  "❌ Login Failed\n\n" + (data.error || "Invalid credentials")
+                );
               }
             }
           } catch (error) {
-            console.error('Login error:', error);
-            alert('🌐 Network Error\n\nPlease check your connection and try again.');
+            console.error("Login error:", error);
+            alert(
+              "🌐 Network Error\n\nPlease check your connection and try again."
+            );
           } finally {
             // Hide loading state
             spinner.style.display = "none";
@@ -619,11 +644,12 @@
 
       // Initial form validation
       validateForm();
-      
+
       // Enable button immediately if fields have content
       setTimeout(() => {
         const hasEmail = emailInput.value && emailInput.value.trim() !== "";
-        const hasPassword = passwordInput.value && passwordInput.value.trim() !== "";
+        const hasPassword =
+          passwordInput.value && passwordInput.value.trim() !== "";
         if (hasEmail && hasPassword) {
           loginButton.disabled = false;
         }

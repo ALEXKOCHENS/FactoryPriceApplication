@@ -1,19 +1,14 @@
 const express = require("express");
 const router = express.Router();
 const { authenticateAdmin } = require("../../../middleware/auth/adminAuth");
+const { adminLogin } = require("../../../controllers/auth/adminController");
 const dashboardController = require("../../../controllers/admin/dashboardController");
 const adminManagementController = require("../../../controllers/admin/adminManagementController");
 const userManagementController = require("../../../controllers/admin/userManagementController");
 const productManagementController = require("../../../controllers/admin/productManagementController");
 
 // Admin login
-router.post("/login", (req, res) => {
-  res.json({
-    success: true,
-    message: "Admin login endpoint",
-    endpoint: "POST /admin/login",
-  });
-});
+router.post("/login", adminLogin);
 
 // Dashboard routes
 router.get(
