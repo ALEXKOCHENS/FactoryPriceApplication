@@ -10,33 +10,41 @@
     />
     <style>
       :root {
-        --primary-bg: #121212;
-        --secondary-bg: #1e1e1e;
-        --card-bg: #2d2d2d;
+        --primary-bg: #0f0f0f;
+        --secondary-bg: #1a1a1a;
+        --card-bg: #232323;
         --text-primary: #ffffff;
-        --text-secondary: #b0b0b0;
+        --text-secondary: #b5b5b5;
         --accent-color: #ffd700;
-        --accent-secondary: #ffed4e;
-        --success-color: #4caf50;
-        --danger-color: #f44336;
-        --border-radius: 12px;
+        --accent-secondary: #ffd700;
+        --border-color: #2f2f2f;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --danger-color: #ef4444;
+        --info-color: #3b82f6;
+        --shipped-color: #3b82f6;
+        --delivered-color: #10b981;
+        --pending-color: #f59e0b;
+        --border-radius: 8px;
         --transition: all 0.3s ease;
-        --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-        --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.2);
       }
 
       .light-theme {
-        --primary-bg: #f5f5f5;
-        --secondary-bg: #ffffff;
-        --card-bg: #f9f9f9;
-        --text-primary: #333333;
-        --text-secondary: #666666;
+        --primary-bg: #f5f7fa;
+        --secondary-bg: #f5f7fa;
+        --card-bg: #ffffff;
+        --text-primary: #121212;
+        --text-secondary: #6b6b6b;
         --accent-color: #d4af37;
-        --accent-secondary: #b8941f;
-        --success-color: #388e3c;
-        --danger-color: #d32f2f;
-        --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-        --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.15);
+        --accent-secondary: #d4af37;
+        --border-color: #e5e7eb;
+        --success-color: #059669;
+        --warning-color: #d97706;
+        --danger-color: #dc2626;
+        --info-color: #2563eb;
+        --shipped-color: #2563eb;
+        --delivered-color: #059669;
+        --pending-color: #d97706;
       }
 
       * {
@@ -168,6 +176,51 @@
       .theme-label {
         font-size: 0.8rem;
         margin-top: 0.3rem;
+      }
+
+      .theme-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+
+      .theme-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--text-secondary);
+        transition: var(--transition);
+        border-radius: 24px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: var(--transition);
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--accent-color);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(26px);
       }
 
       .hamburger {
@@ -786,7 +839,6 @@
         }
       }
     </style>
-  <script src="assets/js/theme-switcher.js" defer></script>
   </head>
   <body>
     <!-- Header -->
@@ -803,20 +855,29 @@
       </nav>
 
       <div class="nav-icons">
-        <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
+        <div
+          class="theme-toggle theme-switch-ready"
+          data-theme-class="light-theme"
+          role="switch"
+          tabindex="0"
+          aria-checked="false"
+        >
           <i class="theme-toggle__icon" aria-hidden="true"></i>
           <label class="theme-switch">
-            <input type="checkbox" aria-label="Toggle theme" />
+            <input
+              type="checkbox"
+              id="theme-toggle"
+              onchange="toggleTheme()"
+              aria-label="Toggle theme"
+            />
             <span class="slider"></span>
           </label>
-          <span class="theme-label">Theme</span>
         </div>
-      </div>
-
-      <div class="hamburger" id="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
       </div>
     </header>
 
@@ -939,8 +1000,22 @@
     </div>
 
     <script>
+      // Theme toggle functionality
+      function toggleTheme() {
+        const body = document.body;
+        const toggle = document.getElementById("theme-toggle");
+
+        body.classList.toggle("light-theme");
+
+        const isLight = body.classList.contains("light-theme");
+
+        if (toggle) toggle.checked = isLight;
+
+        // Save theme preference
+        localStorage.setItem("theme", isLight ? "light" : "dark");
+      }
+
       // DOM Elements
-      const themeToggle = document.getElementById("theme-toggle");
       const hamburger = document.getElementById("hamburger");
       const mobileMenu = document.getElementById("mobile-menu");
       const closeMenu = document.getElementById("close-menu");
@@ -954,19 +1029,6 @@
       const togglePassword = document.getElementById("toggle-password");
       const passwordInput = document.getElementById("password");
       const countdownElement = document.getElementById("countdown");
-
-      // Theme Toggle
-      themeToggle.addEventListener("click", () => {
-        document.body.classList.toggle("light-theme");
-        const icon = themeToggle.querySelector("i");
-        if (document.body.classList.contains("light-theme")) {
-          icon.classList.remove("fa-moon");
-          icon.classList.add("fa-sun");
-        } else {
-          icon.classList.remove("fa-sun");
-          icon.classList.add("fa-moon");
-        }
-      });
 
       // Mobile Menu Toggle
       hamburger.addEventListener("click", () => {
@@ -1039,9 +1101,15 @@
         }, 1500);
       });
 
-      // Initialize the page
+      // Load saved theme on page load
       document.addEventListener("DOMContentLoaded", function () {
-        // Add any initialization code here
+        const savedTheme = localStorage.getItem("theme");
+        const toggle = document.getElementById("theme-toggle");
+
+        if (savedTheme === "light") {
+          document.body.classList.add("light-theme");
+          if (toggle) toggle.checked = true;
+        }
       });
     </script>
   </body>

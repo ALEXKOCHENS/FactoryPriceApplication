@@ -96,21 +96,21 @@
           <a href="index.html" class="active">Home</a>
           <a href="products.html">Products</a>
           <!-- UPDATED: Changed Categories to Sell -->
-          <a href="sellerlogin.html">Sell</a>
+          <a href="sellers/sellers login.html">Sell</a>
           <a href="offer-promotion.html">Deals</a>
         </nav>
 
         <!-- Desktop Auth Buttons -->
         <div class="auth-buttons">
           <a
-            href="#"
+            href="login.html"
             class="auth-btn auth-support-btn login-btn"
             id="desktop-login-btn"
           >
             <span>Login</span>
           </a>
           <a
-            href="#"
+            href="register.html"
             class="auth-btn auth-support-btn register-btn"
             id="desktop-register-btn"
           >
@@ -128,6 +128,10 @@
             <i class="fas fa-shopping-cart"></i>
             <span class="icon-label">Cart</span>
             <span class="cart-count" id="cart-count">0</span>
+          </a>
+          <a href="#" class="icon-with-text" id="cart-icon">
+            <i class="far fa-user"></i>
+            <span class="icon-label">Account</span>
           </a>
 
           <button class="mobile-search-toggle" id="mobile-search-toggle">
@@ -148,12 +152,6 @@
             </label>
             <span class="theme-label">Theme</span>
           </div>
-        </div>
-
-        <div class="hamburger" id="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
         </div>
       </div>
 
@@ -176,40 +174,6 @@
       </div>
     </header>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobile-menu">
-      <div class="mobile-menu-header">
-        <span style="color: gold; font-size: 25px">Menu</span>
-        <button class="close-menu" id="close-menu">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="mobile-menu-links">
-        <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
-        <a href="products.html"><i class="fas fa-box"></i> Products</a>
-        <!-- UPDATED: Changed Categories to Sell -->
-        <a href="sellerlogin.html"
-          ><i class="fa-solid fa-money-bill-wave"></i> Sell</a
-        >
-        <a href="offer-promotion.html"><i class="fas fa-tag"></i> Deals</a>
-
-        <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
-        <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
-        <a href="useracc.html"><i class="far fa-user"></i> Your Account</a>
-        <a href="#" class="login-link" id="mobile-login-link"
-          ><i class="fas fa-sign-in-alt"></i> Login</a
-        >
-        <a href="#" class="register-link" id="mobile-register-link"
-          ><i class="fas fa-user-plus"></i> Register</a
-        >
-        <a href="#" class="cart-link" id="mobile-cart-link"
-          ><i class="fas fa-shopping-cart"></i>Your Cart</a
-        >
-        <a href="#" class="wishlist-link" id="mobile-wishlist-link"
-          ><i class="far fa-heart"></i>Your Wishlist</a
-        >
-      </div>
-    </div>
     <div class="overlay" id="overlay"></div>
 
     <!-- Main Content -->
@@ -328,50 +292,62 @@
       <section class="promo-section">
         <div class="promo-container">
           <div class="promo-slides">
-            <div class="promo-slide active" style="background-color: #ffd700">
-              <div class="promo-content">
-                <h2 class="promo-title">Flash Sale!</h2>
-                <p class="promo-subtitle">
-                  Up to 60% off on electronics. Limited time offer!
-                </p>
-                <a href="#" class="promo-btn">Shop Now</a>
-              </div>
-              <div class="promo-image">
-                <img
-                  src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
-                  alt="Flash Sale"
-                />
-              </div>
-            </div>
-            <div class="promo-slide" style="background-color: #ff6b6b">
-              <div class="promo-content">
-                <h2 class="promo-title">New Collection</h2>
-                <p class="promo-subtitle">
-                  Discover our latest fashion arrivals
-                </p>
-                <a href="#" class="promo-btn">Explore</a>
-              </div>
-              <div class="promo-image">
-                <img
-                  src="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
-                  alt="New Collection"
-                />
+            <div
+              class="promo-slide active"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+              "
+            >
+              <div class="promo-overlay">
+                <div class="promo-content">
+                  <h2 class="promo-title">Flash Sale!</h2>
+                  <p class="promo-subtitle">
+                    Up to 60% off on electronics. Limited time offer!
+                  </p>
+                  <a href="#" class="promo-btn">Shop Now</a>
+                </div>
               </div>
             </div>
-            <div class="promo-slide" style="background-color: #4ecdc4">
-              <div class="promo-content">
-                <h2 class="promo-title">Free Shipping</h2>
-                <p class="promo-subtitle">On all orders over $50. Shop now!</p>
-                <a href="#" class="promo-btn">Learn More</a>
+            <div
+              class="promo-slide"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+              "
+            >
+              <div class="promo-overlay">
+                <div class="promo-content">
+                  <h2 class="promo-title">New Collection</h2>
+                  <p class="promo-subtitle">
+                    Discover our latest fashion arrivals
+                  </p>
+                  <a href="#" class="promo-btn">Explore</a>
+                </div>
               </div>
-              <div class="promo-image">
-                <img
-                  src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
-                  alt="Free Shipping"
-                />
+            </div>
+            <div
+              class="promo-slide"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+              "
+            >
+              <div class="promo-overlay">
+                <div class="promo-content">
+                  <h2 class="promo-title">Free Shipping</h2>
+                  <p class="promo-subtitle">
+                    On all orders over $50. Shop now!
+                  </p>
+                  <a href="#" class="promo-btn">Learn More</a>
+                </div>
               </div>
             </div>
           </div>
+          <!-- Control Arrows for Mobile Carousel -->
+          <button class="promo-arrow promo-arrow-left" id="promo-arrow-left">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="promo-arrow promo-arrow-right" id="promo-arrow-right">
+            <i class="fas fa-chevron-right"></i>
+          </button>
           <div class="promo-indicators">
             <div class="promo-indicator active" data-slide="0"></div>
             <div class="promo-indicator" data-slide="1"></div>
@@ -589,174 +565,6 @@
             <div class="related-products-grid" id="related-products-grid">
               <!-- Related products will be loaded by JavaScript -->
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Auth Modal - UPDATED -->
-    <div class="auth-modal" id="auth-modal">
-      <div class="auth-modal-content">
-        <div class="auth-modal-header">
-          <h3 class="auth-modal-title">Welcome to Factory Price</h3>
-          <button class="close-modal" id="close-auth-modal">
-            <i class="fas fa-times"></i>
-          </button>
-        </div>
-        <div class="auth-modal-body">
-          <div class="auth-tabs">
-            <div class="auth-tab active" data-tab="login">Login</div>
-            <div class="auth-tab" data-tab="signup">Sign Up</div>
-          </div>
-
-          <div class="auth-content">
-            <!-- Login Form -->
-            <form class="auth-form active" id="login-form">
-              <div class="form-message" id="login-message"></div>
-
-              <div class="form-group">
-                <label for="login-email" class="form-label"
-                  >Email Address</label
-                >
-                <input
-                  type="email"
-                  id="login-email"
-                  class="form-input"
-                  placeholder="Enter your email"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="login-password" class="form-label">Password</label>
-                <input
-                  type="password"
-                  id="login-password"
-                  class="form-input"
-                  placeholder="Enter your password"
-                  required
-                />
-                <button
-                  type="button"
-                  class="password-toggle"
-                  data-target="login-password"
-                >
-                  <i class="fas fa-eye"></i>
-                </button>
-              </div>
-
-              <div class="form-options">
-                <label class="remember-me">
-                  <input type="checkbox" class="checkbox" id="remember-me" />
-                  <span>Remember me</span>
-                </label>
-                <a href="#" class="forgot-password">Forgot password?</a>
-              </div>
-
-              <button type="submit" class="btn btn-primary">
-                <i class="fas fa-sign-in-alt"></i>
-                Sign In
-              </button>
-
-              <div class="auth-footer">
-                Don't have an account?
-                <a href="#" class="auth-link" data-switch="signup">Sign up</a>
-              </div>
-            </form>
-
-            <!-- Signup Form -->
-            <form class="auth-form" id="signup-form">
-              <div class="form-message" id="signup-message"></div>
-
-              <div class="form-group">
-                <label for="signup-name" class="form-label">Full Name</label>
-                <input
-                  type="text"
-                  id="signup-name"
-                  class="form-input"
-                  placeholder="Enter your full name"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="signup-email" class="form-label"
-                  >Email Address</label
-                >
-                <input
-                  type="email"
-                  id="signup-email"
-                  class="form-input"
-                  placeholder="Enter your email"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="signup-password" class="form-label">Password</label>
-                <input
-                  type="password"
-                  id="signup-password"
-                  class="form-input"
-                  placeholder="Create a password"
-                  required
-                />
-                <button
-                  type="button"
-                  class="password-toggle"
-                  data-target="signup-password"
-                >
-                  <i class="fas fa-eye"></i>
-                </button>
-                <div class="password-strength">
-                  <div
-                    class="password-strength-bar"
-                    id="password-strength-bar"
-                  ></div>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="signup-confirm-password" class="form-label"
-                  >Confirm Password</label
-                >
-                <input
-                  type="password"
-                  id="signup-confirm-password"
-                  class="form-input"
-                  placeholder="Confirm your password"
-                  required
-                />
-                <button
-                  type="button"
-                  class="password-toggle"
-                  data-target="signup-confirm-password"
-                >
-                  <i class="fas fa-eye"></i>
-                </button>
-              </div>
-
-              <button type="submit" class="btn btn-primary">
-                <i class="fas fa-user-plus"></i>
-                Create Account
-              </button>
-
-              <p class="terms-text">
-                By creating an account, you agree to our
-                <a href="terms-of-service.html" class="terms-link"
-                  >Terms of Service</a
-                >
-                and
-                <a href="privacyPolicy.html" class="terms-link"
-                  >Privacy Policy</a
-                >.
-              </p>
-
-              <div class="auth-footer">
-                Already have an account?
-                <a href="#" class="auth-link" data-switch="login">Sign in</a>
-              </div>
-            </form>
           </div>
         </div>
       </div>

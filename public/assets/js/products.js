@@ -6361,16 +6361,6 @@ const categories = [
 ];
 
 // ========== DOM ELEMENTS ==========
-const themeToggle = document.getElementById("theme-toggle");
-const themeSwitchInput = themeToggle
-  ? themeToggle.querySelector('.theme-switch input[type="checkbox"]')
-  : null;
-const themeToggleLabel = themeToggle
-  ? themeToggle.querySelector(".theme-label")
-  : null;
-const themeToggleIcon = themeToggle
-  ? themeToggle.querySelector(".theme-toggle__icon")
-  : null;
 const searchInput = document.getElementById("search-input");
 const searchSuggestions = document.getElementById("search-suggestions");
 const productsGrid = document.getElementById("products-grid");
@@ -6415,9 +6405,6 @@ const modalCartShipping = document.getElementById("modal-cart-shipping");
 const modalCartTotal = document.getElementById("modal-cart-total");
 
 // ========== STATE VARIABLES ==========
-let currentTheme = document.body.classList.contains("light-theme")
-  ? "light"
-  : "dark";
 let currentPage = 1;
 const productsPerPage = 12;
 let filteredProducts = [...products];
@@ -6435,16 +6422,10 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCartAndWishlistCount();
   updateFilterCounts();
   currentYear.textContent = new Date().getFullYear();
-  updateThemeControls();
 });
 
 // ========== EVENT LISTENERS SETUP ==========
 function setupEventListeners() {
-  // Theme toggle
-  if (themeToggle) {
-    themeToggle.addEventListener("click", toggleTheme);
-  }
-
   // Search functionality
   searchInput.addEventListener("input", handleSearch);
 
@@ -6782,45 +6763,6 @@ function updateResultsCount() {
     filteredProducts.length
   );
   resultsCount.textContent = `Showing ${startIndex}-${endIndex} of ${filteredProducts.length} products`;
-}
-
-// ========== THEME TOGGLE ==========
-function toggleTheme() {
-  if (currentTheme === "dark") {
-    document.body.classList.add("light-theme");
-    currentTheme = "light";
-  } else {
-    document.body.classList.remove("light-theme");
-    currentTheme = "dark";
-  }
-
-  updateThemeControls();
-}
-
-function updateThemeControls() {
-  if (themeToggle) {
-    themeToggle.setAttribute(
-      "aria-checked",
-      currentTheme === "light" ? "true" : "false"
-    );
-  }
-
-  if (themeSwitchInput) {
-    themeSwitchInput.checked = currentTheme === "light";
-  }
-
-  if (themeToggleLabel) {
-    themeToggleLabel.textContent =
-      currentTheme === "light" ? "Light" : "Dark";
-  }
-
-  if (themeToggleIcon) {
-    themeToggleIcon.classList.add("fas");
-    themeToggleIcon.classList.remove("fa-moon", "fa-sun");
-    themeToggleIcon.classList.add(
-      currentTheme === "light" ? "fa-sun" : "fa-moon"
-    );
-  }
 }
 
 // ========== SEARCH FUNCTIONALITY ==========

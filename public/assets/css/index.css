@@ -1,27 +1,40 @@
-/* CSS Variables for Themes */
+/* CSS Variables */
 :root {
-  --primary-bg: #121212;
-  --secondary-bg: #1e1e1e;
-  --card-bg: #2d2d2d;
+  --primary-bg: #0f0f0f;
+  --secondary-bg: #1a1a1a;
+  --card-bg: #232323;
   --text-primary: #ffffff;
-  --text-secondary: #b0b0b0;
+  --text-secondary: #b5b5b5;
   --accent-color: #ffd700;
-  --accent-secondary: #ffed4e;
-  --border-color: #333333;
-  --border-radius: 12px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  --accent-secondary: #ffd700;
+  --border-color: #2f2f2f;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --danger-color: #ef4444;
+  --info-color: #3b82f6;
+  --shipped-color: #3b82f6;
+  --delivered-color: #10b981;
+  --pending-color: #f59e0b;
+  --border-radius: 8px;
   --transition: all 0.3s ease;
 }
 
 .light-theme {
-  --primary-bg: #f5f5f5;
-  --secondary-bg: #ffffff;
-  --card-bg: #f9f9f9;
-  --text-primary: #333333;
-  --text-secondary: #666666;
+  --primary-bg: #f5f7fa;
+  --secondary-bg: #f5f7fa;
+  --card-bg: #ffffff;
+  --text-primary: #121212;
+  --text-secondary: #6b6b6b;
   --accent-color: #d4af37;
-  --accent-secondary: #b8941f;
-  --border-color: #e0e0e0;
+  --accent-secondary: #d4af37;
+  --border-color: #e5e7eb;
+  --success-color: #059669;
+  --warning-color: #d97706;
+  --danger-color: #dc2626;
+  --info-color: #2563eb;
+  --shipped-color: #2563eb;
+  --delivered-color: #059669;
+  --pending-color: #d97706;
 }
 
 * {
@@ -126,6 +139,7 @@ body {
   background: var(--accent-color);
   color: #121212;
   border: none;
+  border-radius: 4px;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
@@ -313,37 +327,57 @@ body {
 }
 
 .auth-btn {
-  padding: 0.6rem 1.2rem;
-  border-radius: var(--border-radius);
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
   font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
   text-decoration: none;
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  min-width: 120px;
 }
 
-.login-btn {
-  background: transparent;
-  color: var(--text-primary);
-  border: 2px solid var(--accent-color);
+.auth-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.login-btn:hover {
-  background: var(--accent-color);
-  color: #121212;
+.auth-btn span {
+  background: linear-gradient(
+    45deg,
+    #ff6b6b,
+    #4ecdc4,
+    #45b7d1,
+    #96ceb4,
+    #feca57,
+    #ff9ff3,
+    #54a0ff
+  );
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientCarousel 3s ease-in-out infinite;
 }
 
-.register-btn {
-  background: var(--accent-color);
-  color: #121212;
-  border: 2px solid var(--accent-color);
-}
-
-.register-btn:hover {
-  background: var(--accent-secondary);
-  border-color: var(--accent-secondary);
+@keyframes gradientCarousel {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 /* Header Icons */
@@ -427,22 +461,6 @@ body {
   padding: 0.5rem;
 }
 
-/* Hamburger Menu - Hidden on large screens */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  cursor: pointer;
-  gap: 4px;
-  padding: 0.5rem;
-}
-
-.hamburger span {
-  width: 25px;
-  height: 3px;
-  background-color: var(--text-primary);
-  transition: var(--transition);
-}
-
 /* Mobile Menu */
 .mobile-menu {
   position: fixed;
@@ -496,6 +514,9 @@ body {
   display: flex;
   align-items: center;
   gap: 1rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .mobile-menu-links a i {
@@ -586,7 +607,7 @@ body {
   padding: 1rem 2rem;
   background: var(--accent-color);
   color: #121212;
-  border-radius: var(--border-radius);
+  border-radius: 4px;
   font-weight: 700;
   font-size: 1.1rem;
   text-decoration: none;
@@ -845,7 +866,7 @@ body {
   background: var(--accent-color);
   color: #121212;
   padding: 0.6rem 1rem;
-  border-radius: var(--border-radius);
+  border-radius: 4px;
   font-weight: 600;
   transition: var(--transition);
   border: none;
@@ -871,7 +892,7 @@ body {
   background: var(--secondary-bg);
   color: var(--text-primary);
   padding: 0.6rem;
-  border-radius: var(--border-radius);
+  border-radius: 4px;
   font-weight: 600;
   transition: var(--transition);
   border: none;
@@ -897,20 +918,21 @@ body {
 
 /* NEW: Promotional Banner Section */
 .promo-section {
-  padding: 3rem 0;
-  background: linear-gradient(135deg, var(--accent-color) 0%, #ffed4e 100%);
+  padding: 2rem 0;
   margin: 2rem 0;
+  overflow: hidden;
 }
 
 .promo-container {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0;
+  position: relative;
 }
 
 .promo-slides {
   position: relative;
-  height: 300px;
+  height: 400px;
   overflow: hidden;
   border-radius: var(--border-radius);
 }
@@ -923,62 +945,70 @@ body {
   height: 100%;
   opacity: 0;
   transition: opacity 1s ease-in-out;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 3rem;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
 }
 
 .promo-slide.active {
   opacity: 1;
 }
 
+.promo-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
 .promo-content {
-  flex: 1;
-  max-width: 50%;
-  color: #121212;
+  max-width: 600px;
+  color: #ffffff;
+  padding: 2rem;
 }
 
 .promo-title {
   font-size: 2.5rem;
   font-weight: 800;
   margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .promo-subtitle {
   font-size: 1.2rem;
   margin-bottom: 2rem;
-  color: #333;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .promo-btn {
   display: inline-block;
   padding: 1rem 2rem;
-  background: #121212;
-  color: var(--accent-color);
+  background: var(--accent-color);
+  color: #121212;
   border-radius: var(--border-radius);
   font-weight: 700;
   font-size: 1.1rem;
   text-decoration: none;
   transition: var(--transition);
+  border: none;
+  cursor: pointer;
 }
 
 .promo-btn:hover {
-  background: #333;
+  background: var(--accent-secondary);
   transform: translateY(-3px);
-}
-
-.promo-image {
-  flex: 1;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.promo-image img {
-  max-height: 250px;
-  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 /* UPDATED: Promo indicators - hidden on mobile */
@@ -1003,6 +1033,150 @@ body {
 .promo-indicator.active {
   background: #121212;
   transform: scale(1.2);
+}
+
+/* Desktop Control Arrows */
+@media (min-width: 769px) {
+  .promo-arrow {
+    opacity: 1;
+    visibility: visible;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    color: var(--accent-color);
+    transition: var(--transition);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .promo-arrow:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .promo-arrow i {
+    font-size: 1.8rem;
+  }
+
+  .promo-arrow-left {
+    left: 20px;
+  }
+
+  .promo-arrow-right {
+    right: 20px;
+  }
+
+  /* Show indicators on desktop */
+  .promo-indicators {
+    display: flex;
+  }
+}
+
+/* Mobile Carousel Styles */
+@media (max-width: 768px) {
+  .promo-section {
+    padding: 2rem 0;
+    margin: 2rem 0;
+  }
+
+  .promo-container {
+    padding: 0 1rem;
+  }
+
+  .promo-slides {
+    height: 350px;
+  }
+
+  .promo-overlay {
+    padding: 1.5rem;
+  }
+
+  .promo-content {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .promo-title {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .promo-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .promo-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  /* Show control arrows on mobile with touch-friendly sizing */
+  .promo-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+  }
+
+  .promo-arrow-left {
+    left: 15px;
+  }
+
+  .promo-arrow-right {
+    right: 15px;
+  }
+
+  .promo-arrow:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: scale(1.1);
+  }
+
+  .promo-arrow i {
+    font-size: 1.2rem;
+  }
+
+  /* Progress indicators */
+  .promo-indicators {
+    gap: 0.5rem;
+  }
+
+  .promo-indicator {
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.3);
+  }
+
+  .promo-indicator.active {
+    background: var(--accent-color);
+    transform: scale(1.2);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
 }
 
 /* NEW: Newsletter Section */
@@ -2136,7 +2310,7 @@ footer {
   width: 100%;
   padding: 0.7rem;
   border: none;
-  border-radius: var(--border-radius);
+  border-radius: 4px;
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
@@ -2340,9 +2514,6 @@ footer {
   .logo span {
     display: block;
     font-size: 15px;
-  }
-  .hamburger {
-    display: flex;
   }
   .mobile-footer {
     display: block;
@@ -2699,6 +2870,33 @@ footer {
     font-size: 1.2rem;
   }
 
+  /* Mobile Menu responsive adjustments */
+  .mobile-menu {
+    width: 90vw; /* Make menu responsive width */
+    max-width: 280px;
+    padding: 1rem; /* Reduce padding */
+    gap: 0.5rem; /* Reduce gap between elements */
+  }
+
+  .mobile-menu-header {
+    margin-bottom: 1rem; /* Reduce margin */
+  }
+
+  .mobile-menu-links {
+    gap: 0.5rem; /* Reduce gap between menu items */
+  }
+
+  .mobile-menu-links a {
+    font-size: 0.9rem; /* Smaller font size */
+    padding: 0.6rem 0; /* Reduce padding */
+    gap: 0.8rem; /* Reduce gap between icon and text */
+  }
+
+  .mobile-menu-links a i {
+    width: 20px; /* Smaller icon width */
+    font-size: 1rem; /* Smaller icon size */
+  }
+
   /* Auth Modal on very small screens */
   .auth-modal-content {
     width: 98%;
@@ -2737,6 +2935,32 @@ footer {
   .trust-stats {
     grid-template-columns: 1fr;
   }
+
+  /* Mobile Menu adjustments for very small screens */
+  .mobile-menu {
+    width: 95vw; /* Almost full width on very small screens */
+    padding: 0.8rem; /* Reduce padding further */
+    gap: 0.4rem; /* Reduce gap */
+  }
+
+  .mobile-menu-header {
+    margin-bottom: 0.8rem; /* Reduce margin */
+  }
+
+  .mobile-menu-links {
+    gap: 0.4rem; /* Reduce gap between items */
+  }
+
+  .mobile-menu-links a {
+    font-size: 0.85rem; /* Even smaller font */
+    padding: 0.5rem 0; /* Reduce padding */
+    gap: 0.6rem; /* Reduce gap between icon and text */
+  }
+
+  .mobile-menu-links a i {
+    width: 18px; /* Smaller icon width */
+    font-size: 0.9rem; /* Smaller icon */
+  }
 }
 
 @media (max-width: 400px) {
@@ -2756,6 +2980,32 @@ footer {
   .auth-modal-content {
     width: 98%;
     max-width: 300px;
+  }
+
+  /* Mobile Menu adjustments for extra small screens */
+  .mobile-menu {
+    width: 98vw; /* Full width on extra small screens */
+    padding: 0.6rem; /* Minimal padding */
+    gap: 0.3rem; /* Minimal gap */
+  }
+
+  .mobile-menu-header {
+    margin-bottom: 0.6rem; /* Minimal margin */
+  }
+
+  .mobile-menu-links {
+    gap: 0.3rem; /* Minimal gap between items */
+  }
+
+  .mobile-menu-links a {
+    font-size: 0.8rem; /* Smallest font */
+    padding: 0.4rem 0; /* Minimal padding */
+    gap: 0.5rem; /* Minimal gap between icon and text */
+  }
+
+  .mobile-menu-links a i {
+    width: 16px; /* Smallest icon width */
+    font-size: 0.8rem; /* Smallest icon */
   }
 }
 

@@ -9,16 +9,18 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link rel="stylesheet" href="assets/css/offer-promotion.css" />
-  <script src="assets/js/theme-switcher.js" defer></script>
+    <script src="assets/js/theme-switcher.js" defer></script>
   </head>
   <body>
     <!-- Header -->
     <header class="header">
       <div class="header-container">
-        <div class="logo">
-          <img src="assets/images/finallogo.png" alt="" />
-          <span class="logo-text">FactoryPrice</span>
-        </div>
+        <a href="index.html" style="text-decoration: none">
+          <div class="logo">
+            <img src="assets/images/finallogo.png" alt="application logo" />
+            <span class="logo-text">FactoryPrice</span>
+          </div>
+        </a>
 
         <!-- Desktop Search -->
         <div class="search-container">
@@ -29,30 +31,67 @@
               id="search-input"
               placeholder="Search deals, promotions..."
             />
-            <button class="search-button">
+            <button class="search-button" id="search-button">
               <i class="fas fa-search"></i>
             </button>
-            <div class="search-suggestions" id="search-suggestions">
-              <!-- Search suggestions will be populated by JavaScript -->
-            </div>
+          </div>
+          <div class="search-results" id="search-results">
+            <!-- Search results will be populated here -->
           </div>
         </div>
 
         <nav class="nav-links">
           <a href="index.html">Home</a>
           <a href="products.html">Products</a>
-          <a href="categories.html">Categories</a>
-          <a href="deals.html" class="active">Deals</a>
-          <a href="blog.html">Blog</a>
+          <a href="sellers/sellers login.html">Sell</a>
+          <a href="offer-promotion.html" class="active">Deals</a>
         </nav>
 
+        <!-- Desktop Auth Buttons -->
+        <div class="auth-buttons">
+          <a
+            href="login.html"
+            class="auth-btn auth-support-btn login-btn"
+            id="desktop-login-btn"
+          >
+            <span>Login</span>
+          </a>
+          <a
+            href="register.html"
+            class="auth-btn auth-support-btn register-btn"
+            id="desktop-register-btn"
+          >
+            <span>Register</span>
+          </a>
+        </div>
+
         <div class="header-icons">
-          <!-- Mobile User Icon -->
+          <a href="#" class="icon-with-text" id="wishlist-icon">
+            <i class="far fa-heart"></i>
+            <span class="icon-label">Wishlist</span>
+            <span class="wishlist-count" id="wishlist-count">0</span>
+          </a>
+          <a href="#" class="icon-with-text" id="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="icon-label">Cart</span>
+            <span class="cart-count" id="cart-count">0</span>
+          </a>
+          <a href="#" class="icon-with-text" id="cart-icon">
+            <i class="far fa-user"></i>
+            <span class="icon-label">Account</span>
+          </a>
 
           <button class="mobile-search-toggle" id="mobile-search-toggle">
             <i class="fas fa-search"></i>
           </button>
-          <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
+          <div
+            class="theme-toggle theme-switch-ready"
+            id="theme-toggle"
+            data-theme-class="light-theme"
+            role="switch"
+            tabindex="0"
+            aria-checked="false"
+          >
             <i class="theme-toggle__icon" aria-hidden="true"></i>
             <label class="theme-switch">
               <input type="checkbox" aria-label="Toggle theme" />
@@ -72,12 +111,12 @@
             id="mobile-search-input"
             placeholder="Search deals..."
           />
-          <button class="mobile-search-button">
+          <button class="mobile-search-button" id="mobile-search-button">
             <i class="fas fa-search"></i>
           </button>
         </div>
-        <div class="search-suggestions" id="mobile-search-suggestions">
-          <!-- Mobile search suggestions will be populated by JavaScript -->
+        <div class="mobile-search-results" id="mobile-search-results">
+          <!-- Mobile search results will be populated here -->
         </div>
       </div>
     </header>
@@ -235,7 +274,84 @@
         </div>
       </div>
     </main>
-    <br /><br /><br /><br /><br /><br />
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>FactoryPrice</h3>
+          <p>
+            Your one-stop destination for all your shopping needs. Discover
+            amazing products from sellers worldwide.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Company</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Customer Support</h3>
+          <ul class="footer-links">
+            <li><a href="FAQs.html">FAQs</a></li>
+            <li><a href="refund.html">Returns & Refunds</a></li>
+            <li><a href="shipping.html">Shipping Info</a></li>
+            <li><a href="sellersguide.html">Seller guide</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Payment Methods</h3>
+          <div class="payment-methods">
+            <a
+              href="payment.html"
+              class="payment-method mtn"
+              title="MTN Mobile Money"
+            >
+              <i class="payment-icon">MTN</i>
+            </a>
+            <a
+              href="payment.html"
+              class="payment-method airtel"
+              title="Airtel Money"
+            >
+              <i class="payment-icon">Airtel</i>
+            </a>
+            <a
+              href="payment.html"
+              class="payment-method credit"
+              title="Credit Card"
+            >
+              <i class="payment-icon fas fa-credit-card"></i>
+            </a>
+            <a
+              href="payment.html"
+              class="payment-method wallet"
+              title="FactoryPrice Wallet"
+            >
+              <i class="payment-icon fas fa-wallet"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>
+          &copy;FactoryPrice 2026 |
+          <a href="privacyPolicy.html" class="terms-link">Privacy Policy</a> |
+          <a href="terms-of-service.html" class="terms-link"
+            >Terms of Service</a
+          >
+        </p>
+      </div>
+    </footer>
+
     <!-- Mobile Footer -->
     <div class="mobile-footer">
       <div class="mobile-footer-nav">
@@ -252,7 +368,7 @@
           <span class="mobile-footer-label">Deals</span>
         </a>
         <a href="useracc.html" class="mobile-footer-item">
-          <i class="fas fa-user"></i>
+          <i class="far fa-user"></i>
           <span class="mobile-footer-label">Account</span>
         </a>
       </div>

@@ -532,9 +532,6 @@ let mobileTestimonialInterval;
 // DOM ELEMENTS
 // =============================================
 const themeToggle = document.getElementById("theme-toggle");
-const hamburger = document.getElementById("hamburger");
-const mobileMenu = document.getElementById("mobile-menu");
-const closeMenu = document.getElementById("close-menu");
 const overlay = document.getElementById("overlay");
 const mobileSearchToggle = document.getElementById("mobile-search-toggle");
 const mobileSearchContainer = document.getElementById(
@@ -542,8 +539,6 @@ const mobileSearchContainer = document.getElementById(
 );
 const productModal = document.getElementById("product-modal");
 const closeProductModal = document.getElementById("close-product-modal");
-const authModal = document.getElementById("auth-modal");
-const closeAuthModal = document.getElementById("close-auth-modal");
 const cartModal = document.getElementById("cart-modal");
 const closeCartModal = document.getElementById("close-cart-modal");
 const wishlistModal = document.getElementById("wishlist-modal");
@@ -552,10 +547,6 @@ const desktopLoginBtn = document.getElementById("desktop-login-btn");
 const desktopRegisterBtn = document.getElementById("desktop-register-btn");
 const cartIcon = document.getElementById("cart-icon");
 const wishlistIcon = document.getElementById("wishlist-icon");
-const mobileLoginLink = document.getElementById("mobile-login-link");
-const mobileRegisterLink = document.getElementById("mobile-register-link");
-const mobileCartLink = document.getElementById("mobile-cart-link");
-const mobileWishlistLink = document.getElementById("mobile-wishlist-link");
 // UPDATED: Removed mobileFooterAccount reference since we're now linking directly to useracc.html
 const searchInput = document.getElementById("search-input");
 const searchButton = document.getElementById("search-button");
@@ -602,27 +593,6 @@ themeToggle.addEventListener("click", () => {
 });
 
 // =============================================
-// MOBILE MENU FUNCTIONALITY
-// =============================================
-hamburger.addEventListener("click", () => {
-  mobileMenu.classList.add("active");
-  overlay.classList.add("active");
-  document.body.style.overflow = "hidden";
-});
-
-closeMenu.addEventListener("click", () => {
-  mobileMenu.classList.remove("active");
-  overlay.classList.remove("active");
-  document.body.style.overflow = "auto";
-});
-
-overlay.addEventListener("click", () => {
-  mobileMenu.classList.remove("active");
-  overlay.classList.remove("active");
-  document.body.style.overflow = "auto";
-});
-
-// =============================================
 // MOBILE SEARCH TOGGLE
 // =============================================
 mobileSearchToggle.addEventListener("click", () => {
@@ -652,7 +622,6 @@ function closeModal(modal) {
 window.addEventListener("click", (e) => {
   if (e.target === overlay) {
     closeModal(productModal);
-    closeModal(authModal);
     closeModal(cartModal);
     closeModal(wishlistModal);
     mobileSearchContainer.style.display = "none";
@@ -661,40 +630,8 @@ window.addEventListener("click", (e) => {
 
 // Event listeners for modals
 closeProductModal.addEventListener("click", () => closeModal(productModal));
-closeAuthModal.addEventListener("click", () => closeModal(authModal));
 closeCartModal.addEventListener("click", () => closeModal(cartModal));
 closeWishlistModal.addEventListener("click", () => closeModal(wishlistModal));
-
-// =============================================
-// AUTH MODAL TRIGGERS
-// =============================================
-desktopLoginBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  openModal(authModal);
-  switchAuthTab("login");
-});
-
-desktopRegisterBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  openModal(authModal);
-  switchAuthTab("signup");
-});
-
-mobileLoginLink.addEventListener("click", (e) => {
-  e.preventDefault();
-  openModal(authModal);
-  switchAuthTab("login");
-  closeModal(mobileMenu);
-});
-
-mobileRegisterLink.addEventListener("click", (e) => {
-  e.preventDefault();
-  openModal(authModal);
-  switchAuthTab("signup");
-  closeModal(mobileMenu);
-});
-
-// UPDATED: Removed mobileFooterAccount event listener since we're now linking directly to useracc.html
 
 // =============================================
 // CART AND WISHLIST MODAL TRIGGERS
@@ -709,20 +646,6 @@ wishlistIcon.addEventListener("click", (e) => {
   e.preventDefault();
   openModal(wishlistModal);
   renderWishlist();
-});
-
-mobileCartLink.addEventListener("click", (e) => {
-  e.preventDefault();
-  openModal(cartModal);
-  renderCart();
-  closeModal(mobileMenu);
-});
-
-mobileWishlistLink.addEventListener("click", (e) => {
-  e.preventDefault();
-  openModal(wishlistModal);
-  renderWishlist();
-  closeModal(mobileMenu);
 });
 
 // =============================================
@@ -1290,9 +1213,12 @@ function goToSlide(slideIndex) {
 function startPromoSlider() {
   const slides = document.querySelectorAll(".promo-slide");
   const indicators = document.querySelectorAll(".promo-indicator");
+  const leftArrow = document.getElementById("promo-arrow-left");
+  const rightArrow = document.getElementById("promo-arrow-right");
+  const promoSlides = document.querySelector(".promo-slides");
 
-  // Set up automatic slide change
-  promoSlideInterval = setInterval(nextPromoSlide, 3000);
+  // Set up automatic slide change (4.5 seconds for better UX)
+  promoSlideInterval = setInterval(nextPromoSlide, 4500);
 
   // Add click event to indicators
   indicators.forEach((indicator, index) => {
@@ -1300,6 +1226,68 @@ function startPromoSlider() {
       goToPromoSlide(index);
     });
   });
+
+  // Add arrow button events (desktop only)
+  if (leftArrow && rightArrow) {
+    leftArrow.addEventListener("click", () => {
+      goToPromoSlide((currentPromoSlide - 1 + slides.length) % slides.length);
+    });
+
+    rightArrow.addEventListener("click", () => {
+      goToPromoSlide((currentPromoSlide + 1) % slides.length);
+    });
+  }
+
+  // Enhanced touch/swipe events for mobile
+  if (promoSlides) {
+    let startX = 0;
+    let startY = 0;
+    let endX = 0;
+    let endY = 0;
+    let isSwiping = false;
+
+    promoSlides.addEventListener("touchstart", (e) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      isSwiping = true;
+      clearInterval(promoSlideInterval); // Pause auto-slide on touch
+    });
+
+    promoSlides.addEventListener("touchmove", (e) => {
+      if (!isSwiping) return;
+      endX = e.touches[0].clientX;
+      endY = e.touches[0].clientY;
+    });
+
+    promoSlides.addEventListener("touchend", (e) => {
+      if (!isSwiping) return;
+      handleSwipe();
+      isSwiping = false;
+      // Resume auto-slide after user interaction
+      setTimeout(() => {
+        promoSlideInterval = setInterval(nextPromoSlide, 4500);
+      }, 5000);
+    });
+
+    function handleSwipe() {
+      const diffX = startX - endX;
+      const diffY = startY - endY;
+      const threshold = 50; // Minimum swipe distance
+
+      // Check if horizontal swipe is greater than vertical
+      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > threshold) {
+        if (diffX > 0) {
+          // Swipe left - next slide
+          goToPromoSlide((currentPromoSlide + 1) % slides.length);
+        } else {
+          // Swipe right - previous slide
+          goToPromoSlide(
+            (currentPromoSlide - 1 + slides.length) % slides.length
+          );
+        }
+      }
+    }
+  }
 }
 
 function nextPromoSlide() {
@@ -1335,8 +1323,52 @@ function goToPromoSlide(slideIndex) {
 
   // Reset the interval
   clearInterval(promoSlideInterval);
-  promoSlideInterval = setInterval(nextPromoSlide, 3000);
+  promoSlideInterval = setInterval(nextPromoSlide, 4500);
 }
+
+function scrollToActivePromoSlide() {
+  const promoSlides = document.querySelector(".promo-slides");
+  const activeSlide = document.querySelector(".promo-slide.active");
+
+  if (promoSlides && activeSlide) {
+    const slideWidth = activeSlide.offsetWidth + 16; // width + gap
+    const scrollLeft = currentPromoSlide * slideWidth;
+    promoSlides.scrollTo({
+      left: scrollLeft,
+      behavior: "smooth",
+    });
+  }
+}
+
+// Update promo indicators based on scroll position for mobile
+function updatePromoIndicatorsOnScroll() {
+  if (window.innerWidth > 768) return;
+
+  const promoSlides = document.querySelector(".promo-slides");
+  const indicators = document.querySelectorAll(".promo-indicator");
+
+  if (!promoSlides) return;
+
+  const scrollLeft = promoSlides.scrollLeft;
+  const slideWidth = promoSlides.querySelector(".promo-slide").offsetWidth + 16;
+  const activeIndex = Math.round(scrollLeft / slideWidth);
+
+  // Update currentPromoSlide variable
+  currentPromoSlide = Math.min(activeIndex, indicators.length - 1);
+
+  // Update indicators
+  indicators.forEach((indicator, index) => {
+    indicator.classList.toggle("active", index === currentPromoSlide);
+  });
+}
+
+// Add scroll event listener for mobile indicator updates
+document.addEventListener("DOMContentLoaded", function () {
+  const promoSlides = document.querySelector(".promo-slides");
+  if (promoSlides) {
+    promoSlides.addEventListener("scroll", updatePromoIndicatorsOnScroll);
+  }
+});
 
 // =============================================
 // CART FUNCTIONALITY
@@ -1920,229 +1952,11 @@ function loadRelatedProducts(category, currentProductId) {
 }
 
 // =============================================
-// AUTH MODAL FUNCTIONALITY - UPDATED
-// =============================================
-const authTabs = document.querySelectorAll(".auth-tab");
-const authForms = document.querySelectorAll(".auth-form");
-const authLinks = document.querySelectorAll(".auth-link");
-
-function switchAuthTab(tabName) {
-  // Update tabs
-  authTabs.forEach((tab) => {
-    if (tab.dataset.tab === tabName) {
-      tab.classList.add("active");
-    } else {
-      tab.classList.remove("active");
-    }
-  });
-
-  // Update forms
-  authForms.forEach((form) => {
-    if (form.id === `${tabName}-form`) {
-      form.classList.add("active");
-    } else {
-      form.classList.remove("active");
-    }
-  });
-
-  // Clear form messages
-  document.getElementById("login-message").className = "form-message";
-  document.getElementById("signup-message").className = "form-message";
-}
-
-// Tab click events
-authTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    switchAuthTab(tab.dataset.tab);
-  });
-});
-
-// Auth link click events
-authLinks.forEach((link) => {
-  link.addEventListener("click", (e) => {
-    e.preventDefault();
-    switchAuthTab(link.dataset.switch);
-  });
-});
-
-// Password Toggle Functionality
-const passwordToggles = document.querySelectorAll(".password-toggle");
-
-passwordToggles.forEach((toggle) => {
-  toggle.addEventListener("click", () => {
-    const targetId = toggle.dataset.target;
-    const passwordInput = document.getElementById(targetId);
-    const icon = toggle.querySelector("i");
-
-    if (passwordInput.type === "password") {
-      passwordInput.type = "text";
-      icon.classList.remove("fa-eye");
-      icon.classList.add("fa-eye-slash");
-    } else {
-      passwordInput.type = "password";
-      icon.classList.remove("fa-eye-slash");
-      icon.classList.add("fa-eye");
-    }
-  });
-});
-
-// Password Strength Indicator
-const passwordInput = document.getElementById("signup-password");
-const strengthBar = document.getElementById("password-strength-bar");
-
-if (passwordInput) {
-  passwordInput.addEventListener("input", () => {
-    const password = passwordInput.value;
-    let strength = 0;
-
-    // Check password strength
-    if (password.length >= 8) strength++;
-    if (/[A-Z]/.test(password)) strength++;
-    if (/[0-9]/.test(password)) strength++;
-    if (/[^A-Za-z0-9]/.test(password)) strength++;
-
-    // Update strength bar
-    strengthBar.className = "password-strength-bar";
-    if (password.length === 0) {
-      strengthBar.style.width = "0%";
-    } else if (strength <= 1) {
-      strengthBar.classList.add("strength-weak");
-    } else if (strength <= 3) {
-      strengthBar.classList.add("strength-medium");
-    } else {
-      strengthBar.classList.add("strength-strong");
-    }
-  });
-}
-
-// =============================================
-// FORM VALIDATION AND SUBMISSION
-// =============================================
-const loginForm = document.getElementById("login-form");
-const signupForm = document.getElementById("signup-form");
-
-// Login Form Submission
-if (loginForm) {
-  loginForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const email = document.getElementById("login-email").value;
-    const password = document.getElementById("login-password").value;
-    const rememberMe = document.getElementById("remember-me").checked;
-    const messageEl = document.getElementById("login-message");
-
-    // Simple validation
-    if (!email || !password) {
-      showMessage(messageEl, "Please fill in all fields", "error");
-      return;
-    }
-
-    if (!validateEmail(email)) {
-      showMessage(messageEl, "Please enter a valid email address", "error");
-      return;
-    }
-
-    // Simulate API call
-    showMessage(messageEl, "Signing in...", "success");
-
-    setTimeout(() => {
-      // In a real app, this would be an API call to your backend
-      if (email === "demo@example.com" && password === "password") {
-        showMessage(messageEl, "Login successful! Redirecting...", "success");
-        // Redirect to dashboard after successful login
-        setTimeout(() => {
-          closeModal(authModal);
-          // In a real app, you would redirect to a dashboard
-          // window.location.href = "dashboard.html";
-        }, 1500);
-      } else {
-        showMessage(messageEl, "Invalid email or password", "error");
-      }
-    }, 1500);
-  });
-}
-
-// Signup Form Submission
-if (signupForm) {
-  signupForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById("signup-name").value;
-    const email = document.getElementById("signup-email").value;
-    const password = document.getElementById("signup-password").value;
-    const confirmPassword = document.getElementById(
-      "signup-confirm-password"
-    ).value;
-    const messageEl = document.getElementById("signup-message");
-
-    // Validation
-    if (!name || !email || !password || !confirmPassword) {
-      showMessage(messageEl, "Please fill in all fields", "error");
-      return;
-    }
-
-    if (!validateEmail(email)) {
-      showMessage(messageEl, "Please enter a valid email address", "error");
-      return;
-    }
-
-    if (password.length < 8) {
-      showMessage(
-        messageEl,
-        "Password must be at least 8 characters long",
-        "error"
-      );
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      showMessage(messageEl, "Passwords do not match", "error");
-      return;
-    }
-
-    // Show loading overlay
-    loadingOverlay.classList.add("active");
-    loadingText.textContent = "Creating account...";
-
-    // Simulate API call
-    setTimeout(() => {
-      // Update loading text
-      loadingText.textContent = "Redirecting...";
-
-      // In a real app, this would be an API call to your backend
-      setTimeout(() => {
-        // Hide loading overlay and close modal
-        loadingOverlay.classList.remove("active");
-        closeModal(authModal);
-
-        // In a real app, you would redirect to the home page
-        // window.location.href = "index.html";
-      }, 1500);
-    }, 2000);
-  });
-}
-
-// =============================================
 // HELPER FUNCTIONS
 // =============================================
 function validateEmail(email) {
   const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   return re.test(email);
-}
-
-function showMessage(element, message, type) {
-  element.textContent = message;
-  element.className = `form-message ${type}`;
-}
-
-// Forgot Password
-const forgotPasswordLink = document.querySelector(".forgot-password");
-
-if (forgotPasswordLink) {
-  forgotPasswordLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    alert("Password reset functionality would be implemented here.");
-  });
 }
 
 // =============================================

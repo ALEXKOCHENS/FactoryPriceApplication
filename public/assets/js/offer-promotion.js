@@ -349,9 +349,9 @@ function setupSearch() {
   const mobileSearchInput = document.getElementById("mobile-search-input");
   const searchButton = document.querySelector(".search-button");
   const mobileSearchButton = document.querySelector(".mobile-search-button");
-  const searchSuggestions = document.getElementById("search-suggestions");
+  const searchSuggestions = document.getElementById("search-results");
   const mobileSearchSuggestions = document.getElementById(
-    "mobile-search-suggestions"
+    "mobile-search-results"
   );
 
   // Desktop search input

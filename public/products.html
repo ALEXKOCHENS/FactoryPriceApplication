@@ -32,8 +32,8 @@
           <a href="index.html" class="logo-container">
             <div class="logo">
               <img src="assets/images/finallogo.png" alt="FactoryPrice logo" />
+              <span class="logo-text">FactoryPrice</span>
             </div>
-            <div class="logo-text">FactoryPrice</div>
           </a>
           <div class="search-bar">
             <input
@@ -48,6 +48,34 @@
               <!-- Search suggestions will be populated by JavaScript -->
             </div>
           </div>
+
+          <!-- Desktop Navigation Links -->
+          <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active">Products</a>
+            <!-- UPDATED: Changed Categories to Sell -->
+            <a href="sellerlogin.html">Sell</a>
+            <a href="offer-promotion.html">Deals</a>
+          </nav>
+
+          <!-- Desktop Auth Buttons -->
+          <div class="auth-buttons">
+            <a
+              href="login.html"
+              class="auth-btn auth-support-btn login-btn"
+              id="desktop-login-btn"
+            >
+              <span>Login</span>
+            </a>
+            <a
+              href="register.html"
+              class="auth-btn auth-support-btn register-btn"
+              id="desktop-register-btn"
+            >
+              <span>Register</span>
+            </a>
+          </div>
+
           <div class="header-actions">
             <div class="action-icon" id="wishlist-icon">
               <i class="far fa-heart"></i>
@@ -601,5 +629,42 @@
       </div>
     </div>
     <script src="assets/js/products.js"></script>
+    <script>
+      // Theme toggle functionality for products page
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIcon = themeToggle.querySelector("i");
+      const themeLabel = themeToggle.querySelector(".theme-label");
+
+      // Check for saved theme preference or default to dark
+      const savedTheme = localStorage.getItem("theme") || "dark";
+
+      // Apply the saved theme on page load
+      if (savedTheme === "light") {
+        document.body.classList.add("light-theme");
+        themeIcon.classList.remove("fa-moon");
+        themeIcon.classList.add("fa-sun");
+        themeLabel.textContent = "Light";
+      } else {
+        themeIcon.classList.remove("fa-sun");
+        themeIcon.classList.add("fa-moon");
+        themeLabel.textContent = "Dark";
+      }
+
+      themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("light-theme");
+
+        if (document.body.classList.contains("light-theme")) {
+          themeIcon.classList.remove("fa-moon");
+          themeIcon.classList.add("fa-sun");
+          themeLabel.textContent = "Light";
+          localStorage.setItem("theme", "light");
+        } else {
+          themeIcon.classList.remove("fa-sun");
+          themeIcon.classList.add("fa-moon");
+          themeLabel.textContent = "Dark";
+          localStorage.setItem("theme", "dark");
+        }
+      });
+    </script>
   </body>
 </html>

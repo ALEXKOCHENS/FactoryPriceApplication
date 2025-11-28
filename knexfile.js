@@ -1,31 +1,31 @@
-require('dotenv').config();
+require("dotenv").config();
 
 module.exports = {
   development: {
-    client: 'postgresql',
+    client: "postgresql",
     connection: {
       connectionString: process.env.DATABASE_URL,
-      ssl: { rejectUnauthorized: false }
+      ssl: { rejectUnauthorized: false },
     },
     migrations: {
-      directory: './db/migrations'
+      directory: "./db/migrations",
     },
     seeds: {
-      directory: './db/seeders'
-    }
+      directory: "./db/seeds",
+    },
   },
 
   production: {
-    client: 'postgresql',
+    client: "postgresql",
     connection: {
       connectionString: process.env.DATABASE_URL,
-      ssl: { rejectUnauthorized: false }
+      ssl: { rejectUnauthorized: false },
     },
     migrations: {
-      directory: './db/migrations'
+      directory: "./db/migrations",
     },
     seeds: {
-      directory: './db/seeders'
-    }
-  }
+      directory: "./db/seeds",
+    },
+  },
 };

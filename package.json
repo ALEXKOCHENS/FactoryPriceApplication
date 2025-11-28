@@ -9,7 +9,16 @@
     "install-backend": "cd backend && npm install",
     "build": "npm run install-backend"
   },
-  "keywords": ["ecommerce", "authentication", "enterprise"],
+  "keywords": [
+    "ecommerce",
+    "authentication",
+    "enterprise"
+  ],
   "author": "FactoryPrice Team",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "knex": "^3.1.0",
+    "pg": "^8.16.3"
+  }
 }

@@ -1606,56 +1606,6 @@
       </div>
     </footer>
 
-    <script>
-      // Theme Management
-      const themeToggle = document.getElementById("themeToggle");
-      const themeIcon = document.getElementById("themeIcon");
-
-      // Check for saved theme or prefer-color-scheme
-      const prefersDarkScheme = window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      );
-      const currentTheme =
-        localStorage.getItem("theme") ||
-        (prefersDarkScheme.matches ? "dark" : "light");
-
-      // Apply the current theme
-      if (currentTheme === "dark") {
-        document.body.classList.add("dark-theme");
-        themeIcon.className = "fas fa-sun";
-      }
-
-      // Theme toggle functionality
-      themeToggle.addEventListener("click", function () {
-        if (document.body.classList.contains("dark-theme")) {
-          document.body.classList.remove("dark-theme");
-          localStorage.setItem("theme", "light");
-          themeIcon.className = "fas fa-moon";
-        } else {
-          document.body.classList.add("dark-theme");
-          localStorage.setItem("theme", "dark");
-          themeIcon.className = "fas fa-sun";
-        }
-      });
-
-      // Mobile menu toggle
-      const mobileMenuToggle = document.getElementById("mobileMenuToggle");
-      const sidebar = document.getElementById("sidebar");
-
-      mobileMenuToggle.addEventListener("click", function () {
-        sidebar.classList.toggle("active");
-      });
-
-      // Close sidebar when clicking outside on mobile
-      document.addEventListener("click", function (event) {
-        if (
-          window.innerWidth <= 992 &&
-          !sidebar.contains(event.target) &&
-          !mobileMenuToggle.contains(event.target)
-        ) {
-          sidebar.classList.remove("active");
-        }
-      });
 
       // Product Management - UPDATED WITH VALIDATION AND WARRANTY
       const addProductForm = document.getElementById("addProductForm");
