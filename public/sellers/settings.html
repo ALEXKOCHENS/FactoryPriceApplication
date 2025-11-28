@@ -22,6 +22,7 @@
         --border: #2a2a2a;
         --shadow: rgba(0, 0, 0, 0.4);
         --danger: #f44336;
+        --header-text: #ffffff;
       }
 
       .light-theme {
@@ -30,13 +31,14 @@
         --primary-lighter: #3d8579;
         --accent: #ffd700;
         --accent-dark: #b8941f;
-        --text: #333333;
+        --text: #000000;
         --text-light: #666666;
         --bg: #f9f9f9;
         --card-bg: #ffffff;
         --border: #dddddd;
         --shadow: rgba(0, 0, 0, 0.1);
         --danger: #f44336;
+        --header-text: #333333;
       }
 
       * {
@@ -52,7 +54,7 @@
         line-height: 1.6;
         min-height: 100vh;
         background-color: var(--bg);
-        padding-top: 120px; /* Space for fixed header */
+        padding-top: 120px;
       }
 
       /* Fixed Header Styles */
@@ -72,59 +74,122 @@
         max-width: 1200px;
         margin: 0 auto;
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
         align-items: center;
         padding: 0 20px;
       }
 
-      .nav-container {
+      /* Desktop Navigation */
+      .desktop-nav {
         display: flex;
-        align-items: center;
-        gap: 60px;
+        gap: 40px;
       }
 
-      .nav-links {
-        display: flex;
-        gap: 60px;
+      .desktop-nav a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 16px;
+        border-radius: 5px;
+        transition: all 0.3s;
       }
 
-      .nav-item {
+      .desktop-nav a:hover {
+        color: var(--accent);
+        background-color: var(--primary-light);
+      }
+
+      .desktop-nav a.active {
+        color: var(--accent);
+        background-color: var(--primary-light);
+      }
+
+      /* Mobile Navigation */
+      .mobile-nav-toggle {
+        display: none;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 24px;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+      }
+
+      .mobile-nav-toggle:hover {
+        background-color: var(--primary-light);
+      }
+
+      .mobile-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 20px;
+        background-color: var(--primary);
+        box-shadow: 0 5px 15px var(--shadow);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        z-index: 999;
+        width: 250px;
+      }
+
+      .mobile-nav.active {
+        display: block;
+      }
+
+      .mobile-nav-links {
         display: flex;
         flex-direction: column;
+        padding: 10px 0;
+      }
+
+      .mobile-nav-link {
+        display: flex;
         align-items: center;
-        text-decoration: none;
+        gap: 15px;
+        padding: 15px 20px;
         color: var(--text);
-        transition: color 0.3s;
+        text-decoration: none;
+        transition: background-color 0.3s;
       }
 
-      .nav-item:hover {
+      .mobile-nav-link:hover {
+        background-color: var(--primary-light);
         color: var(--accent);
       }
 
-      .nav-item.active {
+      .mobile-nav-link.active {
+        background-color: var(--primary-light);
         color: var(--accent);
       }
 
-      .nav-icon {
-        font-size: 24px;
-        margin-bottom: 8px;
+      .mobile-nav-icon {
+        font-size: 20px;
+        width: 24px;
+        text-align: center;
       }
 
-      .nav-label {
-        font-size: 14px;
-        font-weight: 500;
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
       }
 
       .theme-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
+        background: none;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 24px;
+        padding: 8px;
+        border-radius: 50%;
+        transition: background-color 0.3s, color 0.3s;
       }
 
-      .theme-toggle .theme-label {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--text);
+      .theme-toggle:hover {
+        background-color: var(--primary-light);
+        color: var(--accent);
       }
 
       .container {
@@ -139,7 +204,7 @@
           var(--primary) 0%,
           var(--primary-light) 100%
         );
-        color: var(--text);
+        color: var(--header-text); /* Fixed: Now uses CSS variable */
         padding: 40px 20px;
         text-align: center;
         border-radius: 16px;
@@ -164,7 +229,7 @@
         font-size: 36px;
         margin-bottom: 10px;
         position: relative;
-        color: inherit;
+        color: var(--header-text); /* Fixed: Now uses CSS variable */
       }
 
       .settings-header p {
@@ -173,7 +238,7 @@
         margin: 0 auto;
         position: relative;
         opacity: 0.9;
-        color: inherit;
+        color: var(--header-text); /* Fixed: Now uses CSS variable */
       }
 
       .settings-card {
@@ -183,6 +248,7 @@
         box-shadow: 0 5px 15px var(--shadow);
         border: 1px solid var(--border);
         margin-bottom: 25px;
+        color: var(--text);
       }
 
       .section-title {
@@ -215,6 +281,7 @@
 
       .profile-info h2 {
         margin-bottom: 5px;
+        color: var(--text);
       }
 
       .profile-info p {
@@ -297,6 +364,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        color: var(--text);
       }
 
       .settings-info {
@@ -305,6 +373,7 @@
 
       .settings-info h3 {
         margin-bottom: 5px;
+        color: var(--text);
       }
 
       .settings-info p {
@@ -317,6 +386,7 @@
         border-radius: 8px;
         padding: 20px;
         margin-top: 30px;
+        color: var(--text);
       }
 
       .danger-zone h3 {
@@ -351,6 +421,7 @@
         max-width: 500px;
         border: 1px solid var(--border);
         box-shadow: 0 10px 30px var(--shadow);
+        color: var(--text);
       }
 
       .modal-title {
@@ -376,16 +447,17 @@
           padding-top: 100px;
         }
 
-        .nav-container {
-          gap: 30px;
+        .desktop-nav {
+          display: none;
         }
 
-        .nav-links {
-          gap: 30px;
+        .mobile-nav-toggle {
+          display: block;
+          order: 2;
         }
 
-        .nav-label {
-          font-size: 12px;
+        .header-actions {
+          order: 1;
         }
 
         .profile-header {
@@ -412,62 +484,54 @@
         }
       }
 
-      @media (max-width: 480px) {
-        .nav-links {
-          gap: 20px;
-        }
-
-        .nav-icon {
-          font-size: 20px;
-        }
-
-        .nav-label {
-          font-size: 11px;
-        }
-
-        .theme-toggle {
-          font-size: 20px;
+      @media (min-width: 769px) {
+        .mobile-nav {
+          display: none !important;
         }
       }
     </style>
-  <script src="../assets/js/theme-switcher.js" defer></script>
   </head>
   <body>
     <!-- Fixed Header -->
     <header class="fixed-header">
       <div class="header-content">
-        <div class="nav-container">
-          <nav class="nav-links">
-            <a href="sellers dashboard.html" class="nav-item">
-              <i class="fas fa-tachometer-alt nav-icon"></i>
-              <span class="nav-label">Dashboard</span>
-            </a>
-            <a href="../index.html" class="nav-item">
-              <i class="fas fa-home nav-icon"></i>
-              <span class="nav-label">Home</span>
-            </a>
-            <a href="../products.html" class="nav-item active">
-              <i class="fas fa-box nav-icon"></i>
-              <span class="nav-label">Products</span>
-            </a>
-          </nav>
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav">
+          <a href="sellers-dashboard.html">Dashboard</a>
+          <a href="../index.html">Home</a>
+          <a href="../products.html" class="active">Products</a>
+        </nav>
 
-          <div
-            class="theme-toggle theme-switch-ready"
-            id="themeToggle"
-            data-theme-class="light-theme"
-            role="switch"
-            tabindex="0"
-            aria-checked="false"
-          >
-            <label class="theme-switch">
-              <input type="checkbox" aria-label="Toggle theme" />
-              <span class="slider"></span>
-            </label>
-            <span class="theme-label">Theme</span>
-          </div>
+        <!-- Mobile Navigation Toggle -->
+        <button class="mobile-nav-toggle" id="mobileNavToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Header Actions (Theme Toggle) -->
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon"></i>
+          </button>
         </div>
       </div>
+
+      <!-- Mobile Navigation Menu -->
+      <nav class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-links">
+          <a href="sellers dashboard.html" class="mobile-nav-link">
+            <i class="fas fa-tachometer-alt mobile-nav-icon"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="../index.html" class="mobile-nav-link">
+            <i class="fas fa-home mobile-nav-icon"></i>
+            <span>Home</span>
+          </a>
+          <a href="../products.html" class="mobile-nav-link active">
+            <i class="fas fa-box mobile-nav-icon"></i>
+            <span>Products</span>
+          </a>
+        </div>
+      </nav>
     </header>
 
     <div class="container">
@@ -659,10 +723,7 @@
     <script>
       // Theme toggle functionality
       const themeToggle = document.getElementById("themeToggle");
-      const themeLabel = themeToggle.querySelector(".theme-label");
-      const themeSwitchInput = themeToggle.querySelector(
-        '.theme-switch input[type="checkbox"]'
-      );
+      const themeIcon = themeToggle.querySelector("i");
 
       // Check for saved theme preference or default to dark
       const currentTheme = localStorage.getItem("theme") || "dark";
@@ -678,14 +739,26 @@
 
       function updateThemeToggle() {
         const isLightTheme = document.body.classList.contains("light-theme");
-        themeToggle.setAttribute("aria-checked", isLightTheme ? "true" : "false");
-        if (themeSwitchInput) {
-          themeSwitchInput.checked = isLightTheme;
-        }
-        if (themeLabel) {
-          themeLabel.textContent = isLightTheme ? "Light" : "Dark";
-        }
+        themeIcon.className = isLightTheme ? "fas fa-sun" : "fas fa-moon";
       }
+
+      // Mobile navigation toggle
+      const mobileNavToggle = document.getElementById("mobileNavToggle");
+      const mobileNav = document.getElementById("mobileNav");
+
+      mobileNavToggle.addEventListener("click", () => {
+        mobileNav.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener("click", (e) => {
+        if (
+          !mobileNav.contains(e.target) &&
+          !mobileNavToggle.contains(e.target)
+        ) {
+          mobileNav.classList.remove("active");
+        }
+      });
 
       // Form submissions
       const profileForm = document.getElementById("profileForm");

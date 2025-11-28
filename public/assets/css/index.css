@@ -2562,22 +2562,29 @@ footer {
 }
 
 @media (max-width: 768px) {
+  .header {
+    padding: 8px 0;
+  }
+
   .header-container {
+    display: flex;
     flex-wrap: wrap;
-    padding: 0.5rem 0.8rem;
+    align-items: center;
+    padding: 5px 0;
+    gap: 10px;
   }
 
   .logo {
-    order: 1;
+    flex: 0 1 auto;
   }
 
   .header-icons {
-    order: 2;
-    margin-left: auto;
-  }
-
-  .hamburger {
-    order: 3;
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding-right: 10px;
+    flex-wrap: nowrap;
+    flex: 0 0 auto;
   }
 
   /* Hide the mobile search toggle button */
@@ -2587,15 +2594,47 @@ footer {
 
   /* Show search container below header elements */
   .search-container {
-    display: flex;
-    order: 4;
-    width: 100%;
-    margin-top: 0.5rem;
+    order: 3;
+    flex: 0 0 100%;
     max-width: 100%;
+    margin: 15px 0 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 5px;
   }
 
-  .icon-label {
-    display: none;
+  .icon-with-text {
+    font-size: 22px;
+    padding: 5px;
+    position: relative;
+  }
+
+  .cart-count,
+  .wishlist-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--accent-color);
+    color: #121212;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    border: 2px solid var(--secondary-bg);
+  }
+
+  .search-input {
+    width: 100%;
+    margin: 0;
+  }
+
+  .theme-toggle {
+    gap: 6px;
+    padding: 6px 10px;
   }
 
   .theme-label {

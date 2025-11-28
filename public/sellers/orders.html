@@ -1042,6 +1042,17 @@
         .search-bar {
           width: 300px;
         }
+
+        .sidebar-header img,
+        .sidebar-header h2 {
+          display: none !important;
+        }
+
+        .sidebar-header {
+          padding: 0 20px 20px;
+          justify-content: center;
+          height: 60px;
+        }
       }
 
       @media (max-width: 768px) {
@@ -1549,16 +1560,15 @@
         }
       }
     </style>
-  <script src="../assets/js/theme-switcher.js" defer></script>
   </head>
   <body>
     <!-- Header - Always Visible on All Screens -->
     <header class="main-header">
       <div class="header-content">
         <nav class="header-nav">
-          <a href="index.html">Home</a>
-          <a href="deals.html">Deals</a>
-          <a href="products.html">Products</a>
+          <a href="../index.html">Home</a>
+          <a href="../offer-promotion.html">Deals</a>
+          <a href="../products.html">Products</a>
         </nav>
         <div class="header-actions">
           <!-- Search Bar -->
@@ -1573,12 +1583,8 @@
           </div>
 
           <!-- Theme Toggle Icon - No Button -->
-          <div class="theme-toggle theme-switch-ready" id="themeToggle" data-theme-class="dark-theme" role="switch" tabindex="0" aria-checked="false">
-            <i class="theme-toggle__icon" aria-hidden="true"></i>
-            <label class="theme-switch">
-              <input type="checkbox" aria-label="Toggle theme" />
-              <span class="slider"></span>
-            </label>
+          <div class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon" id="themeIcon"></i>
           </div>
 
           <!-- User Account -->
@@ -1625,7 +1631,7 @@
       </div>
       <ul class="sidebar-menu">
         <li>
-          <a href="/sellers dashboard.html"
+          <a href="sellers dashboard.html"
             ><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a
           >
         </li>
@@ -1662,7 +1668,7 @@
           >
         </li>
         <li>
-          <a href="/sellersupport.html"
+          <a href="sellersupport.html"
             ><i class="fas fa-question-circle"></i> <span>Support</span></a
           >
         </li>

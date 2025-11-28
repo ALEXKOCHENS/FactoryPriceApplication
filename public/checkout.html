@@ -3,6 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Secure checkout for FactoryPrice - Your trusted source for factory-direct prices"
+    />
+    <meta
+      name="keywords"
+      content="FactoryPrice, checkout, shopping, Uganda, Kampala, mobile money, credit card"
+    />
+    <meta name="author" content="FactoryPrice" />
     <title>Checkout - FactoryPrice</title>
     <link
       rel="stylesheet"
@@ -12,6 +21,7 @@
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
     />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
       :root {
         --primary-bg: #121212;
@@ -172,6 +182,50 @@
       .theme-label {
         font-size: 0.8rem;
         margin-top: 0.3rem;
+      }
+
+      /* Mobile Footer */
+      .mobile-footer {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--secondary-bg);
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        padding: 0.8rem 0;
+      }
+
+      .mobile-footer-nav {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+
+      .mobile-footer-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text-primary);
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .mobile-footer-item.active {
+        color: var(--accent-color);
+      }
+
+      .mobile-footer-item i {
+        font-size: 1.3rem;
+        margin-bottom: 0.2rem;
+      }
+
+      .mobile-footer-label {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--accent-color);
       }
 
       .overlay.active {
@@ -679,19 +733,9 @@
         width: 80%;
       }
 
-      /* Map and Location Styles */
+      /* Map and Location Styles - HIDDEN */
       .map-container {
-        height: 300px;
-        margin-top: 1rem;
-        border-radius: var(--border-radius);
-        overflow: hidden;
-        border: 2px solid var(--text-secondary);
-        background-color: var(--card-bg);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--text-secondary);
-        font-weight: 500;
+        display: none; /* Hide the map from customer view */
       }
 
       .location-info {
@@ -824,6 +868,7 @@
         gap: 1rem;
         justify-content: center;
         margin-top: 2rem;
+        flex-wrap: wrap;
       }
 
       .action-btn {
@@ -853,7 +898,23 @@
         border: 2px solid var(--text-secondary);
       }
 
-      .action-btn:hover {
+      .pdf-btn {
+        background: linear-gradient(to right, #e74c3c, #c0392b);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius);
+        padding: 1rem 2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1rem;
+      }
+
+      .action-btn:hover,
+      .pdf-btn:hover {
         transform: translateY(-2px);
         box-shadow: var(--shadow-hover);
       }
@@ -982,7 +1043,8 @@
 
       @media (max-width: 576px) {
         .logo span {
-          display: none;
+          display: block;
+          font-size: 15px;
         }
 
         .logo i {
@@ -1012,6 +1074,16 @@
 
         .location-notice p {
           font-size: 0.9rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .mobile-footer {
+          display: block;
+        }
+
+        body {
+          padding-bottom: 70px;
         }
       }
 
@@ -1091,6 +1163,12 @@
         color: var(--text-secondary);
       }
 
+      .shipping-cost {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-top: 0.3rem;
+      }
+
       .shipping-result {
         background: var(--secondary-bg);
         padding: 1.5rem;
@@ -1133,32 +1211,33 @@
         font-size: 0.85rem;
         color: var(--text-secondary);
       }
+
+      /* NEW: Hide shipping cost details until location is enabled */
+      .shipping-cost-details-hidden .shipping-cost {
+        display: none;
+      }
     </style>
-  <script src="assets/js/theme-switcher.js" defer></script>
   </head>
   <body>
     <!-- Header -->
     <header>
-      <a href="index.html" class="logo">
+      <div class="logo">
         <img src="assets/images/finallogo.png" alt="application logo" />
         <span>FactoryPrice</span>
-      </a>
+      </div>
 
       <nav class="nav-links">
         <a href="index.html">Home</a>
         <a href="products.html">Products</a>
+        <a href="categories.html">Categories</a>
         <a href="offer-promotion.html">Deals</a>
       </nav>
 
       <div class="nav-icons">
-        <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
-          <i class="theme-toggle__icon" aria-hidden="true"></i>
-          <label class="theme-switch">
-            <input type="checkbox" aria-label="Toggle theme" />
-            <span class="slider"></span>
-          </label>
+        <button class="theme-toggle" id="theme-toggle">
+          <i class="fas fa-adjust"></i>
           <span class="theme-label">Theme</span>
-        </div>
+        </button>
       </div>
     </header>
 
@@ -1251,53 +1330,33 @@
                 />
               </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="city">City</label>
-                  <input
-                    type="text"
-                    id="city"
-                    class="form-input"
-                    placeholder="New York"
-                  />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="state">State</label>
-                  <select id="state" class="form-select">
-                    <option value="">Select State</option>
-                    <option value="EN">Entebbe</option>
-                    <option value="MA">Masaka</option>
-                    <option value="NT">Ntinda</option>
-                    <option value="WA">Wakiso</option>
-                    <option value="KA">Kampala</option>
-                    <option value="BY">Byogerere</option>
-                    <option value="GA">Gayaza</option>
-                  </select>
-                </div>
+              <div class="form-group">
+                <label class="form-label" for="city">City</label>
+                <input
+                  type="text"
+                  id="city"
+                  class="form-input"
+                  placeholder="Kampala"
+                />
               </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="zipCode">ZIP Code</label>
-                  <input
-                    type="text"
-                    id="zipCode"
-                    class="form-input"
-                    placeholder="10001"
-                  />
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="country">Country</label>
-                  <select id="country" class="form-select">
-                    <option value="UG">Uganda</option>
-                    <option value="KE">Kenya</option>
-                    <option value="TZ">Tanzania</option>
-                    <option value="DRC">Congo</option>
-                  </select>
-                </div>
+              <div class="form-group">
+                <label class="form-label" for="country">Country</label>
+                <select id="country" class="form-select" disabled>
+                  <option value="UG" selected>Uganda</option>
+                </select>
+                <small
+                  style="
+                    color: var(--text-secondary);
+                    margin-top: 0.5rem;
+                    display: block;
+                  "
+                >
+                  We currently only deliver within Uganda
+                </small>
               </div>
 
-              <!-- Location Selection -->
+              <!-- Location Selection - HIDDEN MAP -->
               <div class="form-group">
                 <label class="form-label">Your Location</label>
                 <div class="map-container" id="map">
@@ -1311,16 +1370,20 @@
                     >
                   </p>
                   <p>
-                    Distance from our warehouse:
-                    <span id="distance" class="location-distance"
-                      >Enable location to calculate</span
+                    Area:
+                    <span id="location-area" class="location-distance"
+                      >Enable location to see area</span
                     >
                   </p>
+                  <p>Shipping cost calculated based on your location</p>
                 </div>
               </div>
 
               <!-- Shipping Calculator -->
-              <div class="shipping-calculator">
+              <div
+                class="shipping-calculator shipping-cost-details-hidden"
+                id="shipping-calculator"
+              >
                 <h3>Shipping Options</h3>
                 <div class="shipping-options">
                   <div class="shipping-option active" data-method="standard">
@@ -1328,21 +1391,16 @@
                       <i class="fas fa-truck"></i>
                     </div>
                     <div class="shipping-name">Standard</div>
-                    <div class="shipping-days">3-5 business days</div>
+                    <div class="shipping-days">1-2 business days</div>
+                    <!-- REMOVED: Shipping cost details from UI -->
                   </div>
                   <div class="shipping-option" data-method="express">
                     <div class="shipping-icon">
                       <i class="fas fa-shipping-fast"></i>
                     </div>
                     <div class="shipping-name">Express</div>
-                    <div class="shipping-days">1-2 business days</div>
-                  </div>
-                  <div class="shipping-option" data-method="overnight">
-                    <div class="shipping-icon">
-                      <i class="fas fa-rocket"></i>
-                    </div>
-                    <div class="shipping-name">Overnight</div>
-                    <div class="shipping-days">Next business day</div>
+                    <div class="shipping-days">1 business day</div>
+                    <!-- REMOVED: Shipping cost details from UI -->
                   </div>
                 </div>
 
@@ -1350,16 +1408,12 @@
                   <h4>Shipping Calculation</h4>
                   <div class="shipping-details">
                     <div class="shipping-detail">
-                      <div class="value" id="distance-value">0 km</div>
-                      <div class="label">Distance</div>
+                      <div class="value" id="delivery-estimate">1-2 days</div>
+                      <div class="label">Delivery Estimate</div>
                     </div>
                     <div class="shipping-detail">
                       <div class="value" id="shipping-cost">UGX 0</div>
                       <div class="label">Shipping Cost</div>
-                    </div>
-                    <div class="shipping-detail">
-                      <div class="value" id="delivery-estimate">3-5 days</div>
-                      <div class="label">Delivery Estimate</div>
                     </div>
                   </div>
                 </div>
@@ -1609,10 +1663,6 @@
                 >Enable location</span
               >
             </div>
-            <div class="summary-line">
-              <span>Tax</span>
-              <span class="price-hidden" id="tax">UGX 112,000</span>
-            </div>
 
             <div class="summary-total">
               <span>Total</span>
@@ -1654,15 +1704,20 @@
       const distanceValue = document.getElementById("distance-value");
       const deliveryEstimate = document.getElementById("delivery-estimate");
       const locationInfo = document.getElementById("location-info");
+      const shippingCalculator = document.getElementById("shipping-calculator");
 
       // Product data for calculations
       const products = {
-        1: { price: 480000, quantity: 1 },
-        2: { price: 920000, quantity: 1 },
+        1: {
+          price: 480000,
+          quantity: 1,
+          name: "Wireless Bluetooth Headphones",
+        },
+        2: { price: 920000, quantity: 1, name: "Smart Watch Series 5" },
       };
 
-      // Factory location (Kampala, Uganda)
-      const factoryLocation = [0.3476, 32.5825]; // Kampala coordinates
+      // Factory location (Kampala City Center, Uganda) - UPDATED COORDINATES
+      const factoryLocation = [0.3136, 32.5811]; // Kampala City Center coordinates
 
       // Variables to store user location and distance
       let userLocation = null;
@@ -1670,17 +1725,24 @@
       let leafletMap = null;
       let selectedShippingMethod = "standard";
 
+      // Store ALL order data for PDF generation
+      let orderData = {
+        firstName: "",
+        lastName: "",
+        email: "",
+        address: "",
+        city: "",
+        paymentMethod: "",
+        subtotal: "",
+        shipping: "",
+        total: "",
+        orderNumber: "",
+        deliveryDate: "",
+      };
+
       // Theme Toggle
       themeToggle.addEventListener("click", () => {
         document.body.classList.toggle("light-theme");
-        const icon = themeToggle.querySelector("i");
-        if (document.body.classList.contains("light-theme")) {
-          icon.classList.remove("fa-moon");
-          icon.classList.add("fa-sun");
-        } else {
-          icon.classList.remove("fa-sun");
-          icon.classList.add("fa-moon");
-        }
       });
 
       overlay.addEventListener("click", () => {
@@ -1726,23 +1788,47 @@
         });
       });
 
-      // Location Services
-      enableLocationBtn.addEventListener("click", () => {
+      // NEW: Function to show shipping cost details
+      function showShippingCostDetails() {
+        shippingCalculator.classList.remove("shipping-cost-details-hidden");
+      }
+
+      // NEW: Function to hide shipping cost details
+      function hideShippingCostDetails() {
+        shippingCalculator.classList.add("shipping-cost-details-hidden");
+      }
+
+      // Location Services - UPDATED: Auto-detect location on page load
+      function detectLocation() {
         enableLocationBtn.innerHTML =
           '<div class="spinner"></div> Detecting...';
 
         if (navigator.geolocation) {
           navigator.geolocation.getCurrentPosition(
             (position) => {
+              const accuracy = position.coords.accuracy; // Get accuracy in meters
               userLocation = [
                 position.coords.latitude,
                 position.coords.longitude,
               ];
+
+              console.log("Location accuracy:", accuracy, "meters");
+
               calculateDistance();
               getLocationDetails(userLocation);
               enableLocationBtn.innerHTML =
                 '<i class="fas fa-check"></i> Location Enabled';
               enableLocationBtn.disabled = true;
+
+              // Show accuracy info
+              if (accuracy > 100) {
+                selectedLocation.textContent += ` (Approximate location, accuracy: ${Math.round(
+                  accuracy
+                )}m)`;
+              }
+
+              // NEW: Show shipping cost details after location is enabled
+              showShippingCostDetails();
 
               // Hide location notice after a delay
               setTimeout(() => {
@@ -1751,17 +1837,35 @@
             },
             (error) => {
               console.error("Error getting location:", error);
+              let errorMessage = "Failed to get location";
+
+              switch (error.code) {
+                case error.PERMISSION_DENIED:
+                  errorMessage = "Location access denied by user";
+                  break;
+                case error.POSITION_UNAVAILABLE:
+                  errorMessage = "Location information unavailable";
+                  break;
+                case error.TIMEOUT:
+                  errorMessage = "Location request timed out";
+                  break;
+              }
+
               enableLocationBtn.innerHTML =
                 '<i class="fas fa-exclamation-triangle"></i> Failed';
+
+              // Show error details
+              selectedLocation.textContent = errorMessage;
+
               setTimeout(() => {
                 enableLocationBtn.innerHTML =
                   '<i class="fas fa-location-arrow"></i> Enable Location';
-              }, 2000);
+              }, 3000);
             },
             {
               enableHighAccuracy: true,
-              timeout: 10000,
-              maximumAge: 60000,
+              timeout: 15000, // Increased timeout
+              maximumAge: 300000, // 5 minutes
             }
           );
         } else {
@@ -1769,30 +1873,70 @@
           enableLocationBtn.innerHTML =
             '<i class="fas fa-location-arrow"></i> Enable Location';
         }
-      });
+      }
+
+      // Manual location enable button
+      enableLocationBtn.addEventListener("click", detectLocation);
 
       // Get detailed location information
       function getLocationDetails(coords) {
+        console.log("Getting details for coordinates:", coords);
+
         // Use OpenStreetMap Nominatim API for reverse geocoding
         fetch(
-          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords[0]}&lon=${coords[1]}`
+          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${coords[0]}&lon=${coords[1]}&zoom=18&addressdetails=1`
         )
           .then((response) => response.json())
           .then((data) => {
-            const locationName = data.display_name || "Location detected";
+            console.log("Geocoding response:", data);
+
+            let locationName = "Location detected";
+            let area = "";
+
+            // Extract more specific location details
+            if (data.address) {
+              const address = data.address;
+              if (address.road && address.suburb) {
+                locationName = `${address.road}, ${address.suburb}`;
+                area = address.suburb;
+              } else if (address.suburb) {
+                locationName = address.suburb;
+                area = address.suburb;
+              } else if (address.neighbourhood) {
+                locationName = address.neighbourhood;
+                area = address.neighbourhood;
+              } else if (address.city) {
+                locationName = address.city;
+                area = address.city;
+              } else if (address.town) {
+                locationName = address.town;
+                area = address.town;
+              }
+
+              // Add district information if available
+              if (address.city_district) {
+                area += `, ${address.city_district}`;
+              }
+            }
+
             selectedLocation.textContent = locationName;
+
+            // Show area information
+            if (area) {
+              document.getElementById("location-area").textContent = area;
+            }
+
             locationInfo.classList.add("active");
 
-            // Initialize map
-            initMap();
+            // Initialize map with better accuracy (hidden from user)
+            initMap(coords);
           })
           .catch((error) => {
             console.error("Error getting location details:", error);
-            selectedLocation.textContent = "Location detected";
+            selectedLocation.textContent =
+              "Location detected (details unavailable)";
             locationInfo.classList.add("active");
-
-            // Initialize map
-            initMap();
+            initMap(coords);
           });
       }
 
@@ -1801,57 +1945,102 @@
         if (!userLocation) return;
 
         // Calculate distance using Haversine formula
-        const R = 6371; // Earth's radius in kilometers
-        const dLat = ((factoryLocation[0] - userLocation[0]) * Math.PI) / 180;
-        const dLon = ((factoryLocation[1] - userLocation[1]) * Math.PI) / 180;
-        const a =
-          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-          Math.cos((userLocation[0] * Math.PI) / 180) *
-            Math.cos((factoryLocation[0] * Math.PI) / 180) *
-            Math.sin(dLon / 2) *
-            Math.sin(dLon / 2);
-        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        calculatedDistance = R * c;
+        function haversineDistance(coords1, coords2) {
+          const R = 6371; // Earth's radius in kilometers
+          const dLat = ((coords2[0] - coords1[0]) * Math.PI) / 180;
+          const dLon = ((coords2[1] - coords1[1]) * Math.PI) / 180;
 
-        distance.textContent = `${calculatedDistance.toFixed(1)} km`;
+          const a =
+            Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos((coords1[0] * Math.PI) / 180) *
+              Math.cos((coords2[0] * Math.PI) / 180) *
+              Math.sin(dLon / 2) *
+              Math.sin(dLon / 2);
+
+          const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+          return R * c;
+        }
+
+        calculatedDistance = haversineDistance(userLocation, factoryLocation);
+
+        console.log("User Location:", userLocation);
+        console.log("Factory Location:", factoryLocation);
+        console.log("Calculated Distance:", calculatedDistance, "km");
 
         // Calculate shipping cost
         calculateShipping();
       }
 
-      // Initialize the map
-      function initMap() {
-        if (!userLocation) return;
+      // Initialize the map (hidden from user)
+      function initMap(coords) {
+        if (!coords) return;
 
-        map.innerHTML = ""; // Clear the map container
-        map.classList.add("active");
+        // Create hidden map container for calculations
+        const hiddenMapContainer = document.createElement("div");
+        hiddenMapContainer.style.display = "none";
+        document.body.appendChild(hiddenMapContainer);
 
-        // Create map centered between user location and factory
-        const centerLat = (userLocation[0] + factoryLocation[0]) / 2;
-        const centerLon = (userLocation[1] + factoryLocation[1]) / 2;
+        // Use the provided coordinates (more accurate)
+        const userCoords = coords;
 
-        leafletMap = L.map("map").setView([centerLat, centerLon], 10);
+        // Create map centered on user location with appropriate zoom
+        leafletMap = L.map(hiddenMapContainer).setView(userCoords, 13); // Increased zoom level
 
         // Add OpenStreetMap tiles
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          maxZoom: 18,
         }).addTo(leafletMap);
 
-        // Add markers
-        L.marker(userLocation)
+        // Add accurate markers with popups
+        const userMarker = L.marker(userCoords)
           .addTo(leafletMap)
-          .bindPopup("Your Location")
+          .bindPopup(
+            `
+            <div style="text-align: center;">
+              <strong>Your Location</strong><br>
+              <small>Lat: ${userCoords[0].toFixed(6)}</small><br>
+              <small>Lng: ${userCoords[1].toFixed(6)}</small>
+            </div>
+          `
+          )
           .openPopup();
 
-        L.marker(factoryLocation)
-          .addTo(leafletMap)
-          .bindPopup("FactoryPrice Warehouse");
+        const factoryMarker = L.marker(factoryLocation).addTo(leafletMap)
+          .bindPopup(`
+            <div style="text-align: center;">
+              <strong>FactoryPrice Warehouse</strong><br>
+              <small>Kampala, Uganda</small><br>
+              <small>Lat: ${factoryLocation[0].toFixed(6)}</small><br>
+              <small>Lng: ${factoryLocation[1].toFixed(6)}</small>
+            </div>
+          `);
 
-        // Add line between points
-        L.polyline([userLocation, factoryLocation], { color: "red" }).addTo(
-          leafletMap
-        );
+        // Add line between points with distance
+        const line = L.polyline([userCoords, factoryLocation], {
+          color: "red",
+          weight: 3,
+          opacity: 0.7,
+          dashArray: "5, 10",
+        }).addTo(leafletMap);
+
+        // Add distance measurement to the line
+        line.bindPopup(`Distance: ${calculatedDistance.toFixed(1)} km`);
+
+        // Add a circle to show location accuracy
+        L.circle(userCoords, {
+          color: "blue",
+          fillColor: "#30f",
+          fillOpacity: 0.1,
+          radius: 100, // 100 meter radius to show accuracy
+        })
+          .addTo(leafletMap)
+          .bindPopup("Estimated location accuracy");
+
+        // Fit map to show both locations with padding
+        const bounds = L.latLngBounds([userCoords, factoryLocation]);
+        leafletMap.fitBounds(bounds, { padding: [20, 20] });
 
         // Remove price blur and location overlay
         document.querySelectorAll(".price-hidden").forEach((el) => {
@@ -1860,53 +2049,69 @@
         orderSummary.classList.remove("location-required-overlay");
       }
 
-      // Calculate shipping cost
+      // Calculate shipping cost - CORRECTED VERSION
       function calculateShipping() {
         if (!userLocation) return;
 
-        // Base cost per km (UGX 2000 per km)
-        const costPerKm = 2000;
-        let baseCost = calculatedDistance * costPerKm;
+        // Base cost (UGX 3000) for all deliveries - FIXED
+        const baseCost = 3000;
 
-        // Apply shipping method multiplier
-        let methodMultiplier = 1;
-        let deliveryDays = "3-5";
+        // Cost per km based on shipping method
+        let costPerKm = 1000; // Standard shipping: UGX 1,000 per km
+        let deliveryDays = "1-2";
 
-        switch (selectedShippingMethod) {
-          case "express":
-            methodMultiplier = 1.5;
-            deliveryDays = "1-2";
-            break;
-          case "overnight":
-            methodMultiplier = 2;
-            deliveryDays = "1";
-            break;
+        if (selectedShippingMethod === "express") {
+          costPerKm = 2000; // Express shipping: UGX 2,000 per km
+          deliveryDays = "1";
         }
 
-        // Calculate final cost
-        let finalCost = baseCost * methodMultiplier;
+        // Calculate distance cost (use actual distance, minimum 1 km)
+        let distanceToUse = Math.max(calculatedDistance, 1); // At least 1 km charge
+        let distanceCost = distanceToUse * costPerKm;
 
-        // Apply free shipping for orders over shs.150,000 with standard shipping
-        const subtotal = calculateSubtotal();
-        if (selectedShippingMethod === "standard" && subtotal >= 150000) {
-          finalCost = 0;
-        }
+        // Calculate final cost (base + distance) - FIXED: Always add base cost
+        let finalCost = baseCost + distanceCost;
 
-        // Ensure minimum shipping cost
-        if (finalCost < 5000 && finalCost > 0) {
-          finalCost = 5000;
-        }
+        console.log("Shipping Calculation:");
+        console.log("Base Cost: UGX", baseCost);
+        console.log("Distance:", calculatedDistance.toFixed(1), "km");
+        console.log("Cost per km: UGX", costPerKm);
+        console.log("Distance Cost: UGX", distanceCost.toLocaleString());
+        console.log("Final Shipping Cost: UGX", finalCost.toLocaleString());
 
         // Format and display results
         shippingCost.textContent = `UGX ${finalCost.toLocaleString()}`;
-        deliveryEstimate.textContent = `${deliveryDays} business days`;
-        distanceValue.textContent = `${calculatedDistance.toFixed(1)} km`;
+
+        // Calculate actual delivery date
+        const deliveryDate = calculateDeliveryDate(deliveryDays);
+        deliveryEstimate.textContent = deliveryDate;
 
         // Update order summary
         updateOrderSummary(finalCost);
 
         // Show results
         shippingResult.classList.add("active");
+      }
+
+      // Calculate delivery date based on shipping method - INCLUDES WEEKENDS
+      function calculateDeliveryDate(deliveryDays) {
+        const today = new Date();
+        let deliveryDate = new Date(today);
+
+        if (deliveryDays === "1") {
+          // Express shipping - next day (including weekends)
+          deliveryDate.setDate(today.getDate() + 1);
+        } else {
+          // Standard shipping - 1-2 days (including weekends)
+          deliveryDate.setDate(today.getDate() + 2);
+        }
+
+        return deliveryDate.toLocaleDateString("en-US", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
       }
 
       // Quantity buttons
@@ -1944,15 +2149,11 @@
         // Calculate subtotal
         const subtotal = calculateSubtotal();
 
-        // Calculate tax (8% of subtotal)
-        const tax = Math.round(subtotal * 0.08);
-
-        // Calculate total
-        const totalAmount = subtotal + tax + shippingCost;
+        // Calculate total (subtotal + shipping)
+        const totalAmount = subtotal + shippingCost;
 
         // Update summary display
         const subtotalElement = document.getElementById("subtotal");
-        const taxElement = document.getElementById("tax");
         const totalElement = document.getElementById("total");
         const shippingSummaryElement =
           document.getElementById("shipping-summary");
@@ -1962,10 +2163,6 @@
           !subtotalElement.classList.contains("price-hidden")
         ) {
           subtotalElement.textContent = `UGX ${subtotal.toLocaleString()}`;
-        }
-
-        if (taxElement && !taxElement.classList.contains("price-hidden")) {
-          taxElement.textContent = `UGX ${tax.toLocaleString()}`;
         }
 
         if (totalElement && !totalElement.classList.contains("price-hidden")) {
@@ -2045,6 +2242,33 @@
       function processOrder() {
         // Simulate order processing
         setTimeout(() => {
+          // Calculate delivery date for confirmation
+          const deliveryDays =
+            selectedShippingMethod === "express" ? "1" : "1-2";
+          const deliveryDate = calculateDeliveryDate(deliveryDays);
+
+          // Generate order number
+          const orderNumber = `#FP${Math.floor(
+            100000 + Math.random() * 900000
+          )}`;
+
+          // Store ALL order data before navigating
+          orderData = {
+            firstName: document.getElementById("firstName").value,
+            lastName: document.getElementById("lastName").value,
+            email: document.getElementById("email").value,
+            address: document.getElementById("address").value,
+            city: document.getElementById("city").value,
+            paymentMethod: document.querySelector(
+              ".payment-method.active .payment-name"
+            ).textContent,
+            subtotal: document.getElementById("subtotal").textContent,
+            shipping: document.getElementById("shipping-summary").textContent,
+            total: document.getElementById("total").textContent,
+            orderNumber: orderNumber,
+            deliveryDate: deliveryDate,
+          };
+
           // Show confirmation page
           document.getElementById("checkout-content").innerHTML = `
                     <div class="confirmation-page">
@@ -2057,37 +2281,23 @@
                         <div class="order-details">
                             <div class="detail-row">
                                 <span class="detail-label">Order Number:</span>
-                                <span class="order-number">#FP${Math.floor(
-                                  100000 + Math.random() * 900000
-                                )}</span>
+                                <span class="order-number">${orderData.orderNumber}</span>
                             </div>
                             <div class="detail-row">
                                 <span class="detail-label">Estimated Delivery Date:</span>
-                                <span>${new Date(
-                                  Date.now() + 5 * 24 * 60 * 60 * 1000
-                                ).toLocaleDateString()}</span>
+                                <span>${orderData.deliveryDate}</span>
                             </div>
                             <div class="detail-row">
                                 <span class="detail-label">Shipping Address:</span>
-                                <span>${
-                                  document.getElementById("address").value
-                                }, ${
-            document.getElementById("city").value
-          }</span>
+                                <span>${orderData.address}, ${orderData.city}</span>
                             </div>
                             <div class="detail-row">
                                 <span class="detail-label">Payment Method:</span>
-                                <span>${
-                                  document.querySelector(
-                                    ".payment-method.active .payment-name"
-                                  ).textContent
-                                }</span>
+                                <span>${orderData.paymentMethod}</span>
                             </div>
                             <div class="detail-row">
                                 <span class="detail-label">Total Amount:</span>
-                                <span class="order-number">${
-                                  document.getElementById("total").textContent
-                                }</span>
+                                <span class="order-number">${orderData.total}</span>
                             </div>
                         </div>
                         
@@ -2100,14 +2310,183 @@
                                 <i class="fas fa-shopping-bag"></i>
                                 Continue Shopping
                             </a>
+                            <button class="pdf-btn" id="download-pdf">
+                                <i class="fas fa-file-pdf"></i>
+                                Download Receipt
+                            </button>
                         </div>
                     </div>
                 `;
+
+          // Add event listener for PDF download
+          document
+            .getElementById("download-pdf")
+            .addEventListener("click", function () {
+              generatePDF();
+            });
         }, 2000);
       }
 
-      // Initialize the page
+      // Generate PDF receipt - PROFESSIONAL STYLING
+      function generatePDF() {
+        try {
+          // Check if jsPDF is available
+          if (typeof jspdf === "undefined") {
+            alert("PDF library not loaded. Please try again.");
+            return;
+          }
+
+          // Create a new PDF document
+          const doc = new jspdf.jsPDF();
+
+          // Add header with logo and company info
+          doc.setFillColor(255, 215, 0); // Gold color
+          doc.rect(0, 0, 210, 30, "F");
+
+          doc.setTextColor(0, 0, 0);
+          doc.setFontSize(20);
+          doc.setFont(undefined, "bold");
+          doc.text("FactoryPrice", 20, 20);
+
+          doc.setFontSize(10);
+          doc.setFont(undefined, "normal");
+          doc.text("Your trusted source for factory-direct prices", 20, 26);
+          doc.text("Kampala, Uganda", 170, 20, { align: "right" });
+          doc.text("support@factoryprice.com", 170, 26, { align: "right" });
+
+          // Add receipt title
+          doc.setFontSize(18);
+          doc.setTextColor(0, 0, 0);
+          doc.text("ORDER RECEIPT", 105, 50, { align: "center" });
+
+          // Add order details section
+          doc.setFontSize(12);
+          doc.setTextColor(100, 100, 100);
+          doc.text("Order Details", 20, 65);
+
+          // Add line separator
+          doc.setDrawColor(255, 215, 0);
+          doc.line(20, 67, 190, 67);
+
+          doc.setTextColor(0, 0, 0);
+          doc.text(`Order Number: ${orderData.orderNumber}`, 20, 75);
+          doc.text(`Order Date: ${new Date().toLocaleDateString()}`, 20, 82);
+          doc.text(`Estimated Delivery: ${orderData.deliveryDate}`, 20, 89);
+
+          // Add customer information
+          doc.setTextColor(100, 100, 100);
+          doc.text("Customer Information", 20, 105);
+          doc.setDrawColor(255, 215, 0);
+          doc.line(20, 107, 190, 107);
+
+          doc.setTextColor(0, 0, 0);
+          doc.text(
+            `Name: ${orderData.firstName} ${orderData.lastName}`,
+            20,
+            115
+          );
+          doc.text(`Email: ${orderData.email}`, 20, 122);
+          doc.text(`Address: ${orderData.address}, ${orderData.city}`, 20, 129);
+
+          // Add order items section
+          doc.setTextColor(100, 100, 100);
+          doc.text("Order Items", 20, 145);
+          doc.setDrawColor(255, 215, 0);
+          doc.line(20, 147, 190, 147);
+
+          // Table headers
+          doc.setFillColor(240, 240, 240);
+          doc.rect(20, 152, 170, 10, "F");
+          doc.setTextColor(0, 0, 0);
+          doc.setFont(undefined, "bold");
+          doc.text("Product", 25, 159);
+          doc.text("Quantity", 120, 159);
+          doc.text("Price", 160, 159);
+
+          // Add order items
+          let yPosition = 165;
+          doc.setFont(undefined, "normal");
+
+          Object.keys(products).forEach((id) => {
+            const product = products[id];
+            const totalPrice = product.price * product.quantity;
+
+            doc.text(product.name, 25, yPosition);
+            doc.text(product.quantity.toString(), 120, yPosition);
+            doc.text(`UGX ${totalPrice.toLocaleString()}`, 160, yPosition);
+            yPosition += 7;
+          });
+
+          // Add order summary
+          yPosition += 10;
+          doc.setTextColor(100, 100, 100);
+          doc.text("Order Summary", 20, yPosition);
+          doc.setDrawColor(255, 215, 0);
+          doc.line(20, yPosition + 2, 190, yPosition + 2);
+
+          yPosition += 10;
+          doc.setTextColor(0, 0, 0);
+          doc.text("Subtotal:", 120, yPosition);
+          doc.text(orderData.subtotal, 160, yPosition);
+
+          yPosition += 7;
+          doc.text("Shipping:", 120, yPosition);
+          doc.text(orderData.shipping, 160, yPosition);
+
+          yPosition += 10;
+          doc.setFont(undefined, "bold");
+          doc.text("Total:", 120, yPosition);
+          doc.text(orderData.total, 160, yPosition);
+
+          // Add payment method
+          yPosition += 15;
+          doc.setFont(undefined, "normal");
+          doc.text(`Payment Method: ${orderData.paymentMethod}`, 20, yPosition);
+
+          // Add footer
+          yPosition = 270;
+          doc.setFontSize(8);
+          doc.setTextColor(100, 100, 100);
+          doc.text(
+            "Thank you for shopping with FactoryPrice!",
+            105,
+            yPosition,
+            {
+              align: "center",
+            }
+          );
+          doc.text(
+            "For any inquiries, please contact us at support@factoryprice.com",
+            105,
+            yPosition + 5,
+            { align: "center" }
+          );
+          doc.text("FactoryPrice - Kampala, Uganda", 105, yPosition + 10, {
+            align: "center",
+          });
+
+          // Save the PDF
+          doc.save(`FactoryPrice_Receipt_${orderData.orderNumber}.pdf`);
+
+          console.log("PDF generated successfully");
+        } catch (error) {
+          console.error("PDF Generation Error:", error);
+          alert(
+            "Error generating PDF. Please try again. Error: " + error.message
+          );
+        }
+      }
+
+      // Initialize the page - UPDATED: Auto-detect location on page load
       document.addEventListener("DOMContentLoaded", function () {
+        // Set Uganda as default country (already set in HTML)
+
+        // NEW: Hide shipping cost details initially
+        hideShippingCostDetails();
+
+        // NEW: Auto-detect location immediately when page loads
+        detectLocation();
+
         // Check if location is already enabled (for returning users)
         if (localStorage.getItem("locationEnabled") === "true") {
           // In a real implementation, you would retrieve the stored location
@@ -2123,9 +2502,34 @@
             '<i class="fas fa-check"></i> Location Enabled';
           enableLocationBtn.disabled = true;
           locationInfo.classList.add("active");
+
+          // NEW: Show shipping cost details for returning users
+          showShippingCostDetails();
           initMap();
         }
       });
     </script>
+
+    <!-- Mobile Footer -->
+    <div class="mobile-footer">
+      <div class="mobile-footer-nav">
+        <a href="index.html" class="mobile-footer-item">
+          <i class="fas fa-home"></i>
+          <span class="mobile-footer-label">Home</span>
+        </a>
+        <a href="products.html" class="mobile-footer-item">
+          <i class="fas fa-box"></i>
+          <span class="mobile-footer-label">Products</span>
+        </a>
+        <a href="offer-promotion.html" class="mobile-footer-item">
+          <i class="fas fa-tag"></i>
+          <span class="mobile-footer-label">Deals</span>
+        </a>
+        <a href="useracc.html" class="mobile-footer-item">
+          <i class="far fa-user"></i>
+          <span class="mobile-footer-label">Account</span>
+        </a>
+      </div>
+    </div>
   </body>
 </html>

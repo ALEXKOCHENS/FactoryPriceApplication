@@ -955,12 +955,12 @@
 
         .main-content {
           margin-left: 0;
-          padding: 90px 20px 80px;
+          padding: 90px 20px 100px !important; /* Increased bottom padding for footer */
         }
 
         .main-header {
           left: 0;
-          padding: 0 15px 0 70px; /* Added left padding for hamburger menu */
+          padding-left: 80px;
         }
 
         .mobile-menu-toggle {
@@ -994,7 +994,18 @@
         }
 
         .search-bar {
-          max-width: 180px;
+          width: 300px;
+        }
+
+        .sidebar-header img,
+        .sidebar-header h2 {
+          display: none !important;
+        }
+
+        .sidebar-header {
+          padding: 0 20px 20px;
+          justify-content: center;
+          height: 60px;
         }
       }
 
@@ -1009,8 +1020,11 @@
         }
 
         .search-bar {
-          max-width: 150px;
-          min-width: 100px;
+          width: 250px;
+        }
+
+        .header-actions {
+          gap: 15px;
         }
 
         .user-details .user-role {
@@ -1026,17 +1040,22 @@
         }
 
         .main-header {
-          padding-left: 65px; /* Adjusted for smaller screens */
+          padding-left: 70px;
+        }
+
+        .main-content {
+          padding: 90px 15px 100px !important; /* Increased bottom padding */
         }
       }
 
       @media (max-width: 576px) {
         .main-content {
-          padding: 15px;
+          padding: 90px 15px 100px !important; /* Increased bottom padding */
         }
 
         .products-management {
-          padding: 20px;
+          padding: 20px 15px;
+          margin-bottom: 15px; /* Added margin bottom for extra spacing */
         }
 
         .stats-summary {
@@ -1044,8 +1063,7 @@
         }
 
         .search-bar {
-          max-width: 130px;
-          min-width: 90px;
+          width: 200px;
         }
 
         .user-details {
@@ -1075,26 +1093,21 @@
         }
 
         .header-actions {
-          gap: 8px;
+          gap: 15px;
         }
 
         .main-header {
-          padding-left: 60px; /* Adjusted for smaller screens */
+          padding: 0 15px 0 65px;
         }
       }
 
       @media (max-width: 480px) {
         .search-bar {
-          max-width: 110px;
-          min-width: 80px;
-        }
-
-        .search-bar input::placeholder {
-          font-size: 12px;
+          width: 180px;
         }
 
         .header-actions {
-          gap: 6px;
+          gap: 10px;
         }
 
         .header-content {
@@ -1112,14 +1125,22 @@
         }
 
         .main-header {
-          padding-left: 55px; /* Adjusted for smaller screens */
+          padding-left: 60px;
+        }
+
+        .main-content {
+          padding: 90px 10px 100px !important; /* Increased bottom padding */
+        }
+
+        .products-management {
+          padding: 15px 12px;
+          margin-bottom: 15px; /* Added margin bottom */
         }
       }
 
       @media (max-width: 380px) {
         .search-bar {
-          max-width: 100px;
-          min-width: 70px;
+          width: 150px;
         }
 
         .search-bar input {
@@ -1148,7 +1169,7 @@
         }
 
         .header-actions {
-          gap: 5px;
+          gap: 10px;
         }
 
         .theme-toggle i {
@@ -1156,24 +1177,37 @@
         }
 
         .main-header {
-          padding-left: 50px; /* Adjusted for very small screens */
+          padding-left: 55px;
         }
 
         .mobile-menu-toggle {
-          left: 10px; /* Move hamburger slightly to the left */
-          top: 12px; /* Adjust vertical position */
-          padding: 6px 10px; /* Slightly smaller padding */
+          left: 10px;
+          top: 12px;
+          padding: 6px 10px;
+        }
+
+        .main-content {
+          padding: 90px 8px 100px !important; /* Increased bottom padding */
+        }
+
+        .products-management {
+          padding: 12px 10px;
+          margin-bottom: 15px; /* Added margin bottom */
+        }
+
+        .main-footer {
+          padding: 10px 15px;
+          height: 60px;
         }
       }
 
       @media (max-width: 320px) {
         .search-bar {
-          max-width: 90px;
-          min-width: 60px;
+          width: 150px;
         }
 
         .header-actions {
-          gap: 4px;
+          gap: 10px;
         }
 
         .theme-toggle {
@@ -1195,13 +1229,31 @@
         }
 
         .main-header {
-          padding-left: 45px; /* Adjusted for smallest screens */
+          padding-left: 55px;
         }
 
         .mobile-menu-toggle {
-          left: 8px; /* Move hamburger even more to the left */
-          top: 10px; /* Adjust vertical position */
-          padding: 5px 8px; /* Even smaller padding */
+          left: 8px;
+          top: 10px;
+          padding: 5px 8px;
+        }
+
+        .main-content {
+          padding: 90px 5px 100px !important; /* Increased bottom padding */
+        }
+
+        .products-management {
+          padding: 10px 8px;
+          margin-bottom: 15px; /* Added margin bottom */
+        }
+
+        .main-footer {
+          padding: 8px 12px;
+          height: 58px;
+        }
+
+        .footer-nav span {
+          font-size: 11px; /* Slightly smaller text for very small screens */
         }
       }
 
@@ -1246,7 +1298,6 @@
         }
       }
     </style>
-  <script src="../assets/js/theme-switcher.js" defer></script>
   </head>
   <body>
     <!-- Header - Fixed positioning -->
@@ -1266,12 +1317,8 @@
           </div>
 
           <!-- Theme Toggle Icon -->
-          <div class="theme-toggle theme-switch-ready" id="themeToggle" data-theme-class="dark-theme" role="switch" tabindex="0" aria-checked="false">
-            <i class="theme-toggle__icon" aria-hidden="true"></i>
-            <label class="theme-switch">
-              <input type="checkbox" aria-label="Toggle theme" />
-              <span class="slider"></span>
-            </label>
+          <div class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon" id="themeIcon"></i>
           </div>
 
           <!-- User Account -->
@@ -1292,11 +1339,13 @@
     <footer class="main-footer">
       <div class="footer-content">
         <nav class="footer-nav">
-          <a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a>
-          <a href="deals.html"
+          <a href="../index.html"
+            ><i class="fas fa-home"></i> <span>Home</span></a
+          >
+          <a href="../offer-promotion.html"
             ><i class="fas fa-tags"></i> <span>Deals</span></a
           >
-          <a href="products.html"
+          <a href="../products.html"
             ><i class="fas fa-box"></i> <span>Products</span></a
           >
         </nav>
@@ -1665,7 +1714,22 @@
         loadProducts();
         setupEventListeners();
         updateNotificationBadge();
+        adjustContentForFooter(); // Added for footer spacing
       });
+
+      // Function to adjust content spacing for footer
+      function adjustContentForFooter() {
+        if (window.innerWidth <= 992) {
+          const footer = document.querySelector(".main-footer");
+          const mainContent = document.querySelector(".main-content");
+
+          if (footer && mainContent) {
+            // Ensure there's enough space at the bottom
+            const footerHeight = footer.offsetHeight;
+            mainContent.style.paddingBottom = footerHeight + 20 + "px";
+          }
+        }
+      }
 
       function initializeTheme() {
         const themeToggle = document.getElementById("themeToggle");
@@ -2131,6 +2195,9 @@
         document.addEventListener("keydown", function (e) {
           if (e.key === "Escape") hideModal();
         });
+
+        // Added resize listener for footer spacing
+        window.addEventListener("resize", adjustContentForFooter);
       }
 
       function showEditModal(product) {

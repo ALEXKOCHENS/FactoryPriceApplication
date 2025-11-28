@@ -1060,6 +1060,18 @@
           height: 220px;
         }
       }
+      @media (max-width: 992px) {
+        .sidebar-header img,
+        .sidebar-header h2 {
+          display: none !important;
+        }
+        
+        .sidebar-header {
+          padding: 0 20px 20px;
+          justify-content: center;
+          height: 60px;
+        }
+      }
 
       @media (max-width: 576px) {
         .stats-container {
@@ -1157,7 +1169,6 @@
         }
       }
     </style>
-  <script src="../assets/js/theme-switcher.js" defer></script>
   </head>
   <body>
     <!-- Header - Always Visible on All Screens -->
@@ -1176,12 +1187,8 @@
           </div>
 
           <!-- Theme Toggle Icon - No Button -->
-          <div class="theme-toggle theme-switch-ready" id="themeToggle" data-theme-class="dark-theme" role="switch" tabindex="0" aria-checked="false">
-            <i class="theme-toggle__icon" aria-hidden="true"></i>
-            <label class="theme-switch">
-              <input type="checkbox" aria-label="Toggle theme" />
-              <span class="slider"></span>
-            </label>
+          <div class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon" id="themeIcon"></i>
           </div>
 
           <!-- User Account -->
@@ -1206,10 +1213,8 @@
     <!-- Sidebar -->
     <div class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../index.html" style="display: flex; align-items: center; color: inherit; text-decoration: none;">
-          <img src="../assets/images/finallogo.png" alt="FactoryPrice logo" />
-          <h2>Factory Price</h2>
-        </a>
+        <img src="../assets/images/finallogo.png" alt="FactoryPrice logo" />
+        <h2>Factory Price</h2>
       </div>
       <ul class="sidebar-menu">
         <li>
@@ -1595,17 +1600,67 @@
     <footer class="main-footer">
       <div class="footer-content">
         <nav class="footer-nav">
-          <a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a>
-          <a href="deals.html"
+          <a href="../index.html"><i class="fas fa-home"></i> <span>Home</span></a>
+          <a href="../offer-promotion.html"
             ><i class="fas fa-tags"></i> <span>Deals</span></a
           >
-          <a href="products.html"
+          <a href="../products.html"
             ><i class="fas fa-box"></i> <span>Products</span></a
           >
         </nav>
       </div>
     </footer>
 
+    <script>
+      // Theme Management
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+
+      // Check for saved theme or prefer-color-scheme
+      const prefersDarkScheme = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      );
+      const currentTheme =
+        localStorage.getItem("theme") ||
+        (prefersDarkScheme.matches ? "dark" : "light");
+
+      // Apply the current theme
+      if (currentTheme === "dark") {
+        document.body.classList.add("dark-theme");
+        themeIcon.className = "fas fa-sun";
+      }
+
+      // Theme toggle functionality
+      themeToggle.addEventListener("click", function () {
+        if (document.body.classList.contains("dark-theme")) {
+          document.body.classList.remove("dark-theme");
+          localStorage.setItem("theme", "light");
+          themeIcon.className = "fas fa-moon";
+        } else {
+          document.body.classList.add("dark-theme");
+          localStorage.setItem("theme", "dark");
+          themeIcon.className = "fas fa-sun";
+        }
+      });
+
+      // Mobile menu toggle
+      const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+      const sidebar = document.getElementById("sidebar");
+
+      mobileMenuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("active");
+      });
+
+      // Close sidebar when clicking outside on mobile
+      document.addEventListener("click", function (event) {
+        if (
+          window.innerWidth <= 992 &&
+          !sidebar.contains(event.target) &&
+          !mobileMenuToggle.contains(event.target)
+        ) {
+          sidebar.classList.remove("active");
+        }
+      });
 
       // Product Management - UPDATED WITH VALIDATION AND WARRANTY
       const addProductForm = document.getElementById("addProductForm");

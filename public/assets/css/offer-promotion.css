@@ -245,6 +245,7 @@ body {
   overflow: hidden;
   box-shadow: var(--shadow);
   transition: var(--transition);
+  border: 2px solid var(--accent-color);
   position: relative;
 }
 

@@ -820,241 +820,233 @@
       }
 
       /* RESPONSIVE TABLE FOR MOBILE */
-      @media (max-width: 768px) {
-        .customers-table {
-          display: block;
-          min-width: 100%;
-        }
+    @media (min-width: 993px) {
+  .main-header {
+    display: block;
+  }
+}
 
-        .customers-table thead {
-          display: none;
-        }
+@media (max-width: 992px) {
+  .main-footer {
+    display: block;
+  }
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.active {
+    transform: translateX(0);
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 90px 20px 80px;
+    width: 100%;
+  }
+  .main-header {
+    left: 0;
+    padding-left: 80px;
+  }
+  .mobile-menu-toggle {
+    display: block;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .search-bar {
+    width: 300px;
+  }
+  .header-nav {
+    display: none;
+  }
+  .sidebar-header img {
+    display: block !important;
+  }
+}
 
-        .customers-table tbody,
-        .customers-table tr,
-        .customers-table td {
-          display: block;
-          width: 100%;
-        }
+@media (max-width: 768px) {
+  .stats-container {
+    grid-template-columns: 1fr 1fr;
+  }
+  .search-bar {
+    width: 250px;
+  }
+  .header-actions {
+    gap: 15px;
+  }
+  .user-details .user-role {
+    display: none;
+  }
+  .main-header {
+    padding-left: 70px;
+  }
+  .form-row {
+    flex-direction: column;
+  }
+  .form-group {
+    min-width: 100%;
+  }
 
-        .customers-table tr {
-          margin-bottom: 15px;
-          border: 1px solid var(--border-color);
-          border-radius: 8px;
-          padding: 15px;
-          background: var(--bg-card);
-        }
+  /* FIXED: Customer names on small screens - NO VERTICAL TEXT */
+  .orders-table th,
+  .orders-table td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
 
-        .customers-table td {
-          border: none;
-          padding: 8px 0;
-          position: relative;
-          padding-left: 45%;
-          width: 100%;
-          box-sizing: border-box;
-        }
+  .orders-table td:nth-child(2) {
+    min-width: 100px;
+    max-width: 150px;
+    /* FIX: Force horizontal text display */
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    word-break: keep-all;
+    white-space: normal;
+  }
 
-        .customers-table td:before {
-          content: attr(data-label);
-          position: absolute;
-          left: 15px;
-          width: 40%;
-          font-weight: 600;
-          color: var(--text-primary);
-          font-size: 12px;
-        }
+  /* FIXED CHART HEIGHT FOR TABLETS */
+  .chart-wrapper {
+    height: 220px;
+  }
+}
 
-        .customer-name-cell {
-          flex-direction: column;
-          align-items: flex-start;
-        }
+@media (max-width: 992px) {
+  .sidebar-header img,
+  .sidebar-header h2 {
+    display: none !important;
+  }
+  
+  .sidebar-header {
+    padding: 0 20px 20px;
+    justify-content: center;
+    height: 60px;
+  }
+}
 
-        .customer-avatar {
-          margin-right: 0;
-          margin-bottom: 8px;
-        }
-      }
+@media (max-width: 576px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+  .search-bar {
+    width: 200px;
+  }
+  .user-details {
+    display: none;
+  }
+  .main-header {
+    padding: 0 15px 0 65px;
+  }
+  .form-actions {
+    flex-direction: column;
+  }
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
 
-      /* Responsive Design */
-      @media (min-width: 993px) {
-        .main-header {
-          display: block;
-        }
-      }
+  /* FIXED: Customer names on very small screens - NO VERTICAL TEXT */
+  .orders-table th,
+  .orders-table td {
+    padding: 8px 6px;
+    font-size: 11px;
+  }
 
-      @media (max-width: 992px) {
-        .main-footer {
-          display: block;
-        }
-        .sidebar {
-          transform: translateX(-100%);
-        }
-        .sidebar.active {
-          transform: translateX(0);
-        }
-        .main-content {
-          margin-left: 0;
-          padding: 90px 20px 80px;
-          width: 100%;
-        }
-        .main-header {
-          left: 0;
-          padding-left: 80px;
-        }
-        .mobile-menu-toggle {
-          display: block;
-        }
-        .search-bar {
-          width: 300px;
-        }
-        .header-nav {
-          display: none;
-        }
-        .sidebar-header img {
-          display: block !important;
-        }
-        /* Responsive table adjustments */
-        .orders-table {
-          min-width: 500px;
-        }
-        .customer-filters {
-          flex-direction: column;
-          align-items: stretch;
-        }
-        .filter-group {
-          min-width: 100%;
-        }
-      }
+  .orders-table td:nth-child(2) {
+    min-width: 80px;
+    max-width: 120px;
+    /* FIX: Force horizontal text display */
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    word-break: keep-all;
+    white-space: normal;
+  }
 
-      @media (max-width: 768px) {
-        .stats-container {
-          grid-template-columns: 1fr 1fr;
-        }
-        .search-bar {
-          width: 250px;
-        }
-        .header-actions {
-          gap: 15px;
-        }
-        .user-details .user-role {
-          display: none;
-        }
-        .main-header {
-          padding-left: 70px;
-        }
-        .customer-details-stats {
-          grid-template-columns: 1fr;
-        }
-        .customer-details-header {
-          flex-direction: column;
-          text-align: center;
-        }
-        .customer-details-avatar {
-          margin-right: 0;
-          margin-bottom: 15px;
-        }
-        .customer-details-grid {
-          grid-template-columns: 1fr;
-          gap: 20px;
-        }
-      }
+  .status {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
 
-      @media (max-width: 576px) {
-        .stats-container {
-          grid-template-columns: 1fr;
-        }
-        .search-bar {
-          width: 200px;
-        }
-        .user-details {
-          display: none;
-        }
-        .main-header {
-          padding: 0 15px 0 65px;
-        }
-        .orders-table {
-          min-width: 400px;
-        }
-        .btn {
-          width: 100%;
-          justify-content: center;
-        }
-        .customer-segments {
-          grid-template-columns: 1fr;
-        }
-        .customers-actions {
-          flex-direction: column;
-        }
-        .user-info {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 10px;
-        }
-        .user-details {
-          text-align: left;
-        }
-        .customer-details-stats {
-          grid-template-columns: 1fr;
-        }
-        .segment-card {
-          padding: 12px 8px;
-        }
-        .customer-filters {
-          padding: 12px;
-        }
-        .customer-orders-table th,
-        .customer-orders-table td {
-          padding: 8px 6px;
-          font-size: 11px;
-        }
-        .customer-orders-table {
-          min-width: 300px;
-        }
-      }
+  /* FIXED CHART HEIGHT FOR SMALL PHONES */
+  .chart-wrapper {
+    height: 200px;
+  }
+}
 
-      @media (max-width: 480px) {
-        .search-bar {
-          width: 180px;
-        }
-        .header-actions {
-          gap: 10px;
-        }
-        .main-footer {
-          padding: 10px 15px;
-        }
-        .main-header {
-          padding-left: 60px;
-        }
-        .orders-table {
-          min-width: 350px;
-        }
-        .customer-details-content {
-          padding: 20px;
-        }
-      }
+@media (max-width: 480px) {
+  .search-bar {
+    width: 180px;
+  }
+  .header-actions {
+    gap: 10px;
+  }
+  .main-header {
+    padding-left: 60px;
+  }
+}
 
-      @media (max-width: 380px) {
-        .search-bar {
-          width: 150px;
-        }
-        .main-header {
-          padding-left: 55px;
-        }
-        .orders-table {
-          min-width: 300px;
-        }
-      }
+@media (max-width: 380px) {
+  .search-bar {
+    width: 150px;
+  }
+  .main-header {
+    padding-left: 55px;
+  }
+}
+
+/* Notification Styles */
+.notification {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  background: var(--success);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  max-width: 300px;
+  animation: slideIn 0.3s ease;
+}
+
+.notification.error {
+  background: var(--accent);
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
     </style>
-  <script src="../assets/js/theme-switcher.js" defer></script>
   </head>
   <body>
     <!-- Header - Always Visible on All Screens -->
     <header class="main-header">
       <div class="header-content">
         <nav class="header-nav">
-          <a href="index.html">Home</a>
-          <a href="deals.html">Deals</a>
-          <a href="products.html">Products</a>
+          <a href="../index.html">Home</a>
+          <a href="../offer-promotion.html">Deals</a>
+          <a href="../products.html">Products</a>
         </nav>
         <div class="header-actions">
           <!-- Search Bar -->
@@ -1068,12 +1060,8 @@
           </div>
 
           <!-- Theme Toggle Icon - No Button -->
-          <div class="theme-toggle theme-switch-ready" id="themeToggle" data-theme-class="dark-theme" role="switch" tabindex="0" aria-checked="false">
-            <i class="theme-toggle__icon" aria-hidden="true"></i>
-            <label class="theme-switch">
-              <input type="checkbox" aria-label="Toggle theme" />
-              <span class="slider"></span>
-            </label>
+          <div class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon" id="themeIcon"></i>
           </div>
 
           <!-- User Account -->

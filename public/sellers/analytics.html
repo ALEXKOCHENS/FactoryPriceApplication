@@ -1087,26 +1087,19 @@
         }
         .main-header {
           left: 0;
-          padding-left: 80px;
+          padding-left: 80px; /* Changed to match first block */
         }
         .mobile-menu-toggle {
           display: block;
         }
         .search-bar {
-          width: 300px;
+          width: 300px; /* Changed from 500px to match first block */
         }
         .header-nav {
           display: none;
         }
         .sidebar-header img {
           display: block !important;
-        }
-        /* Responsive table adjustments */
-        .orders-table {
-          min-width: 500px;
-        }
-        .date-range-picker {
-          flex-direction: column;
         }
       }
 
@@ -1115,16 +1108,16 @@
           grid-template-columns: 1fr 1fr;
         }
         .search-bar {
-          width: 250px;
+          width: 250px; /* Matches first block */
         }
         .header-actions {
-          gap: 15px;
+          gap: 15px; /* Changed from 8px to match first block */
         }
         .user-details .user-role {
           display: none;
         }
         .main-header {
-          padding-left: 70px;
+          padding-left: 70px; /* Changed to match first block */
         }
         .charts-grid {
           grid-template-columns: 1fr;
@@ -1145,13 +1138,13 @@
           grid-template-columns: 1fr;
         }
         .search-bar {
-          width: 200px;
+          width: 200px; /* Matches first block */
         }
         .user-details {
           display: none;
         }
         .main-header {
-          padding: 0 15px 0 65px;
+          padding: 0 15px 0 65px; /* Changed to match first block */
         }
         .orders-table {
           min-width: 400px;
@@ -1181,16 +1174,16 @@
 
       @media (max-width: 480px) {
         .search-bar {
-          width: 180px;
+          width: 180px; /* Changed from 120px to match first block */
         }
         .header-actions {
-          gap: 10px;
+          gap: 10px; /* Changed from 5px to match first block */
         }
         .main-footer {
           padding: 10px 15px;
         }
         .main-header {
-          padding-left: 60px;
+          padding-left: 60px; /* Changed to match first block */
         }
         .orders-table {
           min-width: 350px;
@@ -1202,26 +1195,86 @@
 
       @media (max-width: 380px) {
         .search-bar {
-          width: 150px;
+          width: 150px; /* Changed from 100px to match first block */
         }
         .main-header {
-          padding-left: 55px;
+          padding-left: 55px; /* Changed to match first block */
         }
         .orders-table {
           min-width: 300px;
         }
       }
+
+      /* Sidebar header adjustments to match first block */
+      @media (max-width: 992px) {
+        .sidebar-header img,
+        .sidebar-header h2 {
+          display: none !important;
+        }
+
+        .sidebar-header {
+          padding: 0 20px 20px;
+          justify-content: center;
+          height: 60px;
+        }
+      }
+
+      /* Notification Styles */
+      .notification {
+        position: fixed;
+        top: 90px;
+        right: 20px;
+        background: var(--success);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 10000;
+        max-width: 300px;
+        animation: slideIn 0.3s ease;
+      }
+
+      .notification.error {
+        background: var(--accent);
+      }
+
+      .notification-content {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideOut {
+        from {
+          transform: translateX(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+      }
     </style>
-  <script src="../assets/js/theme-switcher.js" defer></script>
   </head>
   <body>
     <!-- Header - Always Visible on All Screens -->
     <header class="main-header">
       <div class="header-content">
         <nav class="header-nav">
-          <a href="index.html">Home</a>
-          <a href="deals.html">Deals</a>
-          <a href="products.html">Products</a>
+          <a href="../index.html">Home</a>
+          <a href="../offer-promotion.html">Deals</a>
+          <a href="../products.html">Products</a>
         </nav>
         <div class="header-actions">
           <!-- Search Bar -->
@@ -1235,12 +1288,8 @@
           </div>
 
           <!-- Theme Toggle Icon - No Button -->
-          <div class="theme-toggle theme-switch-ready" id="themeToggle" data-theme-class="dark-theme" role="switch" tabindex="0" aria-checked="false">
-            <i class="theme-toggle__icon" aria-hidden="true"></i>
-            <label class="theme-switch">
-              <input type="checkbox" aria-label="Toggle theme" />
-              <span class="slider"></span>
-            </label>
+          <div class="theme-toggle" id="themeToggle">
+            <i class="fas fa-moon" id="themeIcon"></i>
           </div>
 
           <!-- User Account -->

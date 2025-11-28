@@ -8,9 +8,1017 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+    <style>
+      :root {
+        --primary-bg: #121212;
+        --secondary-bg: #1e1e1e;
+        --card-bg: #2d2d2d;
+        --text-primary: #ffffff;
+        --text-secondary: #b0b0b0;
+        --accent-color: #ffd700;
+        --accent-secondary: #ffed4e;
+        --success-color: #4caf50;
+        --danger-color: #f44336;
+        --border-radius: 8px;
+        --transition: all 0.3s ease;
+      }
 
-    <link rel="stylesheet" href="sellerssupport.css" />
-  <script src="../assets/js/theme-switcher.js" defer></script>
+      .light-theme {
+        --primary-bg: #f5f5f5;
+        --secondary-bg: #ffffff;
+        --card-bg: #f9f9f9;
+        --text-primary: #333333;
+        --text-secondary: #666666;
+        --accent-color: #d4af37;
+        --accent-secondary: #b8941f;
+        --success-color: #388e3c;
+        --danger-color: #d32f2f;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--primary-bg);
+        color: var(--text-primary);
+        transition: var(--transition);
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: var(--secondary-bg);
+        padding: 1rem 2rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: var(--transition);
+      }
+
+      .logo {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        transition: var(--transition);
+      }
+
+      .logo img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        margin-right: 0.5rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-primary);
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent-color);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--accent-color);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* Header Icons with Text */
+      .nav-icons {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+      }
+
+      .icon-with-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text-primary);
+        transition: var(--transition);
+        min-width: 60px;
+      }
+
+      .icon-with-text:hover {
+        color: var(--accent-color);
+      }
+
+      .icon-with-text i {
+        font-size: 1.3rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .icon-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      .theme-toggle {
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
+        font-size: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .theme-toggle:hover {
+        color: var(--accent-color);
+      }
+
+      .theme-label {
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 4px;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background-color: var(--text-primary);
+        transition: var(--transition);
+      }
+
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background-color: var(--secondary-bg);
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        z-index: 1001;
+        padding: 2rem;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .mobile-menu.active {
+        right: 0;
+      }
+
+      .mobile-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+
+      .close-menu {
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .mobile-menu-links {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .mobile-menu-links a {
+        text-decoration: none;
+        color: var(--text-primary);
+        font-size: 1.1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid var(--text-secondary);
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .mobile-menu-links a i {
+        width: 24px;
+        text-align: center;
+        font-size: 1.2rem;
+      }
+
+      .mobile-menu-links a:hover {
+        color: var(--accent-color);
+        padding-left: 10px;
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        display: none;
+      }
+
+      .overlay.active {
+        display: block;
+      }
+
+      /* Seller Support Page Content */
+      .seller-support-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 2rem 0;
+      }
+
+      .page-title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+      }
+
+      .page-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      /* Support Stats */
+      .support-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .stat-card {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        text-align: center;
+        transition: var(--transition);
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-icon {
+        width: 70px;
+        height: 70px;
+        background: var(--accent-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        color: #121212;
+        margin: 0 auto 1rem;
+      }
+
+      .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--accent-color);
+      }
+
+      .stat-label {
+        color: var(--text-secondary);
+        font-size: 1rem;
+      }
+
+      /* Support Options */
+      .support-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin: 3rem 0;
+      }
+
+      .support-card {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        transition: var(--transition);
+        border-left: 4px solid var(--accent-color);
+      }
+
+      .support-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .support-icon {
+        font-size: 2.5rem;
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+      }
+
+      .support-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .support-description {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+      }
+
+      .support-features {
+        list-style: none;
+        margin-bottom: 1.5rem;
+      }
+
+      .support-feature {
+        padding: 0.5rem 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .support-feature i {
+        color: var(--success-color);
+        font-size: 0.9rem;
+      }
+
+      .btn {
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: var(--border-radius);
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-primary {
+        background: var(--accent-color);
+        color: #121212;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-secondary);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: var(--card-bg);
+        color: var(--text-primary);
+        border: 1px solid var(--text-secondary);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--accent-color);
+        color: var(--accent-color);
+      }
+
+      /* Knowledge Base */
+      .knowledge-base {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        margin: 3rem 0;
+      }
+
+      .kb-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .kb-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .kb-category {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        transition: var(--transition);
+      }
+
+      .kb-category:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .kb-category-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--accent-color);
+      }
+
+      .kb-links {
+        list-style: none;
+      }
+
+      .kb-link {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--text-secondary);
+      }
+
+      .kb-link:last-child {
+        border-bottom: none;
+      }
+
+      .kb-link a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .kb-link a:hover {
+        color: var(--accent-color);
+        padding-left: 5px;
+      }
+
+      .kb-link i {
+        font-size: 0.8rem;
+        color: var(--accent-color);
+      }
+
+      /* Support Team */
+      .support-team {
+        margin: 3rem 0;
+      }
+
+      .team-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+        text-align: center;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .team-member {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        text-align: center;
+        transition: var(--transition);
+      }
+
+      .team-member:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .member-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: var(--card-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: var(--accent-color);
+        margin: 0 auto 1rem;
+        border: 3px solid var(--accent-color);
+        overflow: hidden;
+      }
+
+      .member-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .member-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .member-role {
+        color: var(--accent-color);
+        font-weight: 500;
+        margin-bottom: 1rem;
+      }
+
+      .member-description {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+      }
+
+      .member-contact {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+      }
+
+      .contact-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--card-bg);
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .contact-btn:hover {
+        background: var(--accent-color);
+        color: #121212;
+        transform: translateY(-2px);
+      }
+
+      /* Contact Form */
+      .contact-form-section {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 2rem;
+        margin: 3rem 0;
+      }
+
+      .form-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+        text-align: center;
+      }
+
+      .contact-form {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid var(--text-secondary);
+        border-radius: var(--border-radius);
+        background: var(--primary-bg);
+        color: var(--text-primary);
+        font-size: 1rem;
+        transition: var(--transition);
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2);
+      }
+
+      .form-textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .form-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+      }
+
+      /* FAQ Section */
+      .faq-section {
+        margin: 3rem 0;
+      }
+
+      .faq-title {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+        text-align: center;
+      }
+
+      .faq-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .faq-item {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        overflow: hidden;
+        transition: var(--transition);
+      }
+
+      .faq-question {
+        padding: 1.5rem;
+        background: var(--card-bg);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .faq-question:hover {
+        background: rgba(255, 215, 0, 0.1);
+      }
+
+      .faq-answer {
+        padding: 0 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: var(--transition);
+      }
+
+      .faq-item.active .faq-answer {
+        padding: 1.5rem;
+        max-height: 500px;
+      }
+
+      .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--secondary-bg);
+        padding: 3rem 2rem;
+        margin-top: 3rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+      }
+
+      .footer-column h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.8rem;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        color: var(--text-secondary);
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--accent-color);
+        padding-left: 5px;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+
+      .social-icons a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--card-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-primary);
+        transition: var(--transition);
+      }
+
+      .social-icons a:hover {
+        background-color: var(--accent-color);
+        color: #121212;
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--text-secondary);
+        color: var(--text-secondary);
+      }
+
+      /* Live Chat Window */
+      .live-chat-window {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 0;
+        background-color: var(--secondary-bg);
+        z-index: 1002;
+        transition: var(--transition);
+        border-top-left-radius: var(--border-radius);
+        border-top-right-radius: var(--border-radius);
+        box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .live-chat-window.active {
+        height: 70vh;
+      }
+
+      .chat-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background-color: var(--accent-color);
+        color: #121212;
+        border-top-left-radius: var(--border-radius);
+        border-top-right-radius: var(--border-radius);
+      }
+
+      .chat-title {
+        font-weight: 600;
+        font-size: 1.2rem;
+      }
+
+      .close-chat {
+        background: none;
+        border: none;
+        color: #121212;
+        font-size: 1.2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .chat-body {
+        padding: 1rem;
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .chat-message {
+        padding: 0.8rem;
+        border-radius: var(--border-radius);
+        max-width: 80%;
+      }
+
+      .chat-message.user {
+        background-color: var(--accent-color);
+        color: #121212;
+        align-self: flex-end;
+      }
+
+      .chat-message.agent {
+        background-color: var(--card-bg);
+        color: var(--text-primary);
+        align-self: flex-start;
+      }
+
+      .chat-input-container {
+        display: flex;
+        padding: 1rem;
+        gap: 0.5rem;
+        border-top: 1px solid var(--text-secondary);
+      }
+
+      .chat-input {
+        flex: 1;
+        padding: 0.8rem;
+        border: 1px solid var(--text-secondary);
+        border-radius: var(--border-radius);
+        background-color: var(--card-bg);
+        color: var(--text-primary);
+        resize: none;
+        min-height: 50px;
+        font-family: inherit;
+      }
+
+      .send-btn {
+        background-color: var(--accent-color);
+        color: #121212;
+        border: none;
+        border-radius: var(--border-radius);
+        padding: 0 1.5rem;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .send-btn:hover {
+        background-color: var(--accent-secondary);
+      }
+
+      /* Desktop Live Chat */
+      @media (min-width: 769px) {
+        .live-chat-window {
+          width: 400px;
+          height: 0;
+          left: auto;
+          right: 20px;
+          bottom: 20px;
+          border-radius: var(--border-radius);
+        }
+
+        .live-chat-window.active {
+          height: 500px;
+        }
+      }
+
+      /* Hide phone number on mobile */
+      @media (max-width: 768px) {
+        .call-number {
+          display: none;
+        }
+      }
+
+      /* Show phone number on larger screens */
+      @media (min-width: 769px) {
+        .call-number {
+          display: inline;
+        }
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 992px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hamburger {
+          display: flex;
+        }
+
+        .support-options,
+        .kb-categories,
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        header {
+          padding: 1rem;
+        }
+
+        .seller-support-page {
+          padding: 1rem;
+        }
+
+        .page-title {
+          font-size: 2rem;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .form-actions {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .nav-icons {
+          gap: 0.4;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .logo span {
+          display: none;
+        }
+
+        .logo img {
+          margin-right: 0;
+          font-size: 1rem;
+        }
+
+        .icon-label {
+          display: none;
+        }
+
+        .theme-label {
+          display: none;
+        }
+
+        .support-stats {
+          grid-template-columns: 1fr;
+        }
+        .nav-icons {
+          gap: 0.3px;
+        }
+      }
+
+      /* Hamburger Animation */
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+      }
+
+      /* Ensure body doesn't scroll when menu is open */
+      body.menu-open {
+        overflow: hidden;
+      }
+    </style>
   </head>
   <body>
     <!-- Header -->
@@ -21,23 +1029,18 @@
       </div>
 
       <nav class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="products.html">Products</a>
-        <a href="offer-promotion.html">Deals</a>
-        <a href="blog.html">Blog</a>
+        <a href="../index.html">Home</a>
+        <a href="../products.html">Products</a>
+        <a href="../offer-promotion.html">Deals</a>
+        <a href="../blog.html">Blog</a>
         <a href="sellerscommunity.html">Sellers Community</a>
-        <a href="sellersupport.html" class="active">Seller Support</a>
       </nav>
 
       <div class="nav-icons">
-        <div class="theme-toggle theme-switch-ready" id="theme-toggle" data-theme-class="light-theme" role="switch" tabindex="0" aria-checked="false">
-          <i class="theme-toggle__icon" aria-hidden="true"></i>
-          <label class="theme-switch">
-            <input type="checkbox" aria-label="Toggle theme" />
-            <span class="slider"></span>
-          </label>
+        <button class="theme-toggle" id="theme-toggle">
+          <i class="fas fa-moon"></i>
           <span class="theme-label">Theme</span>
-        </div>
+        </button>
       </div>
 
       <div class="hamburger" id="hamburger">
@@ -59,15 +1062,12 @@
         </button>
       </div>
       <div class="mobile-menu-links">
-        <a href="index.html"><i class="fas fa-home"></i> Home</a>
-        <a href="products.html"><i class="fas fa-box"></i> Products</a>
-        <a href="offer-promotion.html"><i class="fas fa-tag"></i> Deals</a>
-        <a href="blog.html"><i class="fas fa-blog"></i> Blog</a>
+        <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="../products.html"><i class="fas fa-box"></i> Products</a>
+        <a href="../offer-promotion.html"><i class="fas fa-tag"></i> Deals</a>
+        <a href="../blog.html"><i class="fas fa-blog"></i> Blog</a>
         <a href="sellerscommunity.html"
           ><i class="fas fa-users"></i> Sellers Community</a
-        >
-        <a href="sellersupport.html" class="active"
-          ><i class="fas fa-headset"></i> Seller Support</a
         >
         <a href="form.html"><i class="far fa-user"></i>Your seller Account</a>
       </div>
@@ -318,7 +1318,10 @@
         <div class="team-grid">
           <div class="team-member">
             <div class="member-avatar">
-              <img src="assets/images/linic.jpg" alt="linic" />
+              <img
+                src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iNTAiIGZpbGw9IiMyZDJkMmQiLz4KPHBhdGggZD0iTTUwIDYwQzU3LjczMTUgNjAgNjQgNTMuNzMxNSA2NCA0NkM2NCAzOC4yNjg1IDU3LjczMTUgMzIgNTAgMzJDNDIuMjY4NSAzMiAzNiAzOC4yNjg1IDM2IDQ2QzM2IDUzLjczMTUgNDIuMjY4NSA2MCA1MCA2MFoiIGZpbGw9IiNmZmQ3MDAiLz4KPHBhdGggZD0iTTUwIDcyQzY2LjU0ODYgNzIgODAgNjUuNDg2IDgwIDU4QzgwIDUwLjUxNCA2Ni41NDg2IDQ0IDUwIDQ0QzMzLjQ1MTQgNDQgMjAgNTAuNTE0IDIwIDU4QzIwIDY1LjQ4NiAzMy40NTE0IDcyIDUwIDcyWiIgZmlsbD0iI2ZmZDcwMCIvPgo8L3N2Zz4K"
+                alt="linic"
+              />
             </div>
             <h3 class="member-name">Linic Mushabenta</h3>
             <div class="member-role">Senior Support Specialist</div>
@@ -353,9 +1356,12 @@
 
           <div class="team-member">
             <div class="member-avatar">
-              <img src="assets/images/alex.jpg" alt="alex" />
+              <img
+                src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iNTAiIGZpbGw9IiMyZDJkMmQiLz4KPHBhdGggZD0iTTUwIDYwQzU3LjczMTUgNjAgNjQgNTMuNzMxNSA2NCA0NkM2NCAzOC4yNjg1IDU3LjczMTUgMzIgNTAgMzJDNDIuMjY4NSAzMiAzNiAzOC4yNjg1IDM2IDQ2QzM2IDUzLjczMTUgNDIuMjY4NSA2MCA1MCA2MFoiIGZpbGw9IiNmZmQ3MDAiLz4KPHBhdGggZD0iTTUwIDcyQzY2LjU0ODYgNzIgODAgNjUuNDg2IDgwIDU4QzgwIDUwLjUxNCA2Ni41NDg2IDQ0IDUwIDQ0QzMzLjQ1MTQgNDQgMjAgNTAuNTE0IDIwIDU4QzIwIDY1LjQ4NiAzMy40NTE0IDcyIDUwIDcyWiIgZmlsbD0iI2ZmZDcwMCIvPgo8L3N2Zz4K"
+                alt="alex"
+              />
             </div>
-            <h3 class="member-name">alex kochens</h3>
+            <h3 class="member-name">Alex Kochens</h3>
             <div class="member-role">Technical Support Lead</div>
             <p class="member-description">
               Specializes in API integration, technical issues, and platform
@@ -363,7 +1369,7 @@
             </p>
             <div class="member-contact">
               <button class="contact-btn">
-                <a href="mailto:mushabentalinic@gmail.com">
+                <a href="mailto:alex@factoryprice.com">
                   <i
                     class="fas fa-envelope"
                     style="color: rebeccapurple; font-size: 18px"
@@ -388,7 +1394,10 @@
 
           <div class="team-member">
             <div class="member-avatar">
-              <img src="assets/images/finallogo.png" alt="Emily Rodriguez" />
+              <img
+                src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiByeD0iNTAiIGZpbGw9IiMyZDJkMmQiLz4KPHBhdGggZD0iTTUwIDYwQzU3LjczMTUgNjAgNjQgNTMuNzMxNSA2NCA0NkM2NCAzOC4yNjg1IDU3LjczMTUgMzIgNTAgMzJDNDIuMjY4NSAzMiAzNiAzOC4yNjg1IDM2IDQ2QzM2IDUzLjczMTUgNDIuMjY4NSA2MCA1MCA2MFoiIGZpbGw9IiNmZmQ3MDAiLz4KPHBhdGggZD0iTTUwIDcyQzY2LjU0ODYgNzIgODAgNjUuNDg2IDgwIDU4QzgwIDUwLjUxNCA2Ni41NDg2IDQ0IDUwIDQ0QzMzLjQ1MTQgNDQgMjAgNTAuNTE0IDIwIDU4QzIwIDY1LjQ4NiAzMy40NTE0IDcyIDUwIDcyWiIgZmlsbD0iI2ZmZDcwMCIvPgo8L3N2Zz4K"
+                alt="Emily Rodriguez"
+              />
             </div>
             <h3 class="member-name">Emily Rodriguez</h3>
             <div class="member-role">Business Development Manager</div>
@@ -398,7 +1407,7 @@
             </p>
             <div class="member-contact">
               <button class="contact-btn">
-                <a href="mailto:mushabentalinic@gmail.com">
+                <a href="mailto:emily@factoryprice.com">
                   <i
                     class="fas fa-envelope"
                     style="color: rebeccapurple; font-size: 18px"
@@ -651,11 +1660,10 @@
         <div class="footer-column">
           <h3>Quick Links</h3>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="products.html">Products</a></li>
-            <li><a href="categories.html">Categories</a></li>
-            <li><a href="offer-promotion.html">Deals</a></li>
-            <li><a href="blog.html">Blog</a></li>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../products.html">Products</a></li>
+            <li><a href="../offer-promotion.html">Deals</a></li>
+            <li><a href="../blog.html">Blog</a></li>
           </ul>
         </div>
 
@@ -663,7 +1671,7 @@
           <h3>Seller Resources</h3>
           <ul class="footer-links">
             <li>
-              <a href="sellersguide.html" class="active">Seller Support</a>
+              <a href="../sellersguide.html" class="active">Seller Support</a>
             </li>
             <li><a href="sellerscommunity.html">Seller Community</a></li>
             <li><a href="###########">API Documentation</a></li>
@@ -673,14 +1681,197 @@
         <div class="footer-column">
           <h3>Legal</h3>
           <ul class="footer-links">
-            <li><a href="privacyPolicy.html">Privacy Policy</a></li>
-            <li><a href="terms-of-service.html">Terms of Service</a></li>
+            <li><a href="../privacyPolicy.html">Privacy Policy</a></li>
+            <li><a href="../terms-of-service.html">Terms of Service</a></li>
             <li><a href="##########33">Seller Agreement</a></li>
-            <li><a href="cookies.html">Cookie Policy</a></li>
+            <li><a href="../cookies.html">Cookie Policy</a></li>
           </ul>
         </div>
       </div>
     </footer>
-    <script src="assets/js/sellerssupport.js"></script>
+
+    <script>
+      // Mobile Menu Functionality
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const closeMenu = document.getElementById("close-menu");
+      const overlay = document.getElementById("overlay");
+
+      // Toggle mobile menu
+      hamburger.addEventListener("click", () => {
+        mobileMenu.classList.add("active");
+        overlay.classList.add("active");
+        document.body.classList.add("menu-open");
+        hamburger.classList.add("active");
+      });
+
+      closeMenu.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+        overlay.classList.remove("active");
+        document.body.classList.remove("menu-open");
+        hamburger.classList.remove("active");
+      });
+
+      overlay.addEventListener("click", () => {
+        mobileMenu.classList.remove("active");
+        overlay.classList.remove("active");
+        document.body.classList.remove("menu-open");
+        hamburger.classList.remove("active");
+      });
+
+      // Theme Toggle Functionality
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIcon = themeToggle.querySelector("i");
+      const themeLabel = themeToggle.querySelector(".theme-label");
+
+      // Check for saved theme or preferred system theme
+      function getThemePreference() {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme) {
+          return savedTheme;
+        }
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+
+      // Apply theme
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.body.classList.remove("light-theme");
+          themeIcon.className = "fas fa-sun";
+          themeLabel.textContent = "Light";
+        } else {
+          document.body.classList.add("light-theme");
+          themeIcon.className = "fas fa-moon";
+          themeLabel.textContent = "Dark";
+        }
+        localStorage.setItem("theme", theme);
+      }
+
+      // Initialize theme
+      const currentTheme = getThemePreference();
+      applyTheme(currentTheme);
+
+      // Toggle theme on button click
+      themeToggle.addEventListener("click", () => {
+        const isLight = document.body.classList.contains("light-theme");
+        applyTheme(isLight ? "dark" : "light");
+      });
+
+      // Live Chat Functionality
+      const liveChatBtn = document.getElementById("live-chat-btn");
+      const liveChatWindow = document.getElementById("live-chat-window");
+      const closeChat = document.getElementById("close-chat");
+      const chatBody = document.getElementById("chat-body");
+      const chatInput = document.getElementById("chat-input");
+      const sendBtn = document.getElementById("send-btn");
+
+      liveChatBtn.addEventListener("click", () => {
+        liveChatWindow.classList.add("active");
+      });
+
+      closeChat.addEventListener("click", () => {
+        liveChatWindow.classList.remove("active");
+      });
+
+      function addMessage(message, isUser = false) {
+        const messageDiv = document.createElement("div");
+        messageDiv.className = `chat-message ${isUser ? "user" : "agent"}`;
+        messageDiv.textContent = message;
+        chatBody.appendChild(messageDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+
+      sendBtn.addEventListener("click", () => {
+        const message = chatInput.value.trim();
+        if (message) {
+          addMessage(message, true);
+          chatInput.value = "";
+
+          // Simulate agent response after a short delay
+          setTimeout(() => {
+            addMessage(
+              "Thank you for your message. Our support team will respond shortly. Is there anything else we can help you with?"
+            );
+          }, 1000);
+        }
+      });
+
+      chatInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendBtn.click();
+        }
+      });
+
+      // Email Support Button
+      const emailSupportBtn = document.getElementById("email-support-btn");
+      emailSupportBtn.addEventListener("click", () => {
+        window.location.href = "mailto:support@factoryprice.com";
+      });
+
+      // Call Support Button
+      const callSupportBtn = document.getElementById("call-support-btn");
+      callSupportBtn.addEventListener("click", () => {
+        window.location.href = "tel:0755038100";
+      });
+
+      // FAQ Accordion
+      const faqItems = document.querySelectorAll(".faq-item");
+
+      faqItems.forEach((item) => {
+        const question = item.querySelector(".faq-question");
+
+        question.addEventListener("click", () => {
+          // Close all other items
+          faqItems.forEach((otherItem) => {
+            if (otherItem !== item) {
+              otherItem.classList.remove("active");
+            }
+          });
+
+          // Toggle current item
+          item.classList.toggle("active");
+        });
+      });
+
+      // Support Form Handling
+      const supportForm = document.getElementById("support-form");
+
+      supportForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // Get form data
+        const formData = {
+          name: document.getElementById("name").value,
+          email: document.getElementById("email").value,
+          sellerId: document.getElementById("seller-id").value,
+          issueType: document.getElementById("issue-type").value,
+          subject: document.getElementById("subject").value,
+          message: document.getElementById("message").value,
+        };
+
+        // Here you would typically send the data to your server
+        console.log("Support form submitted:", formData);
+
+        // Show success message (you can replace this with actual form submission)
+        alert(
+          "Thank you for your message! Our support team will get back to you within 2 hours."
+        );
+        supportForm.reset();
+      });
+
+      // Close mobile menu when clicking on links
+      const mobileMenuLinks = document.querySelectorAll(".mobile-menu-links a");
+      mobileMenuLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("active");
+          overlay.classList.remove("active");
+          document.body.classList.remove("menu-open");
+          hamburger.classList.remove("active");
+        });
+      });
+    </script>
   </body>
 </html>
