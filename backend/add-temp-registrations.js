@@ -10,7 +10,7 @@ async function addTempRegistrationsTable() {
   });
 
   try {
-    console.log("🔄 Adding temp_registrations table...");
+    console.log("Adding temp_registrations table...");
 
     const sql = `
     -- Temporary registrations for two-step registration process

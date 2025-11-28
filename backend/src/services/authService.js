@@ -7,6 +7,7 @@ const {
   generateDeviceFingerprint,
   getClientIP,
 } = require("../utils/deviceFingerprint");
+const emailService = require("../../services/emailService");
 
 class AuthService {
   // Step 1-3: Pre-registration - validate and create temporary token
@@ -79,6 +80,20 @@ class AuthService {
       );
 
       await client.query("COMMIT");
+
+      // Send OTP email
+      try {
+        await emailService.sendUserOTPEmail({
+          email: email.toLowerCase(),
+          first_name: name.split(" ")[0],
+          last_name: name.split(" ").slice(1).join(" "),
+          verificationCode: verificationCode,
+        });
+        console.log(`OTP email sent to ${email}`);
+      } catch (emailError) {
+        console.error("Failed to send OTP email:", emailError.message);
+        // Don't fail registration if email fails, but log it
+      }
 
       return {
         tempToken,
@@ -216,6 +231,19 @@ class AuthService {
       );
 
       await client.query("COMMIT");
+
+      // Send welcome email after successful registration
+      try {
+        await emailService.sendUserWelcomeEmail({
+          email: tempReg.email,
+          first_name: tempReg.name.split(" ")[0],
+          last_name: tempReg.name.split(" ").slice(1).join(" "),
+        });
+        console.log(`Welcome email sent to ${tempReg.email}`);
+      } catch (emailError) {
+        console.error("Failed to send welcome email:", emailError.message);
+        // Don't fail registration if email fails, but log it
+      }
 
       return {
         user: {

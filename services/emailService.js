@@ -108,8 +108,8 @@ class EmailService {
           </div>
           <div style="padding:32px;">
             <p>Hi <strong>${(adminData.first_name || "").trim()} ${(
-              adminData.last_name || ""
-            ).trim()}</strong>,</p>
+      adminData.last_name || ""
+    ).trim()}</strong>,</p>
             <p>A Super Admin has created your admin account. You can now securely access the ${APP_NAME} admin portal to manage the modules assigned to you.</p>
             <div style="background:#f8f9ff;border-radius:14px;padding:20px;margin-top:24px;border:1px solid rgba(67,97,238,0.12);">
               <h4 style="margin:0 0 12px;color:${BRAND_PRIMARY};">Your access details</h4>
@@ -154,8 +154,8 @@ class EmailService {
     const textContent = `
       ${APP_NAME} Admin Access\n\n
       Hi ${(adminData.first_name || "").trim()} ${(
-        adminData.last_name || ""
-      ).trim()},\n\n
+      adminData.last_name || ""
+    ).trim()},\n\n
       A Super Admin has created your admin account.\n
       Email: ${adminData.email}\n
       Role: ${((adminData.role || "admin") + "").replace("_", " ")}\n
@@ -281,6 +281,212 @@ class EmailService {
     }
   }
 
+  async sendUserOTPEmail({ email, first_name, last_name, verificationCode }) {
+    const ctaStyle = `display:inline-block;padding:14px 32px;background:${BRAND_PRIMARY};color:#fff;text-decoration:none;border-radius:999px;font-weight:600;margin-top:32px;font-size:16px;box-shadow:0 12px 32px rgba(67,97,238,0.35);`;
+
+    const html = `
+      <!doctype html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>${APP_NAME} - Email Verification</title>
+      </head>
+      <body style="font-family:Arial,Helvetica,sans-serif;background:#f5f6fa;margin:0;padding:0;color:#111;">
+        <div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;margin-top:24px;margin-bottom:24px;">
+          <div style="padding:32px;text-align:center;color:#fff;background:linear-gradient(135deg, ${BRAND_PRIMARY}, ${BRAND_ACCENT});">
+            <h1 style="margin:8px 0 0;font-size:24px;">Verify Your Email</h1>
+            <p style="margin:8px 0 0;opacity:0.9;">Welcome to ${APP_NAME}!</p>
+          </div>
+          <div style="padding:32px;">
+            <p>Hi <strong>${(first_name || "").trim()} ${(
+      last_name || ""
+    ).trim()}</strong>,</p>
+            <p>Thank you for registering with ${APP_NAME}! To complete your account setup, please verify your email address using the code below:</p>
+
+            <div style="background:#f8f9ff;border-radius:14px;padding:24px;margin:24px 0;text-align:center;border:2px solid ${BRAND_PRIMARY};">
+              <h2 style="margin:0 0 8px;color:${BRAND_PRIMARY};font-size:28px;letter-spacing:4px;">${verificationCode}</h2>
+              <p style="margin:0;color:#6b7280;font-size:14px;">Enter this code to verify your email</p>
+            </div>
+
+            <p style="font-size:14px;color:#6b7280;margin-top:24px;">
+              This code will expire in 20 minutes for security reasons.<br>
+              If you didn't request this verification, please ignore this email.
+            </p>
+          </div>
+          <div style="text-align:center;padding:24px;font-size:12px;color:#6b7280;">
+            <p>&copy; ${new Date().getFullYear()} ${APP_NAME}. This is an automated email.</p>
+          </div>
+        </div>
+      </body>
+      </html>
+    `;
+
+    const text = `
+      ${APP_NAME} - Email Verification
+
+      Hi ${(first_name || "").trim()} ${(last_name || "").trim()},
+
+      Thank you for registering with ${APP_NAME}!
+
+      Your verification code is: ${verificationCode}
+
+      This code will expire in 20 minutes.
+
+      If you didn't request this verification, please ignore this email.
+
+      ${APP_NAME} • ${new Date().getFullYear()}
+    `;
+
+    const mailOptions = {
+      from: emailConfig.from,
+      to: email,
+      subject: `${APP_NAME} - Verify Your Email`,
+      html,
+      text,
+      replyTo: SUPPORT_EMAIL,
+      envelope: {
+        from:
+          (emailConfig.auth && emailConfig.auth.user) ||
+          emailConfig.fromAddress ||
+          emailConfig.from,
+        to: email,
+      },
+    };
+
+    try {
+      const info = await this.transporter.sendMail(mailOptions);
+      console.log("OTP email sent successfully to:", email);
+      console.log("Email message ID:", info.messageId);
+
+      try {
+        auditService.logEmailEvent({
+          action: "user_otp_email_sent",
+          recipient: email,
+          metadata: { messageId: info.messageId },
+        });
+      } catch (e) {
+        // non-fatal
+      }
+      return info;
+    } catch (err) {
+      console.error(
+        "Failed sending OTP email:",
+        err && err.message ? err.message : err
+      );
+      throw err;
+    }
+  }
+
+  async sendUserWelcomeEmail({ email, first_name, last_name }) {
+    const ctaStyle = `display:inline-block;padding:14px 32px;background:${BRAND_PRIMARY};color:#fff;text-decoration:none;border-radius:999px;font-weight:600;margin-top:32px;font-size:16px;box-shadow:0 12px 32px rgba(67,97,238,0.35);`;
+
+    const html = `
+      <!doctype html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>${APP_NAME} - Welcome!</title>
+      </head>
+      <body style="font-family:Arial,Helvetica,sans-serif;background:#f5f6fa;margin:0;padding:0;color:#111;">
+        <div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;margin-top:24px;margin-bottom:24px;">
+          <div style="padding:32px;text-align:center;color:#fff;background:linear-gradient(135deg, ${BRAND_PRIMARY}, ${BRAND_ACCENT});">
+            <h1 style="margin:8px 0 0;font-size:24px;">Welcome to ${APP_NAME}!</h1>
+            <p style="margin:8px 0 0;opacity:0.9;">Your account has been successfully created</p>
+          </div>
+          <div style="padding:32px;">
+            <p>Hi <strong>${(first_name || "").trim()} ${(
+      last_name || ""
+    ).trim()}</strong>,</p>
+            <p>Welcome to ${APP_NAME}! Your account has been successfully created and verified. You can now enjoy all the features of our platform.</p>
+
+            <div style="background:#f8f9ff;border-radius:14px;padding:20px;margin:24px 0;text-align:center;border:1px solid rgba(67,97,238,0.12);">
+              <h3 style="margin:0 0 8px;color:${BRAND_PRIMARY};">🎉 Account Created Successfully!</h3>
+              <p style="margin:0;color:#6b7280;">Your email: <strong>${email}</strong></p>
+            </div>
+
+            <div style="background:#f8f9ff;border-radius:14px;padding:20px;margin:24px 0;border:1px solid rgba(67,97,238,0.12);">
+              <h4 style="margin:0 0 12px;color:${BRAND_PRIMARY};">What you can do now:</h4>
+              <ul style="padding-left:18px;margin:0;">
+                <li>Browse and purchase products</li>
+                <li>Track your orders</li>
+                <li>Manage your account settings</li>
+                <li>Access exclusive deals and offers</li>
+              </ul>
+            </div>
+
+            <a href="${SAFE_BASE}" style="${ctaStyle}" target="_blank" rel="noopener">Start Shopping</a>
+          </div>
+          <div style="text-align:center;padding:24px;font-size:12px;color:#6b7280;">
+            <p>&copy; ${new Date().getFullYear()} ${APP_NAME}. This is an automated email.</p>
+            <p>If you have any questions, feel free to contact our support team.</p>
+          </div>
+        </div>
+      </body>
+      </html>
+    `;
+
+    const text = `
+      ${APP_NAME} - Welcome!
+
+      Hi ${(first_name || "").trim()} ${(last_name || "").trim()},
+
+      Welcome to ${APP_NAME}! Your account has been successfully created and verified.
+
+      Email: ${email}
+
+      You can now:
+      - Browse and purchase products
+      - Track your orders
+      - Manage your account settings
+      - Access exclusive deals and offers
+
+      Start shopping: ${SAFE_BASE}
+
+      ${APP_NAME} • ${new Date().getFullYear()}
+    `;
+
+    const mailOptions = {
+      from: emailConfig.from,
+      to: email,
+      subject: `${APP_NAME} - Welcome! Your Account is Ready`,
+      html,
+      text,
+      replyTo: SUPPORT_EMAIL,
+      envelope: {
+        from:
+          (emailConfig.auth && emailConfig.auth.user) ||
+          emailConfig.fromAddress ||
+          emailConfig.from,
+        to: email,
+      },
+    };
+
+    try {
+      const info = await this.transporter.sendMail(mailOptions);
+      console.log("Welcome email sent successfully to:", email);
+      console.log("Email message ID:", info.messageId);
+
+      try {
+        auditService.logEmailEvent({
+          action: "user_welcome_email_sent",
+          recipient: email,
+          metadata: { messageId: info.messageId },
+        });
+      } catch (e) {
+        // non-fatal
+      }
+      return info;
+    } catch (err) {
+      console.error(
+        "Failed sending welcome email:",
+        err && err.message ? err.message : err
+      );
+      throw err;
+    }
+  }
+
   async sendUserVerificationEmail({ email, first_name, last_name, token }) {
     const VERIFY_URL =
       process.env.APP_URL ||
@@ -301,8 +507,8 @@ class EmailService {
       <div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;background:#fff;padding:24px;border-radius:12px;">
         <h2 style="margin-top:0;color:${BRAND_PRIMARY}">Verify your email</h2>
         <p>Hi <strong>${(first_name || "").trim()} ${(
-          last_name || ""
-        ).trim()}</strong>,</p>
+      last_name || ""
+    ).trim()}</strong>,</p>
         <p>We received a request to create an account for <strong>${email}</strong>. If this was you, please confirm by clicking <strong>Yes</strong>. If you did not request this, click <strong>No</strong> and we will discard the request.</p>
         <div style="margin-top:18px;">
           <a href="${confirmLink}" style="${confirmStyle}" target="_blank" rel="noopener">Yes — I requested this</a>
