@@ -6363,6 +6363,8 @@ const categories = [
 // ========== DOM ELEMENTS ==========
 const searchInput = document.getElementById("search-input");
 const searchSuggestions = document.getElementById("search-suggestions");
+const mobileSearchInput = document.getElementById("mobile-search-input");
+const mobileSearchResults = document.getElementById("mobile-search-results");
 const productsGrid = document.getElementById("products-grid");
 const pagination = document.getElementById("pagination");
 const sortSelect = document.getElementById("sort-select");
@@ -6428,6 +6430,9 @@ document.addEventListener("DOMContentLoaded", () => {
 function setupEventListeners() {
   // Search functionality
   searchInput.addEventListener("input", handleSearch);
+
+  // Mobile search functionality
+  mobileSearchInput.addEventListener("input", handleMobileSearch);
 
   // Sorting
   sortSelect.addEventListener("change", handleSortChange);
@@ -6535,6 +6540,13 @@ function setupEventListeners() {
       !searchSuggestions.contains(e.target)
     ) {
       searchSuggestions.classList.remove("active");
+    }
+
+    if (
+      !mobileSearchInput.contains(e.target) &&
+      !mobileSearchResults.contains(e.target)
+    ) {
+      mobileSearchResults.classList.remove("active");
     }
   });
 
@@ -6821,6 +6833,65 @@ function renderSearchSuggestions(suggestions, query) {
     });
 
     searchSuggestions.appendChild(suggestionItem);
+  });
+}
+
+// ========== MOBILE SEARCH FUNCTIONALITY ==========
+function handleMobileSearch() {
+  const query = mobileSearchInput.value.toLowerCase();
+
+  if (query.length < 2) {
+    mobileSearchResults.classList.remove("active");
+    return;
+  }
+
+  const suggestions = products
+    .filter(
+      (product) =>
+        product.name.toLowerCase().includes(query) ||
+        product.description.toLowerCase().includes(query) ||
+        product.brand.toLowerCase().includes(query)
+    )
+    .slice(0, 5);
+
+  renderMobileSearchSuggestions(suggestions, query);
+  mobileSearchResults.classList.add("active");
+}
+
+function renderMobileSearchSuggestions(suggestions, query) {
+  mobileSearchResults.innerHTML = "";
+
+  if (suggestions.length === 0) {
+    mobileSearchResults.innerHTML =
+      '<div class="mobile-suggestion-item">No products found</div>';
+    return;
+  }
+
+  suggestions.forEach((product) => {
+    const suggestionItem = document.createElement("div");
+    suggestionItem.className = "mobile-suggestion-item";
+
+    // Highlight the search query in the product name
+    const name = product.name.replace(
+      new RegExp(query, "gi"),
+      (match) => `<span style="color: var(--accent-color);">${match}</span>`
+    );
+
+    suggestionItem.innerHTML = `
+                    <img src="${product.images[0]}" alt="${product.name}">
+                    <div>
+                        <div>${name}</div>
+                        <div style="font-size: 12px; color: var(--text-secondary);">UGX ${product.price.toLocaleString()}</div>
+                    </div>
+                `;
+
+    suggestionItem.addEventListener("click", () => {
+      mobileSearchInput.value = product.name;
+      mobileSearchResults.classList.remove("active");
+      openQuickView(product.id);
+    });
+
+    mobileSearchResults.appendChild(suggestionItem);
   });
 }
 

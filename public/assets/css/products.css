@@ -60,7 +60,7 @@ body {
 }
 
 /* ========== HEADER STYLES ========== */
-header {
+.header {
   background-color: var(--secondary-bg);
   padding: 15px 0;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -354,6 +354,31 @@ header {
 
 .mobile-search-results.active {
   display: block;
+}
+
+.mobile-suggestion-item {
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-suggestion-item:hover {
+  background-color: var(--card-bg);
+}
+
+.mobile-suggestion-item img {
+  width: 35px;
+  height: 35px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.mobile-suggestion-item div {
+  flex: 1;
+  font-size: 13px;
 }
 
 /* Mobile Menu */
@@ -2003,6 +2028,11 @@ footer {
   /* Show mobile search always on mobile */
   .mobile-search-container {
     display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
   }
 
   .action-icon {
@@ -2036,8 +2066,8 @@ footer {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
 
-  header {
-    padding: 8px 0;
+  .header {
+    padding: 4px 0;
   }
 
   .header-content {
@@ -2272,9 +2302,9 @@ footer {
 
   .header-actions {
     display: flex;
-    gap: 16px;
-    margin: 0;
-    padding-right: 10px;
+    gap: 8px;
+    margin: 0 0 0 -5px;
+    padding-right: 5px;
     flex-wrap: nowrap;
     flex: 0 0 auto;
   }

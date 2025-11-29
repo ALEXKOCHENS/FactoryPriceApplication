@@ -533,7 +533,6 @@ let mobileTestimonialInterval;
 // =============================================
 const themeToggle = document.getElementById("theme-toggle");
 const overlay = document.getElementById("overlay");
-const mobileSearchToggle = document.getElementById("mobile-search-toggle");
 const mobileSearchContainer = document.getElementById(
   "mobile-search-container"
 );
@@ -593,17 +592,6 @@ themeToggle.addEventListener("click", () => {
 });
 
 // =============================================
-// MOBILE SEARCH TOGGLE
-// =============================================
-mobileSearchToggle.addEventListener("click", () => {
-  const isVisible = mobileSearchContainer.style.display === "block";
-  mobileSearchContainer.style.display = isVisible ? "none" : "block";
-  if (!isVisible) {
-    mobileSearchInput.focus();
-  }
-});
-
-// =============================================
 // MODAL FUNCTIONALITY
 // =============================================
 function openModal(modal) {
@@ -651,10 +639,9 @@ wishlistIcon.addEventListener("click", (e) => {
 // =============================================
 // SEARCH FUNCTIONALITY
 // =============================================
-function performSearch(query) {
+function handleSearch(query) {
   if (!query.trim()) {
     searchResults.classList.remove("active");
-    mobileSearchResults.classList.remove("active");
     return;
   }
 
@@ -667,21 +654,33 @@ function performSearch(query) {
   );
 
   // Render search results
-  renderSearchResults(filteredProducts, query);
+  renderSearchSuggestions(filteredProducts, query);
 }
 
-function renderSearchResults(products, query) {
+function handleMobileSearch(query) {
+  if (!query.trim()) {
+    mobileSearchResults.classList.remove("active");
+    return;
+  }
+
+  // Filter products based on search query
+  const filteredProducts = productsData.filter(
+    (product) =>
+      product.name.toLowerCase().includes(query.toLowerCase()) ||
+      product.category.toLowerCase().includes(query.toLowerCase()) ||
+      product.brand.toLowerCase().includes(query.toLowerCase())
+  );
+
+  // Render mobile search results
+  renderMobileSearchSuggestions(filteredProducts, query);
+}
+
+function renderSearchSuggestions(products, query) {
   // Clear previous results
   searchResults.innerHTML = "";
-  mobileSearchResults.innerHTML = "";
 
   if (products.length === 0) {
     searchResults.innerHTML = `
-                        <div class="no-results">
-                          <p>No products found for "${query}"</p>
-                        </div>
-                      `;
-    mobileSearchResults.innerHTML = `
                         <div class="no-results">
                           <p>No products found for "${query}"</p>
                         </div>
@@ -691,19 +690,19 @@ function renderSearchResults(products, query) {
       const resultItem = document.createElement("div");
       resultItem.className = "search-result-item";
       resultItem.innerHTML = `
-                          <img src="${product.images[0]}" alt="${
+                           <img src="${product.images[0]}" alt="${
         product.name
       }" class="search-result-image">
-                          <div class="search-result-info">
-                            <div class="search-result-name">${
-                              product.name
-                            }</div>
-                            <div class="search-result-category">${
-                              product.category
-                            }</div>
-                            <div class="search-result-price">UGX ${product.price.toLocaleString()}</div>
-                          </div>
-                        `;
+                           <div class="search-result-info">
+                             <div class="search-result-name">${
+                               product.name
+                             }</div>
+                             <div class="search-result-category">${
+                               product.category
+                             }</div>
+                             <div class="search-result-price">UGX ${product.price.toLocaleString()}</div>
+                           </div>
+                         `;
 
       // Add click event to open product modal with loading spinner
       resultItem.addEventListener("click", () => {
@@ -724,49 +723,102 @@ function renderSearchResults(products, query) {
           mobileSearchResults.classList.remove("active");
           searchInput.value = "";
           mobileSearchInput.value = "";
-          mobileSearchContainer.style.display = "none";
         }, 800);
       });
 
       searchResults.appendChild(resultItem);
-
-      // Clone for mobile results
-      const mobileResultItem = resultItem.cloneNode(true);
-      mobileSearchResults.appendChild(mobileResultItem);
     });
   }
 
   // Show results
   searchResults.classList.add("active");
+}
+
+function renderMobileSearchSuggestions(products, query) {
+  // Clear previous results
+  mobileSearchResults.innerHTML = "";
+
+  if (products.length === 0) {
+    mobileSearchResults.innerHTML = `
+                        <div class="no-results">
+                          <p>No products found for "${query}"</p>
+                        </div>
+                      `;
+  } else {
+    products.forEach((product) => {
+      const mobileResultItem = document.createElement("div");
+      mobileResultItem.className = "mobile-search-result-item";
+      mobileResultItem.innerHTML = `
+                           <img src="${product.images[0]}" alt="${
+        product.name
+      }">
+                           <div>
+                             <div style="font-weight: 600; margin-bottom: 2px;">${
+                               product.name
+                             }</div>
+                             <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 2px;">${
+                               product.category
+                             }</div>
+                             <div style="font-weight: 600; color: var(--accent-color);">UGX ${product.price.toLocaleString()}</div>
+                           </div>
+                         `;
+
+      // Add click event to mobile result item
+      mobileResultItem.addEventListener("click", () => {
+        // Show loading spinner
+        loadingOverlay.classList.add("active");
+        loadingText.textContent = "Loading product details...";
+
+        // Simulate loading time
+        setTimeout(() => {
+          // Open the product modal with the selected product
+          quickView(product.id);
+
+          // Hide loading spinner
+          loadingOverlay.classList.remove("active");
+
+          // Close search results and clear search inputs
+          searchResults.classList.remove("active");
+          mobileSearchResults.classList.remove("active");
+          searchInput.value = "";
+          mobileSearchInput.value = "";
+        }, 800);
+      });
+
+      mobileSearchResults.appendChild(mobileResultItem);
+    });
+  }
+
+  // Show results
   mobileSearchResults.classList.add("active");
 }
 
 // Search event listeners
 searchInput.addEventListener("input", () => {
-  performSearch(searchInput.value);
+  handleSearch(searchInput.value);
 });
 
 searchButton.addEventListener("click", () => {
-  performSearch(searchInput.value);
+  handleSearch(searchInput.value);
 });
 
 searchInput.addEventListener("keypress", (e) => {
   if (e.key === "Enter") {
-    performSearch(searchInput.value);
+    handleSearch(searchInput.value);
   }
 });
 
 mobileSearchInput.addEventListener("input", () => {
-  performSearch(mobileSearchInput.value);
+  handleMobileSearch(mobileSearchInput.value);
 });
 
 mobileSearchButton.addEventListener("click", () => {
-  performSearch(mobileSearchInput.value);
+  handleMobileSearch(mobileSearchInput.value);
 });
 
 mobileSearchInput.addEventListener("keypress", (e) => {
   if (e.key === "Enter") {
-    performSearch(mobileSearchInput.value);
+    handleMobileSearch(mobileSearchInput.value);
   }
 });
 

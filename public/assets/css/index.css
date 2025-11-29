@@ -278,6 +278,31 @@ body {
   display: block;
 }
 
+.mobile-search-result-item {
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-search-result-item:hover {
+  background-color: var(--card-bg);
+}
+
+.mobile-search-result-item img {
+  width: 35px;
+  height: 35px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.mobile-search-result-item div {
+  flex: 1;
+  font-size: 13px;
+}
+
 /* Navigation Links */
 .nav-links {
   display: flex;
@@ -2575,6 +2600,7 @@ footer {
 
   .logo {
     flex: 0 1 auto;
+    padding-left: 1rem;
   }
 
   .header-icons {
