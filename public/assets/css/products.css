@@ -1950,9 +1950,9 @@ footer {
   .header-actions {
     gap: 1rem;
   }
-  .logo span {
+  .logo-text {
     display: block;
-    font-size: 15px;
+    font-size: 17px;
   }
   .mobile-footer {
     display: block;
@@ -1995,15 +1995,14 @@ footer {
     display: none;
   }
 
-  /* Show search container below header elements */
+  /* Hide desktop search on mobile */
   .search-bar {
-    order: 4;
-    flex: 0 0 100%;
-    max-width: 100%;
-    margin: 15px 0 0;
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-    padding: 5px;
+    display: none;
+  }
+
+  /* Show mobile search always on mobile */
+  .mobile-search-container {
+    display: block;
   }
 
   .action-icon {
@@ -2046,7 +2045,7 @@ footer {
     flex-wrap: wrap;
     align-items: center;
     padding: 5px 0;
-    gap: 10px;
+    gap: 5px;
   }
 
   .logo-container {
@@ -2059,7 +2058,22 @@ footer {
     margin: 0;
     padding-right: 10px;
     flex-wrap: nowrap;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+  }
+
+  .action-icon {
+    font-size: 20px;
+    padding: 3px;
+    position: relative;
+  }
+
+  .theme-toggle {
+    font-size: 1rem;
+    margin-right: 10px;
+  }
+
+  .theme-label {
+    display: none;
   }
 
   .header-content > .logo-container,
@@ -2381,6 +2395,31 @@ footer {
 }
 
 @media (max-width: 576px) {
+  .header-content {
+    gap: 2px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .action-icon {
+    font-size: 18px;
+  }
+
+  .theme-toggle {
+    font-size: 0.9rem;
+  }
+
+  .logo-text {
+    font-size: 14px;
+  }
+
+  .logo img {
+    width: 35px;
+    height: 35px;
+  }
+
   .product-card {
     width: 100%;
   }
@@ -2491,7 +2530,8 @@ footer {
 
 @media (max-width: 400px) {
   .header-content {
-    gap: 6px;
+    gap: 1px;
+    flex-wrap: nowrap;
   }
 
   .logo-container {
@@ -2500,12 +2540,25 @@ footer {
 
   .header-actions {
     flex: 0 1 auto;
-    gap: 10px;
+    gap: 8px;
   }
 
   .action-icon {
-    font-size: 18px;
+    font-size: 16px;
     padding: 0;
+  }
+
+  .theme-toggle {
+    font-size: 0.8rem;
+  }
+
+  .logo-text {
+    font-size: 12px;
+  }
+
+  .logo img {
+    width: 30px;
+    height: 30px;
   }
 
   .cart-count,
