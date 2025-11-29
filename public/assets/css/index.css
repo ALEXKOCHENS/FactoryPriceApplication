@@ -2563,7 +2563,7 @@ footer {
 
 @media (max-width: 768px) {
   .header {
-    padding: 8px 0;
+    padding: 8px 0 10px;
   }
 
   .header-container {
@@ -2601,7 +2601,7 @@ footer {
   .mobile-search-container {
     display: block;
     position: fixed;
-    top: 56px;
+    top: 60px;
     left: 0;
     right: 0;
     z-index: 999;
