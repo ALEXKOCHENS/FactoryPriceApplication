@@ -226,9 +226,8 @@ body {
 .mobile-search-container {
   display: none;
   width: 100%;
-  padding: 0.7rem 1rem 0.3rem; /* Increased top padding */
+  padding: 0 1rem 0.3rem;
   background: var(--secondary-bg);
-  border-top: 1px solid var(--border-color);
   position: relative;
 }
 
@@ -2600,10 +2599,11 @@ footer {
   /* Show mobile search always on mobile */
   .mobile-search-container {
     display: block;
-    position: fixed;
-    top: 60px;
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
+    width: 100%;
     z-index: 999;
   }
 
