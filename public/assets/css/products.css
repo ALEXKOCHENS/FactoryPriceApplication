@@ -2087,7 +2087,7 @@ footer {
 
   .header-actions {
     display: flex;
-    gap: 8px;
+    gap: 15px;
     margin: 0;
     padding-right: 10px;
     flex-wrap: nowrap;

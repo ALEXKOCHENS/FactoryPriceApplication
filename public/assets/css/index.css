@@ -3210,6 +3210,16 @@ footer {
   }
 }
 
+@media (max-width: 360px) {
+  .header-container {
+    padding: 3px 70px 3px 0;
+  }
+
+  .theme-toggle {
+    right: 20px;
+  }
+}
+
 @media (max-width: 344px) {
   .header-container {
     padding: 0 2.5rem 0 0.5rem;
