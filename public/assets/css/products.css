@@ -2099,6 +2099,7 @@ footer {
   }
 
   .action-icon {
+    gap: 10px;
     font-size: 1.1rem;
     padding: 3px;
     position: relative;

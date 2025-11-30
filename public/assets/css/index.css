@@ -411,10 +411,6 @@ body {
   display: flex;
   gap: 1.5rem;
   align-items: center;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
 }
 
 .icon-with-text {
