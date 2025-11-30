@@ -7443,6 +7443,19 @@ function updateCartAndWishlistCount() {
 
   cartCount.textContent = cartTotal;
   wishlistCount.textContent = wishlistTotal;
+
+  // Hide counts when they are 0
+  if (cartTotal === 0) {
+    cartCount.style.display = "none";
+  } else {
+    cartCount.style.display = "flex";
+  }
+
+  if (wishlistTotal === 0) {
+    wishlistCount.style.display = "none";
+  } else {
+    wishlistCount.style.display = "flex";
+  }
 }
 
 // ========== CART MODAL FUNCTIONALITY ==========
