@@ -74,6 +74,7 @@ body {
   margin: 0 auto;
   padding: 0 1.5rem;
   gap: 1.5rem;
+  position: relative;
 }
 
 .logo {
@@ -82,6 +83,7 @@ body {
   color: var(--accent-color);
   display: flex;
   align-items: center;
+  gap: 10px;
   transition: var(--transition);
   flex-shrink: 0;
 }
@@ -226,7 +228,7 @@ body {
 .mobile-search-container {
   display: none;
   width: 100%;
-  padding: 0.5rem 1rem 0.3rem;
+  padding: 1.8rem 1rem 0.3rem;
   background: var(--secondary-bg);
   position: relative;
 }
@@ -409,6 +411,10 @@ body {
   display: flex;
   gap: 1.5rem;
   align-items: center;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .icon-with-text {
@@ -2594,8 +2600,9 @@ footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    padding: 5px 0;
-    gap: 5px;
+    padding: 3px 50px 3px 0;
+    gap: 10px;
+    position: relative;
   }
 
   .logo {
@@ -2605,11 +2612,12 @@ footer {
 
   .header-icons {
     display: flex;
-    gap: 8px;
-    margin: 0;
+    gap: 12px;
+    margin: 0 0 0 -5px;
     padding-right: 10px;
     flex-wrap: nowrap;
     flex: 0 1 auto;
+    left: 65%;
   }
 
   /* Hide the mobile search toggle button */
@@ -2649,6 +2657,10 @@ footer {
 
   .theme-toggle {
     font-size: 1rem;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
   }
 
   .cart-count,
@@ -2885,13 +2897,15 @@ footer {
 @media (max-width: 576px) {
   .header-container {
     gap: 2px;
+    padding-right: 30px;
   }
 
   .header-icons {
-    gap: 5px;
+    gap: 8px;
   }
 
   .icon-with-text i {
+    margin-left: -20px;
     font-size: 1rem;
   }
 
@@ -2904,6 +2918,7 @@ footer {
   }
 
   .logo img {
+    margin-left: 2px;
     width: 35px;
     height: 35px;
   }
@@ -3186,6 +3201,20 @@ footer {
 
   h2 {
     font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 344px) {
+  .header-container {
+    padding: 0 2.5rem 0 0.5rem;
+  }
+
+  .header-icons {
+    gap: 2px;
+  }
+
+  .theme-toggle {
+    right: 5px;
   }
 }
 
