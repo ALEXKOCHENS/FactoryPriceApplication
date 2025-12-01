@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Data Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        #userInfo { background: #f5f5f5; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Dynamic Data Test</h1>
+    
+    <div class="test-section">
+        <h2>Authentication Test</h2>
+        <button onclick="testRegistration()">Test Registration</button>
+        <button onclick="testLogin()">Test Login</button>
+        <button onclick="testProfile()">Test Profile</button>
+        <button onclick="testLogout()">Test Logout</button>
+        <div id="authResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>User Information</h2>
+        <div id="userInfo">Not logged in</div>
+        <button onclick="loadUserData()">Refresh User Data</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Security Test</h2>
+        <button onclick="testTokenValidation()">Test Token Validation</button>
+        <button onclick="testUnauthorizedAccess()">Test Unauthorized Access</button>
+        <div id="securityResults"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        let currentToken = null;
+
+        function log(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            const timestamp = new Date().toLocaleTimeString();
+            element.innerHTML += `<div class="${type}">[${timestamp}] ${message}</div>`;
+        }
+
+        async function testRegistration() {
+            const testUser = {
+                name: 'Test User ' + Date.now(),
+                email: `test${Date.now()}@example.com`,
+                phone: '0777123456',
+                password: 'SecurePass123!'
+            };
+
+            try {
+                log('authResults', 'Starting registration...', 'info');
+                
+                // Pre-register
+                const response = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testUser)
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    log('authResults', '✅ Pre-registration successful', 'success');
+                    
+                    // Complete registration
+                    const completeResponse = await fetch(`${API_BASE}/auth/verify-registration`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            tempToken: data.data.tempToken,
+                            verificationCode: data.data.verificationCode
+                        })
+                    });
+
+                    const completeData = await completeResponse.json();
+                    
+                    if (completeData.success) {
+                        currentToken = completeData.accessToken;
+                        localStorage.setItem('accessToken', currentToken);
+                        localStorage.setItem('user', JSON.stringify(completeData.user));
+                        log('authResults', '✅ Registration completed successfully', 'success');
+                        loadUserData();
+                    } else {
+                        log('authResults', '❌ Registration completion failed: ' + completeData.message, 'error');
+                    }
+                } else {
+                    log('authResults', '❌ Registration failed: ' + data.message, 'error');
+                }
+            } catch (error) {
+                log('authResults', '❌ Registration error: ' + error.message, 'error');
+            }
+        }
+
+        async function testLogin() {
+            try {
+                log('authResults', 'Testing login with existing user...', 'info');
+                
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: 'testuser@example.com',
+                        password: 'SecurePass123!'
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentToken = data.accessToken;
+                    localStorage.setItem('accessToken', currentToken);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    log('authResults', '✅ Login successful', 'success');
+                    loadUserData();
+                } else {
+                    log('authResults', '❌ Login failed: ' + data.message, 'error');
+                }
+            } catch (error) {
+                log('authResults', '❌ Login error: ' + error.message, 'error');
+            }
+        }
+
+        async function testProfile() {
+            const token = currentToken || localStorage.getItem('accessToken');
+            
+            if (!token) {
+                log('authResults', '❌ No token available for profile test', 'error');
+                return;
+            }
+
+            try {
+                log('authResults', 'Fetching user profile...', 'info');
+                
+                const response = await fetch(`${API_BASE}/users/profile`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    log('authResults', '✅ Profile fetched successfully', 'success');
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    loadUserData();
+                } else {
+                    log('authResults', '❌ Profile fetch failed: ' + data.error, 'error');
+                }
+            } catch (error) {
+                log('authResults', '❌ Profile error: ' + error.message, 'error');
+            }
+        }
+
+        async function testLogout() {
+            const token = currentToken || localStorage.getItem('accessToken');
+            
+            try {
+                log('authResults', 'Logging out...', 'info');
+                
+                if (token) {
+                    await fetch(`${API_BASE}/auth/logout`, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                }
+
+                // Clear local data
+                currentToken = null;
+                localStorage.removeItem('accessToken');
+                localStorage.removeItem('user');
+                
+                log('authResults', '✅ Logged out successfully', 'success');
+                loadUserData();
+            } catch (error) {
+                log('authResults', '❌ Logout error: ' + error.message, 'error');
+            }
+        }
+
+        function loadUserData() {
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            const token = localStorage.getItem('accessToken');
+            
+            if (user && token) {
+                document.getElementById('userInfo').innerHTML = `
+                    <h3>👤 Logged in as: ${user.name}</h3>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>Phone:</strong> ${user.phone || 'Not set'}</p>
+                    <p><strong>Wallet Balance:</strong> UGX ${user.walletBalance?.toLocaleString() || '0'}</p>
+                    <p><strong>Membership:</strong> ${user.membership || 'Basic'}</p>
+                    <p><strong>Points:</strong> ${user.points || 0}</p>
+                    <p><strong>Orders:</strong> ${user.orderCount || 0}</p>
+                    <p><strong>Email Verified:</strong> ${user.isEmailVerified ? '✅' : '❌'}</p>
+                    <p><strong>Join Date:</strong> ${new Date(user.joinDate).toLocaleDateString()}</p>
+                `;
+            } else {
+                document.getElementById('userInfo').innerHTML = '<p>🚫 Not logged in</p>';
+            }
+        }
+
+        async function testTokenValidation() {
+            const token = localStorage.getItem('accessToken');
+            
+            if (!token) {
+                log('securityResults', '❌ No token to validate', 'error');
+                return;
+            }
+
+            try {
+                log('securityResults', 'Validating token...', 'info');
+                
+                const response = await fetch(`${API_BASE}/users/profile`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.status === 401) {
+                    log('securityResults', '✅ Token properly rejected (expired/invalid)', 'success');
+                } else if (response.ok) {
+                    log('securityResults', '✅ Token is valid', 'success');
+                } else {
+                    log('securityResults', '⚠️ Unexpected response: ' + response.status, 'info');
+                }
+            } catch (error) {
+                log('securityResults', '❌ Token validation error: ' + error.message, 'error');
+            }
+        }
+
+        async function testUnauthorizedAccess() {
+            try {
+                log('securityResults', 'Testing unauthorized access...', 'info');
+                
+                const response = await fetch(`${API_BASE}/users/profile`, {
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.status === 401) {
+                    log('securityResults', '✅ Unauthorized access properly blocked', 'success');
+                } else {
+                    log('securityResults', '❌ Security issue: unauthorized access allowed', 'error');
+                }
+            } catch (error) {
+                log('securityResults', '❌ Unauthorized access test error: ' + error.message, 'error');
+            }
+        }
+
+        // Load user data on page load
+        document.addEventListener('DOMContentLoaded', loadUserData);
+    </script>
+</body>
+</html>

@@ -31,17 +31,30 @@ function clearAuthData() {
     localStorage.removeItem('user');
 }
 
-// Logout function
+// Secure logout function
 async function logout() {
     try {
-        await fetch(`${API_BASE_URL}/auth/logout`, {
-            method: 'POST',
-            credentials: 'include'
-        });
+        const token = localStorage.getItem('accessToken');
+        if (token) {
+            await fetch(`${API_BASE_URL}/auth/logout`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include'
+            });
+        }
     } catch (error) {
         console.error('Logout error:', error);
     } finally {
+        // Clear all authentication data
         clearAuthData();
+        
+        // Clear any cached user data
+        sessionStorage.clear();
+        
+        // Redirect to home page
         window.location.href = 'index.html';
     }
 }
@@ -59,68 +72,159 @@ function requireAuth(options = {}) {
     return true;
 }
 
-// Update user interface with user data
+// Enhanced user interface update with security checks
 function updateUserInterface() {
     if (!isAuthenticated()) {
-        // Show login/register options
+        // Clear any displayed user data for security
+        clearUserInterface();
         return;
     }
     
     const user = getCurrentUser();
-    if (!user) return;
+    if (!user) {
+        clearUserInterface();
+        return;
+    }
+    
+    // Validate user data before displaying
+    if (!user.email || !user.name) {
+        console.warn('Invalid user data detected');
+        clearAuthData();
+        return;
+    }
     
     // Update user name displays
     const nameElements = [
         'mobile-user-name',
-        'desktop-user-name'
+        'desktop-user-name',
+        'userName'
     ];
     
     nameElements.forEach(id => {
         const element = document.getElementById(id);
         if (element) {
-            element.textContent = user.name || 'Not set';
+            element.textContent = sanitizeText(user.name) || 'Not set';
         }
     });
     
     // Update email displays
     const emailElements = [
         'mobile-user-email', 
-        'desktop-user-email'
+        'desktop-user-email',
+        'mobileUserEmail',
+        'desktopUserEmail'
     ];
     
     emailElements.forEach(id => {
         const element = document.getElementById(id);
         if (element) {
-            element.textContent = user.email || 'Not set';
-        }
-    });
-    
-    // Update phone displays
-    const phoneElements = [
-        'mobile-user-phone',
-        'desktop-user-phone'
-    ];
-    
-    phoneElements.forEach(id => {
-        const element = document.getElementById(id);
-        if (element) {
-            element.textContent = user.phone || 'Not set';
+            element.textContent = sanitizeText(user.email) || 'Not set';
         }
     });
 }
 
-// Initialize authentication on page load
+// Clear user interface for security
+function clearUserInterface() {
+    const elementsTolear = [
+        'userName', 'mobileUserName', 'desktopUserName',
+        'mobileUserEmail', 'desktopUserEmail',
+        'walletBalance', 'mobileWalletBalance', 'desktopWalletBalance',
+        'orderCount', 'pointsCount'
+    ];
+    
+    elementsTolear.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.textContent = 'Not available';
+        }
+    });
+    
+    // Reset badge
+    const badge = document.querySelector('.badge');
+    if (badge) {
+        badge.textContent = 'Guest';
+        badge.style.backgroundColor = '#6b7280';
+    }
+}
+
+// Sanitize text to prevent XSS
+function sanitizeText(text) {
+    if (!text) return '';
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// Enhanced authentication initialization with security checks
 document.addEventListener('DOMContentLoaded', function() {
+    // Check for token expiration
+    checkTokenExpiration();
+    
     const isAccountPage = window.location.pathname.includes('useracc.html');
-    const userIsAuthenticated = requireAuth({ redirectToLogin: !isAccountPage });
+    const userIsAuthenticated = requireAuth({ redirectToLogin: false });
     
     if (isAccountPage && !userIsAuthenticated) {
-        // Allow the account page to load for guests without forcing the login screen.
-        // The page itself contains prompts/modals for authentication when needed.
-        updateUserInterface();
+        // Clear any existing user data and show guest interface
+        clearUserInterface();
         return;
     }
     
-    // Update interface for all pages (will no-op for guests)
+    // Update interface for authenticated users
     updateUserInterface();
+    
+    // Set up periodic token validation
+    setInterval(checkTokenExpiration, 60000); // Check every minute
 });
+
+// Check token expiration and refresh if needed
+function checkTokenExpiration() {
+    const token = localStorage.getItem('accessToken');
+    if (!token) return;
+    
+    try {
+        const payload = JSON.parse(atob(token.split('.')[1]));
+        const currentTime = Date.now() / 1000;
+        
+        // If token expires in less than 5 minutes, try to refresh
+        if (payload.exp - currentTime < 300) {
+            refreshTokenIfNeeded();
+        }
+    } catch (error) {
+        console.error('Invalid token format');
+        clearAuthData();
+    }
+}
+
+// Refresh token if needed
+async function refreshTokenIfNeeded() {
+    const refreshToken = localStorage.getItem('refreshToken');
+    if (!refreshToken) {
+        clearAuthData();
+        return;
+    }
+    
+    try {
+        const response = await fetch(`${API_BASE_URL}/auth/refresh-token`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ refreshToken })
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            if (data.success) {
+                localStorage.setItem('accessToken', data.accessToken);
+                if (data.refreshToken) {
+                    localStorage.setItem('refreshToken', data.refreshToken);
+                }
+            }
+        } else {
+            clearAuthData();
+        }
+    } catch (error) {
+        console.error('Token refresh failed:', error);
+        clearAuthData();
+    }
+}

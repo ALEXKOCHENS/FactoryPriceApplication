@@ -81,7 +81,7 @@
               <i class="far fa-heart"></i>
               <span class="wishlist-count">0</span>
             </div>
-            <div class="action-icon" id="cart-icon">
+            <div class="action-icon" id="cart-icon" style="margin-right: 8px;">
               <i class="fas fa-shopping-cart"></i>
               <span class="cart-count">0</span>
             </div>
@@ -645,6 +645,17 @@
         </div>
       </div>
     </div>
+
+    <style>
+      @media (max-width: 768px) {
+        .header-actions {
+          margin-right: 10px !important;
+        }
+        #cart-icon {
+          margin-right: 8px !important;
+        }
+      }
+    </style>
     <script src="assets/js/products.js"></script>
     <script>
       // Theme toggle functionality for products page

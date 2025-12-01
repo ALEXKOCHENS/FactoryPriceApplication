@@ -7,9 +7,8 @@ const { authLimiter, adminCreationLimiter, verificationLimiter } = require('../m
 const router = express.Router();
 
 // Public routes (no authentication required)
-router.post('/login', authLimiter, AdminController.login);
-router.get('/verify', verificationLimiter, AdminController.verifyAdmin);
-router.post('/verify', verificationLimiter, AdminController.verifyAdmin);
+router.post('/login', authLimiter, AdminController.adminLogin);
+router.post('/refresh', AdminController.adminRefreshToken);
 
 // Protected routes (authentication required)
 router.use(authenticateToken);
@@ -19,9 +18,6 @@ router.use(requireAdmin);
 router.post('/create', requireSuperAdmin, adminCreationLimiter, AdminController.createAdmin);
 router.get('/list', requireSuperAdmin, AdminController.getAllAdmins);
 router.patch('/suspend/:adminId', requireSuperAdmin, AdminController.suspendAdmin);
-
-// General admin routes
-router.post('/logout', AdminController.logout);
 
 // Health check for admin routes
 router.get('/health', (req, res) => {

@@ -17,7 +17,7 @@ const rateLimiting = {
   // Strict limit for auth endpoints
   auth: createRateLimit(
     15 * 60 * 1000,
-    5,
+    20,
     "Too many authentication attempts, please try again later."
   ),
 

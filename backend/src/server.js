@@ -226,10 +226,15 @@ process.on("SIGTERM", () =>
 process.on("SIGINT", () => console.log("SIGINT received, shutting down"));
 
 // === Start Server ===
-app.listen(PORT, () => {
+const ensureSuperAdmin = require('../../scripts/ensure_super_admin');
+
+app.listen(PORT, async () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
   console.log(`Base URL: ${BASE_URL}`);
   console.log("Security: Maximum protection enabled");
   console.log("Rate limiting: Active");
+  
+  // Ensure super admin exists on startup
+  await ensureSuperAdmin();
 });

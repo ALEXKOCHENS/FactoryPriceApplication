@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Dashboard Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .stat-card { 
+            background: #f5f5f5; 
+            padding: 20px; 
+            margin: 10px; 
+            border-radius: 8px; 
+            display: inline-block;
+            min-width: 200px;
+        }
+        .stat-value { font-size: 2em; font-weight: bold; color: #333; }
+        .stat-title { color: #666; margin-bottom: 10px; }
+        button { 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            margin: 10px;
+        }
+        button:hover { background: #0056b3; }
+        .loading { color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>Dashboard Statistics Test</h1>
+    
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-title">Total Users</div>
+            <div class="stat-value" id="userCount">Loading...</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-title">Total Admins</div>
+            <div class="stat-value" id="adminCount">Loading...</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-title">Total Orders</div>
+            <div class="stat-value" id="orderCount">Loading...</div>
+        </div>
+    </div>
+    
+    <div>
+        <button onclick="loadStats()">Refresh Stats</button>
+        <button onclick="createTestUser()">Create Test User</button>
+        <button onclick="deleteTestUsers()">Delete Test Users</button>
+    </div>
+    
+    <div id="status"></div>
+
+    <script>
+        async function loadStats() {
+            try {
+                document.getElementById('status').innerHTML = '<span class="loading">Loading statistics...</span>';
+                
+                // Direct database query simulation
+                const response = await fetch('/api/admin/test-stats');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('userCount').textContent = data.stats.users;
+                    document.getElementById('adminCount').textContent = data.stats.admins;
+                    document.getElementById('orderCount').textContent = data.stats.orders;
+                    document.getElementById('status').innerHTML = '<span style="color: green;">✓ Stats updated successfully</span>';
+                } else {
+                    document.getElementById('status').innerHTML = '<span style="color: red;">✗ Failed to load stats</span>';
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+                document.getElementById('status').innerHTML = '<span style="color: red;">✗ Network error</span>';
+            }
+        }
+        
+        async function createTestUser() {
+            try {
+                document.getElementById('status').innerHTML = '<span class="loading">Creating test user...</span>';
+                
+                const response = await fetch('/api/auth/pre-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: 'Test User ' + Date.now(),
+                        email: 'test' + Date.now() + '@example.com',
+                        password: 'password123'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Complete registration
+                    const verifyResponse = await fetch('/api/auth/verify-registration', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            tempToken: data.data.tempToken,
+                            verificationCode: data.data.verificationCode
+                        })
+                    });
+                    
+                    if (verifyResponse.ok) {
+                        document.getElementById('status').innerHTML = '<span style="color: green;">✓ Test user created successfully</span>';
+                        setTimeout(loadStats, 1000); // Refresh stats after 1 second
+                    }
+                } else {
+                    document.getElementById('status').innerHTML = '<span style="color: red;">✗ Failed to create user</span>';
+                }
+            } catch (error) {
+                console.error('Error creating user:', error);
+                document.getElementById('status').innerHTML = '<span style="color: red;">✗ Error creating user</span>';
+            }
+        }
+        
+        async function deleteTestUsers() {
+            try {
+                document.getElementById('status').innerHTML = '<span class="loading">Deleting test users...</span>';
+                
+                const response = await fetch('/api/admin/delete-test-users', {
+                    method: 'POST'
+                });
+                
+                if (response.ok) {
+                    document.getElementById('status').innerHTML = '<span style="color: green;">✓ Test users deleted</span>';
+                    setTimeout(loadStats, 1000);
+                } else {
+                    document.getElementById('status').innerHTML = '<span style="color: red;">✗ Failed to delete test users</span>';
+                }
+            } catch (error) {
+                console.error('Error deleting users:', error);
+                document.getElementById('status').innerHTML = '<span style="color: red;">✗ Error deleting users</span>';
+            }
+        }
+        
+        // Load stats on page load
+        document.addEventListener('DOMContentLoaded', loadStats);
+        
+        // Auto-refresh every 10 seconds
+        setInterval(loadStats, 10000);
+    </script>
+</body>
+</html>

@@ -55,6 +55,11 @@ class AdminManagement {
       }
     } catch (error) {
       console.error('Error loading current admin:', error);
+      // If token is invalid, redirect to login
+      if (error.status === 401) {
+        localStorage.removeItem('adminToken');
+        window.location.href = '/admin/adminlogin.html';
+      }
     }
   }
 
@@ -147,10 +152,11 @@ class AdminManagement {
     const statusBadge = this.getStatusBadge(admin.status);
     const lastLogin = admin.last_login ? new Date(admin.last_login).toLocaleString() : 'Never';
     const createdAt = new Date(admin.created_at).toLocaleDateString();
+    const adminId = admin.admin_id || admin.id;
     
     row.innerHTML = `
-      <td>#${admin.admin_id.substring(0, 8)}</td>
-      <td>${admin.first_name} ${admin.last_name}</td>
+      <td>#${adminId.toString().substring(0, 8)}</td>
+      <td>${admin.first_name || ''} ${admin.last_name || ''}</td>
       <td>${admin.email}</td>
       <td>${this.formatRole(admin.role)}</td>
       <td>${statusBadge}</td>
@@ -183,19 +189,20 @@ class AdminManagement {
 
   getActionButtons(admin, containerId) {
     const buttons = [];
+    const adminId = admin.admin_id || admin.id;
     
     // Edit button (always available)
-    buttons.push(`<button class="action-btn btn-primary" onclick="adminManagement.editAdmin('${admin.admin_id}')"><i class="fas fa-edit"></i></button>`);
+    buttons.push(`<button class="action-btn btn-primary" onclick="adminManagement.editAdmin('${adminId}')"><i class="fas fa-edit"></i></button>`);
     
     if (admin.status === 'active') {
-      buttons.push(`<button class="action-btn btn-warning" onclick="adminManagement.suspendAdmin('${admin.admin_id}')"><i class="fas fa-pause"></i></button>`);
+      buttons.push(`<button class="action-btn btn-warning" onclick="adminManagement.suspendAdmin('${adminId}')"><i class="fas fa-pause"></i></button>`);
     } else if (admin.status === 'suspended') {
-      buttons.push(`<button class="action-btn btn-success" onclick="adminManagement.activateAdmin('${admin.admin_id}')"><i class="fas fa-play"></i></button>`);
+      buttons.push(`<button class="action-btn btn-success" onclick="adminManagement.activateAdmin('${adminId}')"><i class="fas fa-play"></i></button>`);
     }
     
     // Don't show delete for super admin
     if (admin.role !== 'SUPER_ADMIN') {
-      buttons.push(`<button class="action-btn btn-danger" onclick="adminManagement.deleteAdmin('${admin.admin_id}')"><i class="fas fa-trash"></i></button>`);
+      buttons.push(`<button class="action-btn btn-danger" onclick="adminManagement.deleteAdmin('${adminId}')"><i class="fas fa-trash"></i></button>`);
     }
     
     return buttons.join('');

@@ -20,6 +20,7 @@ app.use(helmet(securityConfig.helmetConfig));
 app.use(cors(securityConfig.corsOptions));
 app.use(xss());
 app.use(hpp());
+app.use(require("../middleware/security/sanitizeInput"));
 
 // Body parsing middleware
 app.use(express.json({ limit: "10mb" }));

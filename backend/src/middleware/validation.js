@@ -1,48 +1,42 @@
-const { body } = require("express-validator");
+const registerValidation = (req, res, next) => {
+  const { email, password, firstName, lastName } = req.body;
+  
+  if (!email || !password || !firstName || !lastName) {
+    return res.status(400).json({
+      success: false,
+      error: "All fields are required"
+    });
+  }
+  
+  if (password.length < 6) {
+    return res.status(400).json({
+      success: false,
+      error: "Password must be at least 6 characters"
+    });
+  }
+  
+  next();
+};
 
-const registerValidation = [
-  body("name")
-    .trim()
-    .isLength({ min: 2, max: 255 })
-    .withMessage("Name must be between 2 and 255 characters")
-    .matches(/^[a-zA-Z\s]+$/)
-    .withMessage("Name can only contain letters and spaces"),
+const loginValidation = (req, res, next) => {
+  const { email, password } = req.body;
+  
+  if (!email || !password) {
+    return res.status(400).json({
+      success: false,
+      error: "Email and password are required"
+    });
+  }
+  
+  next();
+};
 
-  body("email")
-    .isEmail()
-    .normalizeEmail()
-    .withMessage("Please provide a valid email address"),
-
-  body("phone")
-    .optional()
-    .matches(/^(077|078|0700|0701|0702|0703|0704|0705|0706)\d{7}$/)
-    .withMessage("Please provide a valid Ugandan phone number"),
-
-  body("password")
-    .isLength({ min: 5 })
-    .withMessage("Password must be at least 5 characters long"),
-];
-
-const loginValidation = [
-  body("email")
-    .isEmail()
-    .normalizeEmail()
-    .withMessage("Please provide a valid email address"),
-
-  body("password").notEmpty().withMessage("Password is required"),
-];
-
-const verifyEmailValidation = [
-  body("userId").isInt({ min: 1 }).withMessage("Valid user ID is required"),
-
-  body("code")
-    .isLength({ min: 6, max: 6 })
-    .isNumeric()
-    .withMessage("Verification code must be 6 digits"),
-];
+const verifyEmailValidation = (req, res, next) => {
+  next();
+};
 
 module.exports = {
   registerValidation,
   loginValidation,
-  verifyEmailValidation,
+  verifyEmailValidation
 };

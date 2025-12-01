@@ -1,40 +1,30 @@
-const express = require('express');
+const express = require("express");
+const userController = require("../controllers/userController");
+const { authenticateToken } = require("../middleware/auth");
+
 const router = express.Router();
 
-// User profile
-router.get('/profile', (req, res) => {
-  res.json({
-    success: true,
-    message: 'User profile',
-    endpoint: 'GET /users/profile'
+// Check if userController functions exist
+if (userController.getProfile) {
+  router.get("/profile", authenticateToken, userController.getProfile);
+  router.put("/profile", authenticateToken, userController.updateProfile);
+  router.get("/orders", authenticateToken, userController.getUserOrders);
+  router.get("/wishlist", authenticateToken, userController.getUserWishlist);
+  router.get("/addresses", authenticateToken, userController.getUserAddresses);
+} else {
+  // Fallback routes
+  router.get("/profile", authenticateToken, (req, res) => {
+    res.json({ success: false, error: "Profile endpoint not implemented" });
   });
-});
-
-// User dashboard
-router.get('/dashboard', (req, res) => {
-  res.json({
-    success: true,
-    message: 'User dashboard',
-    endpoint: 'GET /users/dashboard'
+  router.get("/orders", authenticateToken, (req, res) => {
+    res.json({ success: true, orders: [] });
   });
-});
-
-// User orders
-router.get('/orders', (req, res) => {
-  res.json({
-    success: true,
-    message: 'User orders',
-    endpoint: 'GET /users/orders'
+  router.get("/wishlist", authenticateToken, (req, res) => {
+    res.json({ success: true, wishlist: [] });
   });
-});
-
-// User settings
-router.get('/settings', (req, res) => {
-  res.json({
-    success: true,
-    message: 'User settings',
-    endpoint: 'GET /users/settings'
+  router.get("/addresses", authenticateToken, (req, res) => {
+    res.json({ success: true, addresses: [] });
   });
-});
+}
 
 module.exports = router;

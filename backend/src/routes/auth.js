@@ -1,10 +1,5 @@
 const express = require("express");
-const authController = require("../controllers/authController");
-const {
-  registerValidation,
-  loginValidation,
-  verifyEmailValidation,
-} = require("../middleware/validation");
+const userAuthController = require("../../../controllers/auth/userAuthController");
 const advancedRateLimit = require("../middleware/advancedRateLimit");
 
 const router = express.Router();
@@ -13,63 +8,40 @@ const router = express.Router();
 router.post(
   "/pre-register",
   advancedRateLimit.createLimiter("auth-register"),
-  registerValidation,
-  authController.preRegister
+  userAuthController.validateRegistration,
+  userAuthController.preRegister
 );
 
 // Complete registration after OTP verification
 router.post(
-  "/complete-registration",
+  "/verify-registration",
   advancedRateLimit.createLimiter("auth-verify"),
-  authController.completeRegistration
+  userAuthController.verifyAndRegister
 );
 
 // Legacy registration endpoint - redirects to pre-register
 router.post(
   "/register",
   advancedRateLimit.createLimiter("auth-register"),
-  registerValidation,
-  authController.preRegister
-);
-
-// Email verification endpoint
-router.post(
-  "/verify-email",
-  advancedRateLimit.createLimiter("auth-verify"),
-  verifyEmailValidation,
-  authController.verifyEmail
+  userAuthController.validateRegistration,
+  userAuthController.preRegister
 );
 
 // Login endpoint with brute force protection
 router.post(
   "/login",
   advancedRateLimit.createLimiter("auth-login"),
-  loginValidation,
-  authController.login
+  userAuthController.login
 );
 
-// Logout endpoint (no rate limit needed)
-router.post("/logout", authController.logout);
-
-// Resend verification code
+// Token refresh endpoint
 router.post(
-  "/resend-verification",
-  advancedRateLimit.createLimiter("auth-verify"),
-  authController.resendVerification
+  "/refresh-token",
+  advancedRateLimit.createLimiter("auth-refresh"),
+  userAuthController.refreshToken
 );
 
-// Forgot password
-router.post(
-  "/forgot-password",
-  advancedRateLimit.createLimiter("auth-register"),
-  authController.forgotPassword
-);
-
-// Reset password
-router.post(
-  "/reset-password",
-  advancedRateLimit.createLimiter("auth-verify"),
-  authController.resetPassword
-);
+// Logout endpoint
+router.post("/logout", userAuthController.logout);
 
 module.exports = router;

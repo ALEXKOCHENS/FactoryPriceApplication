@@ -7,25 +7,20 @@ module.exports = {
       connectionString: process.env.DATABASE_URL,
       ssl: { rejectUnauthorized: false },
     },
-    migrations: {
-      directory: "./db/migrations",
-    },
-    seeds: {
-      directory: "./db/seeds",
-    },
+    migrations: { directory: "./db/migrations" },
+    seeds: { directory: "./db/seeds" },
   },
 
   production: {
     client: "postgresql",
     connection: {
       connectionString: process.env.DATABASE_URL,
-      ssl: { rejectUnauthorized: false },
+      ssl: {
+        require: true,
+        rejectUnauthorized: false,   // ⬅ IMPORTANT FIX
+      },
     },
-    migrations: {
-      directory: "./db/migrations",
-    },
-    seeds: {
-      directory: "./db/seeds",
-    },
+    migrations: { directory: "./db/migrations" },
+    seeds: { directory: "./db/seeds" },
   },
 };

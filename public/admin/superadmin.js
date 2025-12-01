@@ -395,7 +395,7 @@ async function createAdminAccount(formData) {
   
   const data = await response.json();
   
-  if (!data.success) {
+  if (!response.ok || !data.success) {
     throw new Error(data.error || 'Failed to create admin');
   }
   
@@ -470,6 +470,16 @@ let salesChart, revenueChart, trafficChart, demographicsChart, performanceChart;
 // Initialize the dashboard when page loads
 document.addEventListener("DOMContentLoaded", function () {
   initCharts();
+  
+  // Initialize admin management if user is authenticated
+  if (localStorage.getItem('adminToken')) {
+    // Initialize admin management after a short delay to ensure DOM is ready
+    setTimeout(() => {
+      if (window.adminManagement) {
+        window.adminManagement.loadAllAdmins();
+      }
+    }, 500);
+  }
   
   // Close modals when clicking outside
   window.addEventListener('click', function(event) {

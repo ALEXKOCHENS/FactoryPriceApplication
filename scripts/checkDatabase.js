@@ -9,7 +9,7 @@ const checkDatabase = async () => {
 
   try {
     await client.connect();
-    console.log('🔍 Checking existing database tables...\n');
+    console.log('Checking existing database tables..');
 
     // Get all tables
     const tablesResult = await client.query(`
@@ -19,9 +19,9 @@ const checkDatabase = async () => {
       ORDER BY table_name;
     `);
 
-    console.log('📋 Existing Tables:');
+    console.log('Existing Tables:');
     tablesResult.rows.forEach(row => {
-      console.log(`   • ${row.table_name}`);
+      console.log(`${row.table_name}`);
     });
 
     // Check each table structure
@@ -35,18 +35,18 @@ const checkDatabase = async () => {
         ORDER BY ordinal_position;
       `, [tableName]);
 
-      console.log(`\n🔧 ${tableName} structure:`);
+      console.log(`${tableName} structure:`);
       columnsResult.rows.forEach(col => {
-        console.log(`   - ${col.column_name}: ${col.data_type} ${col.is_nullable === 'NO' ? 'NOT NULL' : 'NULL'}`);
+        console.log(`${col.column_name}: ${col.data_type} ${col.is_nullable === 'NO' ? 'NOT NULL' : 'NULL'}`);
       });
 
       // Check row count
       const countResult = await client.query(`SELECT COUNT(*) FROM "${tableName}"`);
-      console.log(`   📊 Rows: ${countResult.rows[0].count}`);
+      console.log(`Rows: ${countResult.rows[0].count}`);
     }
 
   } catch (error) {
-    console.error('❌ Database check failed:', error);
+    console.error('Database check failed:', error);
   } finally {
     await client.end();
   }

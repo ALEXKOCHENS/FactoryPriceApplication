@@ -94,13 +94,57 @@
         transform: translateX(26px);
       }
 
-      /* Mobile account grid styling */
+      /* Mobile responsiveness */
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        overflow-x: hidden;
+        width: 100%;
+      }
+
       @media (max-width: 768px) {
+        /* Full width header fix */
+        .mobile-header {
+          width: 100vw;
+          margin: 0;
+          padding: 1rem;
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          z-index: 1000;
+          background: var(--card-bg);
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .mobile-container {
+          width: 100%;
+          max-width: 100vw;
+          padding: 0;
+          margin: 0;
+          padding-top: 80px;
+        }
+
+        .mobile-container > section {
+          padding: 0 0.75rem;
+          width: 100%;
+        }
+
+        .mobile-support-buttons {
+          margin: 1rem 0;
+          padding: 0 0.75rem;
+          width: 100%;
+        }
+
         .mobile-account-grid {
           display: grid;
           grid-template-columns: 1fr;
-          gap: 1rem;
+          gap: 0.75rem;
           margin-bottom: 2rem;
+          width: 100%;
         }
 
         .mobile-account-section {
@@ -113,30 +157,62 @@
           cursor: pointer;
           transition: var(--transition);
           border: 1px solid var(--border-color);
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+          width: 100%;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .mobile-account-section::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 3px;
+          background: var(--accent-color);
+          transform: scaleY(0);
+          transition: transform 0.3s ease;
         }
 
         .mobile-account-section:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          transform: translateY(-3px);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .mobile-account-section:hover::before {
+          transform: scaleY(1);
+        }
+
+        .mobile-account-section:active {
+          transform: translateY(-1px);
         }
 
         .mobile-section-icon {
-          font-size: 1.2rem;
+          font-size: 1.3rem;
           color: var(--accent-color);
-          min-width: 30px;
+          min-width: 35px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(255, 215, 0, 0.1);
+          border-radius: 8px;
+          width: 35px;
+          height: 35px;
         }
 
         .mobile-section-content h4 {
           margin-bottom: 0.25rem;
           color: var(--text-primary);
-          font-size: 0.9rem;
+          font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+          line-height: 1.2;
         }
 
         .mobile-section-content p {
           color: var(--text-secondary);
-          font-size: 0.8rem;
+          font-size: clamp(0.7rem, 2vw, 0.8rem);
           margin: 0;
+          line-height: 1.3;
         }
 
         .mobile-detail-section {
@@ -151,9 +227,10 @@
         .mobile-detail-card {
           background: var(--card-bg);
           border-radius: var(--border-radius);
-          padding: 1rem;
+          padding: 0.75rem;
           border: 1px solid var(--border-color);
           box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          width: 100%;
         }
 
         .mobile-order-item {
@@ -173,7 +250,7 @@
         }
 
         .mobile-balance-amount {
-          font-size: 2rem;
+          font-size: clamp(1.5rem, 6vw, 2rem);
           font-weight: 700;
           color: var(--accent-color);
           margin: 0.5rem 0;
@@ -192,6 +269,10 @@
 
         .mobile-wishlist-item img {
           border-radius: var(--border-radius);
+          width: 50px;
+          height: 50px;
+          object-fit: cover;
+          flex-shrink: 0;
         }
 
         .mobile-item-details h5 {
@@ -225,7 +306,104 @@
         }
 
         .order-item {
-          border-radius: 4px;
+          border-radius: var(--border-radius);
+          padding: 0.75rem;
+        }
+
+        .card {
+          border-radius: var(--border-radius);
+          padding: 0.75rem;
+          margin: 0.5rem 0;
+        }
+
+        /* Professional Mobile Dashboard Styling */
+        .profile-hero {
+          background: linear-gradient(135deg, var(--card-bg) 0%, var(--secondary-bg) 100%);
+          border: 1px solid var(--border-color);
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+          text-align: center;
+          position: relative;
+          overflow: hidden;
+          padding: 1.5rem 1rem;
+        }
+
+        .profile-hero::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 3px;
+          background: linear-gradient(90deg, var(--accent-color), #ffa500, var(--accent-color));
+        }
+
+        .profile-pic {
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          border: 3px solid var(--accent-color);
+          margin-bottom: 1rem;
+          margin-top: 1rem;
+          box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .badge {
+          display: inline-block;
+          padding: 0.25rem 0.75rem;
+          font-size: 0.75rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+          box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+        }
+
+        .profile-hero h2 {
+          font-size: clamp(1.2rem, 4vw, 1.5rem);
+          font-weight: 700;
+          margin-bottom: 1rem;
+          color: var(--text-primary);
+        }
+
+        .profile-stats {
+          background: var(--secondary-bg);
+          border-radius: var(--border-radius);
+          padding: 1rem;
+          margin-top: 1rem;
+          border: 1px solid var(--border-color);
+        }
+
+        .stat-item {
+          position: relative;
+        }
+
+        .stat-item::after {
+          content: '';
+          position: absolute;
+          right: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 1px;
+          height: 60%;
+          background: var(--border-color);
+        }
+
+        .stat-item:last-child::after {
+          display: none;
+        }
+
+        .stat-value {
+          color: var(--accent-color);
+          font-weight: 700;
+        }
+
+        .stat-label {
+          color: var(--text-secondary);
+          font-weight: 500;
+        }
+
+        .card-sm {
+          border-radius: var(--border-radius);
+          padding: 0.5rem;
         }
 
         .mobile-support-buttons {
@@ -237,9 +415,9 @@
 
         .support-btn {
           flex: 1;
-          padding: 0.75rem;
+          padding: clamp(0.5rem, 2vw, 0.75rem);
           border: none;
-          border-radius: 4px;
+          border-radius: var(--border-radius);
           font-weight: 600;
           text-decoration: none;
           display: flex;
@@ -249,6 +427,8 @@
           transition: var(--transition);
           position: relative;
           overflow: hidden;
+          font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+          min-height: 44px;
         }
 
         .support-btn span {
@@ -289,6 +469,121 @@
         .livechat-btn {
           background: var(--card-bg);
           border: 1px solid var(--border-color);
+        }
+
+        .btn {
+          padding: clamp(0.5rem, 2vw, 0.75rem) clamp(0.75rem, 3vw, 1rem);
+          font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+          min-height: 44px;
+          width: 100%;
+          border-radius: var(--border-radius);
+        }
+
+        .wallet-actions {
+          display: flex;
+          gap: 0.5rem;
+          flex-wrap: wrap;
+        }
+
+        .wallet-actions .btn {
+          flex: 1;
+          min-width: 120px;
+        }
+
+        /* Profile stats responsive */
+        .profile-stats {
+          display: flex;
+          justify-content: space-around;
+          gap: 0.5rem;
+          flex-wrap: wrap;
+        }
+
+        .stat-item {
+          text-align: center;
+          flex: 1;
+          min-width: 80px;
+        }
+
+        .stat-value {
+          font-size: clamp(0.9rem, 3vw, 1.1rem);
+          font-weight: 600;
+        }
+
+        .stat-label {
+          font-size: clamp(0.7rem, 2vw, 0.8rem);
+        }
+
+        /* Auth Buttons like LiveChat/WhatsApp */
+        .auth-buttons-container {
+          display: flex;
+          gap: 0.5rem;
+          margin: 1rem 0;
+          padding: 0 0.75rem;
+          width: 100%;
+        }
+
+        .auth-btn {
+          flex: 1;
+          padding: clamp(0.5rem, 2vw, 0.75rem);
+          border: none;
+          border-radius: var(--border-radius);
+          font-weight: 600;
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+          transition: var(--transition);
+          position: relative;
+          overflow: hidden;
+          font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+          min-height: 44px;
+          background: var(--card-bg);
+          border: 1px solid var(--border-color);
+        }
+
+        .auth-btn span {
+          background: linear-gradient(
+            45deg,
+            #ff6b6b,
+            #4ecdc4,
+            #45b7d1,
+            #96ceb4,
+            #feca57,
+            #ff9ff3,
+            #54a0ff
+          );
+          background-size: 400% 400%;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          animation: gradientCarousel 3s ease-in-out infinite;
+        }
+
+        .auth-prompt {
+          color: var(--text-secondary);
+          font-size: 0.85rem;
+          text-align: center;
+          margin: 1rem 0 0 0;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+          .auth-btn {
+            padding: 1rem;
+            font-size: 0.95rem;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .auth-btn {
+            padding: 0.875rem 0.75rem;
+            font-size: 0.85rem;
+          }
+          
+          .auth-btn i {
+            font-size: 0.9rem;
+          }
         }
       }
 
@@ -336,68 +631,131 @@
       }
 
       /* Mobile Accordions */
-      @media (max-width: 768px) {
-        .accordion {
-          background: var(--card-bg);
-          border-radius: var(--border-radius);
-          margin-top: 1rem;
-          overflow: hidden;
-          max-height: 0;
-          transition: max-height 0.3s ease;
-        }
+      .accordion {
+        background: var(--card-bg);
+        border-radius: var(--border-radius);
+        margin-top: 1rem;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.3s ease;
+        width: 100%;
+      }
 
-        .accordion.expanded {
-          max-height: 700px;
-        }
+      .accordion.expanded {
+        max-height: 700px;
+      }
 
-        .accordion-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 1rem;
-          padding: 1rem;
-        }
+      .accordion-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.75rem;
+        padding: 0.75rem;
+      }
 
-        .accordion-card {
-          background: var(--secondary-bg);
-          border-radius: var(--border-radius);
-          padding: 1rem;
-          text-align: center;
-          cursor: pointer;
-          transition: var(--transition);
-        }
+      .accordion-card {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 0.75rem;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        min-height: 80px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
 
-        .accordion-card:hover {
-          background: var(--accent-color);
-          color: var(--primary-bg);
-        }
+      .accordion-card div {
+        font-size: clamp(0.7rem, 2vw, 0.8rem);
+      }
 
-        .accordion-icon {
-          font-size: 1.5rem;
-          margin-bottom: 0.5rem;
-          color: var(--accent-color);
-        }
+      .accordion-card:hover {
+        background: var(--accent-color);
+        color: var(--primary-bg);
+      }
 
-        .accordion-card:hover .accordion-icon {
-          color: var(--primary-bg);
-        }
+      .accordion-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--accent-color);
+      }
 
-        .accordion-list {
-          padding: 1rem;
-        }
+      .accordion-card:hover .accordion-icon {
+        color: var(--primary-bg);
+      }
 
-        .accordion-item {
-          background: var(--secondary-bg);
-          border-radius: var(--border-radius);
-          padding: 0.8rem;
-          margin-bottom: 0.5rem;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-        }
+      .accordion-list {
+        padding: 1rem;
+      }
 
-        .accordion-item:last-child {
-          margin-bottom: 0;
-        }
+      .accordion-item {
+        background: var(--secondary-bg);
+        border-radius: var(--border-radius);
+        padding: 0.6rem;
+        margin-bottom: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+
+      /* Bottom navigation responsive */
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: 0.5rem;
+        background: var(--card-bg);
+        border-top: 1px solid var(--border-color);
+      }
+
+      /* Add bottom padding to mobile container to prevent content being hidden behind bottom nav */
+      .mobile-container {
+        padding-bottom: 80px;
+      }
+
+      .nav-item {
+        font-size: clamp(0.7rem, 2vw, 0.8rem);
+        padding: 0.5rem;
+      }
+
+      /* Order items responsive */
+      .order-img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: var(--border-radius);
+        flex-shrink: 0;
+      }
+
+      .order-details {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .order-title {
+        font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+      }
+
+      .order-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: clamp(0.7rem, 2vw, 0.8rem);
+      }
+
+      .order-amount {
+        font-weight: 600;
+        color: var(--accent-color);
+      }
+
+      .accordion-item:last-child {
+        margin-bottom: 0;
       }
     </style>
   </head>
@@ -419,7 +777,14 @@
           />
           <span class="logo-text">FactoryPrice</span>
         </a>
-        <div style="display: flex; align-items: center; gap: 1rem">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-right: 2.5px;
+          "
+        >
           <label class="theme-switch">
             <input type="checkbox" id="theme-toggle" onchange="toggleTheme()" />
             <span class="slider"></span>
@@ -462,22 +827,23 @@
             background-color: var(--accent-color);
             color: var(--primary-bg);
             margin-bottom: 8px;
+            border-radius: 3px;
           "
         >
           Gold Member
         </div>
-        <h2>Alex Johnson</h2>
+        <h2 id="userName">Loading...</h2>
         <div class="profile-stats">
           <div class="stat-item">
-            <div class="stat-value">UGX 920,000</div>
+            <div class="stat-value" id="walletBalance">UGX 0</div>
             <div class="stat-label">Wallet</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value">12</div>
+            <div class="stat-value" id="orderCount">0</div>
             <div class="stat-label">Orders</div>
           </div>
           <div class="stat-item">
-            <div class="stat-value">850</div>
+            <div class="stat-value" id="pointsCount">0</div>
             <div class="stat-label">Points</div>
           </div>
         </div>
@@ -562,15 +928,7 @@
             </div>
           </div>
 
-          <div class="mobile-account-section">
-            <div class="mobile-section-icon">
-              <i class="fa-solid fa-download"></i>
-            </div>
-            <div class="mobile-section-content">
-              <h4>Digital content</h4>
-              <p>Manage apps, software, and more</p>
-            </div>
-          </div>
+
 
           <div
             class="mobile-account-section"
@@ -656,36 +1014,11 @@
         <div id="mobile-orders-detail" class="mobile-detail-section">
           <h3>Your Orders</h3>
           <div class="mobile-detail-card">
-            <div class="mobile-order-item">
-              <div>
-                <div style="font-weight: 600; margin-bottom: 0.25rem">
-                  #ORD12345
-                </div>
-                <div style="font-size: 0.8rem; color: var(--text-secondary)">
-                  Wireless Headphones
-                </div>
-              </div>
-              <div style="text-align: right">
-                <div style="color: var(--info-color); font-size: 0.8rem">
-                  Shipped
-                </div>
-                <div style="font-weight: 600">$129.99</div>
-              </div>
-            </div>
-            <div class="mobile-order-item">
-              <div>
-                <div style="font-weight: 600; margin-bottom: 0.25rem">
-                  #ORD12344
-                </div>
-                <div style="font-size: 0.8rem; color: var(--text-secondary)">
-                  Smart Watch
-                </div>
-              </div>
-              <div style="text-align: right">
-                <div style="color: var(--success-color); font-size: 0.8rem">
-                  Delivered
-                </div>
-                <div style="font-weight: 600">$199.99</div>
+            <div id="mobileOrdersList">
+              <div style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                <i class="fas fa-shopping-bag" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                <p>No orders yet</p>
+                <p style="font-size: 0.8rem;">Your order history will appear here</p>
               </div>
             </div>
           </div>
@@ -696,7 +1029,7 @@
           <div class="mobile-detail-card">
             <div class="mobile-wallet-info">
               <h4>Wallet Balance</h4>
-              <div class="mobile-balance-amount">UGX 920,000</div>
+              <div class="mobile-balance-amount" id="mobileWalletBalance">UGX 0</div>
               <p style="color: var(--text-secondary); margin-bottom: 1rem">
                 Available balance
               </p>
@@ -732,28 +1065,11 @@
         <div id="mobile-wishlist-detail" class="mobile-detail-section">
           <h3>Your Lists</h3>
           <div class="mobile-detail-card">
-            <div class="mobile-wishlist-item">
-              <img src="https://via.placeholder.com/60" alt="Product" />
-              <div class="mobile-item-details">
-                <h5>Gaming Laptop</h5>
-                <p style="color: var(--text-secondary); font-size: 0.8rem">
-                  Added 2 days ago
-                </p>
-                <div style="font-weight: 600; color: var(--accent-color)">
-                  UGX 4,874,625
-                </div>
-              </div>
-            </div>
-            <div class="mobile-wishlist-item">
-              <img src="https://via.placeholder.com/60" alt="Product" />
-              <div class="mobile-item-details">
-                <h5>Bluetooth Speaker</h5>
-                <p style="color: var(--text-secondary); font-size: 0.8rem">
-                  Added 1 week ago
-                </p>
-                <div style="font-weight: 600; color: var(--accent-color)">
-                  UGX 299,963
-                </div>
+            <div id="mobileWishlistItems">
+              <div style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                <i class="fas fa-heart" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                <p>No items in wishlist</p>
+                <p style="font-size: 0.8rem;">Save items you love for later</p>
               </div>
             </div>
           </div>
@@ -763,16 +1079,19 @@
           <h3>Your Addresses</h3>
           <div class="mobile-detail-card">
             <div class="mobile-address-info">
-              <h4>Default Address</h4>
               <div class="mobile-address-display" id="mobileAddressDisplay">
-                <p style="color: var(--text-secondary)">No address added yet</p>
+                <div style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                  <i class="fas fa-map-marker-alt" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                  <p>No address added yet</p>
+                  <p style="font-size: 0.8rem;">Add your delivery address</p>
+                </div>
               </div>
               <button
                 class="btn btn-primary"
                 onclick="openModal('addressModal')"
                 style="margin-top: 1rem; width: 100%"
               >
-                Add orEdit Address
+                Add Address
               </button>
             </div>
           </div>
@@ -783,11 +1102,11 @@
           <div class="mobile-detail-card">
             <div class="mobile-setting-item">
               <div class="mobile-setting-label">Name</div>
-              <div class="mobile-setting-value">alexkochens</div>
+              <div class="mobile-setting-value" id="mobileUserName">Not set</div>
             </div>
             <div class="mobile-setting-item">
               <div class="mobile-setting-label">Email</div>
-              <div class="mobile-setting-value">a@gmail.com</div>
+              <div class="mobile-setting-value" id="mobileUserEmail">Not set</div>
             </div>
             <div class="mobile-setting-item">
               <div class="mobile-setting-label">Password</div>
@@ -813,7 +1132,7 @@
                 class="btn btn-primary"
                 onclick="openModal('editProfileModal')"
               >
-                Edit Profile
+                Edit Your Profile
               </button>
             </div>
           </div>
@@ -823,70 +1142,22 @@
       <!-- Order History -->
       <section>
         <h3 style="margin-bottom: 12px">Recent Orders</h3>
-        <div class="card card-sm">
-          <div class="order-item">
-            <img
-              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=60&h=60&fit=crop&crop=center"
-              alt="Wireless Headphones"
-              class="order-img"
-            />
-            <div class="order-details">
-              <div class="order-title">Wireless Headphones</div>
-              <div class="badge" style="background-color: var(--shipped-color)">
-                Shipped
-              </div>
-              <div class="order-meta">
-                <div>Tracking: #TRK12345</div>
-                <div class="order-amount">UGX 487,500</div>
-              </div>
-            </div>
-          </div>
-          <div class="order-item">
-            <img
-              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=60&h=60&fit=crop&crop=center"
-              alt="Smart Watch"
-              class="order-img"
-            />
-            <div class="order-details">
-              <div class="order-title">Smart Watch</div>
-              <div
-                class="badge"
-                style="background-color: var(--delivered-color)"
-              >
-                Delivered
-              </div>
-              <div class="order-meta">
-                <div>Delivered: 2 days ago</div>
-                <div class="order-amount">UGX 750,000</div>
-              </div>
-            </div>
-          </div>
-          <div class="order-item">
-            <img
-              src="https://images.unsplash.com/photo-1601593346740-925612772716?w=60&h=60&fit=crop&crop=center"
-              alt="Phone Case"
-              class="order-img"
-            />
-            <div class="order-details">
-              <div class="order-title">Phone Case</div>
-              <div class="badge" style="background-color: var(--pending-color)">
-                Pending
-              </div>
-              <div class="order-meta">
-                <div>Processing</div>
-                <div class="order-amount">UGX 93,750</div>
-              </div>
-            </div>
+        <div class="card card-sm" id="recentOrdersContainer">
+          <div style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+            <i class="fas fa-shopping-bag" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+            <p>No recent orders</p>
+            <p style="font-size: 0.8rem;">Start shopping to see your orders here</p>
+            <a href="products.html" class="btn btn-primary" style="margin-top: 1rem; display: inline-block; width: auto; padding: 0.5rem 1rem; text-decoration: none;">Browse Products</a>
           </div>
         </div>
       </section>
 
       <!-- Wallet Section -->
-      <section>
+      <section style="margin-bottom: 2rem">
         <h3 style="margin-bottom: 12px">Wallet</h3>
-        <div class="card">
+        <div class="card" style="margin-bottom: 1rem">
           <div class="wallet-balance">UGX 920,000</div>
-          <div style="color: var(--text-secondary)">
+          <div style="color: var(--text-secondary); margin-bottom: 1rem">
             Total spent this month: UGX 337,500
           </div>
           <div class="wallet-actions">
@@ -905,7 +1176,7 @@
         </div>
         <div>Home</div>
       </div>
-      <div class="nav-item">
+      <div class="nav-item" style="margin-right: 0.25rem">
         <div class="nav-icon">
           <i class="fa-solid fa-heart fa-icon" aria-hidden="true"></i>
         </div>
@@ -1313,30 +1584,14 @@
           <div id="orders-detail" class="detail-section">
             <h2>Your Orders</h2>
             <div class="detail-card">
-              <table class="order-table">
-                <thead>
-                  <tr>
-                    <th>Order placed</th>
-                    <th>Total</th>
-                    <th>Ship to</th>
-                    <th>Order #</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>October 12, 2023</td>
-                    <td>UGX 487,500</td>
-                    <td>Alex Johnson</td>
-                    <td>#ORD12345</td>
-                  </tr>
-                  <tr>
-                    <td>October 5, 2023</td>
-                    <td>UGX 750,000</td>
-                    <td>Alex Johnson</td>
-                    <td>#ORD12344</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div id="desktopOrdersContainer">
+                <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                  <i class="fas fa-shopping-bag" style="font-size: 4rem; margin-bottom: 1.5rem; opacity: 0.3;"></i>
+                  <h3>No orders yet</h3>
+                  <p style="margin: 1rem 0;">Your order history will appear here once you make your first purchase</p>
+                  <a href="products.html" class="btn btn-primary" style="display: inline-block; width: auto; text-decoration: none;">Start Shopping</a>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1345,7 +1600,7 @@
             <div class="detail-card">
               <div class="wallet-info">
                 <h3>Wallet Balance</h3>
-                <div class="balance-amount">UGX 920,000</div>
+                <div class="balance-amount" id="desktopWalletBalance">UGX 0</div>
                 <p style="color: var(--text-secondary)">Available balance</p>
                 <div class="wallet-actions">
                   <button class="btn btn-primary">Add money</button>
@@ -1379,22 +1634,12 @@
           <div id="wishlist-detail" class="detail-section">
             <h2>Your Lists</h2>
             <div class="detail-card">
-              <div class="wishlist-items">
-                <div class="wishlist-item">
-                  <img src="https://via.placeholder.com/80" alt="Product" />
-                  <div class="item-details">
-                    <h4>Gaming Laptop</h4>
-                    <p style="color: var(--text-secondary)">Added 2 days ago</p>
-                    <div class="item-price">UGX 4,874,625</div>
-                  </div>
-                </div>
-                <div class="wishlist-item">
-                  <img src="https://via.placeholder.com/80" alt="Product" />
-                  <div class="item-details">
-                    <h4>Bluetooth Speaker</h4>
-                    <p style="color: var(--text-secondary)">Added 1 week ago</p>
-                    <div class="item-price">UGX 299,963</div>
-                  </div>
+              <div id="desktopWishlistContainer">
+                <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                  <i class="fas fa-heart" style="font-size: 4rem; margin-bottom: 1.5rem; opacity: 0.3;"></i>
+                  <h3>Your wishlist is empty</h3>
+                  <p style="margin: 1rem 0;">Save items you love to buy them later</p>
+                  <a href="products.html" class="btn btn-primary" style="display: inline-block; width: auto; text-decoration: none;">Browse Products</a>
                 </div>
               </div>
             </div>
@@ -1404,18 +1649,19 @@
             <h2>Your Addresses</h2>
             <div class="detail-card">
               <div class="address-info">
-                <h3>Default Address</h3>
                 <div class="address-display" id="addressDisplay">
-                  <p style="color: var(--text-secondary)">
-                    No address added yet
-                  </p>
+                  <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                    <i class="fas fa-map-marker-alt" style="font-size: 4rem; margin-bottom: 1.5rem; opacity: 0.3;"></i>
+                    <h3>No addresses saved</h3>
+                    <p style="margin: 1rem 0;">Add your delivery address for faster checkout</p>
+                  </div>
                 </div>
                 <button
                   class="btn btn-primary"
                   onclick="openModal('addressModal')"
                   style="margin-top: 1rem"
                 >
-                  Add or Edit Address
+                  Add Address
                 </button>
               </div>
             </div>
@@ -1427,11 +1673,11 @@
               <div class="security-settings">
                 <div class="setting-item">
                   <div class="setting-label">Name</div>
-                  <div class="setting-value">alexkochens</div>
+                  <div class="setting-value" id="desktopUserName">Not set</div>
                 </div>
                 <div class="setting-item">
                   <div class="setting-label">Email</div>
-                  <div class="setting-value">a@gmail.com</div>
+                  <div class="setting-value" id="desktopUserEmail">Not set</div>
                 </div>
                 <div class="setting-item">
                   <div class="setting-label">Password</div>
@@ -2456,6 +2702,7 @@
     </div>
 
     <script src="assets/js/auth.js"></script>
+    <script src="assets/js/user-data.js"></script>
     <script src="assets/js/useracc.js"></script>
     <script>
       // Edit Profile Form Validation
@@ -2874,9 +3121,384 @@
           if (toggleDesktop) toggleDesktop.checked = true;
         }
 
-        // Update interface based on auth status
-        updateUserInterface();
+        // Check authentication and load user data
+        if (isAuthenticated()) {
+          loadUserProfile();
+        } else {
+          // Show login prompt instead of immediate redirect
+          showLoginPrompt();
+        }
       });
+
+      // Function to load and display real user data
+      async function loadUserProfile() {
+        try {
+          const token = localStorage.getItem('accessToken');
+          if (!token) {
+            showLoginPrompt();
+            return;
+          }
+
+          // Show loading state
+          document.getElementById('userName').textContent = 'Loading...';
+
+          const response = await fetch(`${getApiBaseUrl()}/users/profile`, {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            if (data.success) {
+              // Store updated user data
+              localStorage.setItem('user', JSON.stringify(data.user));
+              updateUserInterface(data.user);
+              loadUserOrders();
+              loadUserWishlist();
+              loadUserAddresses();
+            }
+          } else if (response.status === 401) {
+            // Token expired, clear auth data and show login prompt
+            localStorage.removeItem('accessToken');
+            localStorage.removeItem('refreshToken');
+            localStorage.removeItem('user');
+            showLoginPrompt();
+          } else {
+            console.error('Failed to load profile:', response.statusText);
+            showError('Failed to load profile data');
+          }
+        } catch (error) {
+          console.error('Failed to load user profile:', error);
+          showError('Network error. Please check your connection.');
+        }
+      }
+
+      // Show login prompt for unauthenticated users
+      function showLoginPrompt() {
+        document.getElementById('userName').textContent = 'Guest User';
+        document.querySelector('.badge').textContent = 'Not Logged In';
+        document.querySelector('.badge').style.backgroundColor = '#6b7280';
+        
+        // Show login/register buttons in profile section
+        const profileHero = document.querySelector('.profile-hero');
+        profileHero.innerHTML = `
+          <img src="https://via.placeholder.com/100" alt="Profile" class="profile-pic" />
+          <div class="badge" style="background-color: #6b7280; color: white; margin-bottom: 8px; border-radius: 3px;">
+            Not Logged In
+          </div>
+          <h2>Guest User</h2>
+          <div class="auth-buttons-container">
+            <a href="login.html" class="auth-btn login-btn">
+              <i class="fas fa-sign-in-alt"></i>
+              <span>Login</span>
+            </a>
+            <a href="register.html" class="auth-btn register-btn">
+              <i class="fas fa-user-plus"></i>
+              <span>Register</span>
+            </a>
+          </div>
+          <p class="auth-prompt">
+            Login to access your account features
+          </p>
+        `;
+      }
+
+      // Show error message
+      function showError(message) {
+        const errorDiv = document.createElement('div');
+        errorDiv.style.cssText = `
+          position: fixed; top: 20px; right: 20px; z-index: 9999;
+          background: var(--danger-color); color: white; padding: 1rem;
+          border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        `;
+        errorDiv.textContent = message;
+        document.body.appendChild(errorDiv);
+        setTimeout(() => errorDiv.remove(), 5000);
+      }
+
+      // Function to update UI with real user data
+      function updateUserInterface(user) {
+        // Update user name
+        const nameElements = ['userName', 'mobileUserName', 'desktopUserName'];
+        nameElements.forEach(id => {
+          const element = document.getElementById(id);
+          if (element) element.textContent = user.name || 'User';
+        });
+
+        // Update email
+        const emailElements = ['mobileUserEmail', 'desktopUserEmail'];
+        emailElements.forEach(id => {
+          const element = document.getElementById(id);
+          if (element) element.textContent = user.email || 'Not set';
+        });
+
+        // Update profile image if available
+        const profilePic = document.querySelector('.profile-pic');
+        if (profilePic && user.profileImage) {
+          profilePic.src = user.profileImage;
+        }
+
+        // Update wallet balance
+        const walletBalance = user.walletBalance || 0;
+        const formattedBalance = `UGX ${walletBalance.toLocaleString()}`;
+        const balanceElements = ['walletBalance', 'mobileWalletBalance', 'desktopWalletBalance'];
+        balanceElements.forEach(id => {
+          const element = document.getElementById(id);
+          if (element) element.textContent = formattedBalance;
+        });
+
+        // Update order count
+        const orderElement = document.getElementById('orderCount');
+        if (orderElement) orderElement.textContent = user.orderCount || 0;
+
+        // Update points
+        const pointsElement = document.getElementById('pointsCount');
+        if (pointsElement) pointsElement.textContent = user.points || 0;
+
+        // Update membership badge
+        const membershipBadge = document.querySelector('.badge');
+        if (membershipBadge) {
+          membershipBadge.textContent = user.membership || 'Gold Member';
+          membershipBadge.style.backgroundColor = 'var(--accent-color)';
+          membershipBadge.style.color = 'var(--primary-bg)';
+        }
+
+        // Update verification status
+        if (!user.isEmailVerified) {
+          showVerificationPrompt();
+        }
+      }
+
+      // Show email verification prompt
+      function showVerificationPrompt() {
+        const verificationDiv = document.createElement('div');
+        verificationDiv.style.cssText = `
+          background: var(--warning-color); color: white; padding: 1rem;
+          text-align: center; margin: 1rem 0; border-radius: 4px;
+        `;
+        verificationDiv.innerHTML = `
+          <p style="margin: 0 0 0.5rem 0;">⚠️ Please verify your email address</p>
+          <button class="btn btn-outline" onclick="resendVerification()" style="background: white; color: var(--warning-color);">Resend Verification</button>
+        `;
+        document.querySelector('.profile-hero').after(verificationDiv);
+      }
+
+      // Resend verification email
+      async function resendVerification() {
+        try {
+          const token = localStorage.getItem('accessToken');
+          const response = await fetch(`${getApiBaseUrl()}/auth/resend-verification`, {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }
+          });
+          
+          if (response.ok) {
+            showSuccess('Verification email sent!');
+          }
+        } catch (error) {
+          showError('Failed to send verification email');
+        }
+      }
+
+      // Show success message
+      function showSuccess(message) {
+        const successDiv = document.createElement('div');
+        successDiv.style.cssText = `
+          position: fixed; top: 20px; right: 20px; z-index: 9999;
+          background: var(--success-color); color: white; padding: 1rem;
+          border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        `;
+        successDiv.textContent = message;
+        document.body.appendChild(successDiv);
+        setTimeout(() => successDiv.remove(), 3000);
+      }
+
+      // Load user orders
+      async function loadUserOrders() {
+        try {
+          const token = localStorage.getItem('accessToken');
+          const response = await fetch(`${getApiBaseUrl()}/users/orders`, {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            if (data.success && data.orders.length > 0) {
+              updateOrdersUI(data.orders);
+            }
+          }
+        } catch (error) {
+          console.error('Failed to load orders:', error);
+        }
+      }
+
+      // Load user wishlist
+      async function loadUserWishlist() {
+        try {
+          const token = localStorage.getItem('accessToken');
+          const response = await fetch(`${getApiBaseUrl()}/users/wishlist`, {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            if (data.success && data.wishlist.length > 0) {
+              updateWishlistUI(data.wishlist);
+            }
+          }
+        } catch (error) {
+          console.error('Failed to load wishlist:', error);
+        }
+      }
+
+      // Load user addresses
+      async function loadUserAddresses() {
+        try {
+          const token = localStorage.getItem('accessToken');
+          const response = await fetch(`${getApiBaseUrl()}/users/addresses`, {
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            }
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            if (data.success && data.addresses.length > 0) {
+              updateAddressesUI(data.addresses);
+            }
+          }
+        } catch (error) {
+          console.error('Failed to load addresses:', error);
+        }
+      }
+
+      // Update orders UI
+      function updateOrdersUI(orders) {
+        const mobileContainer = document.getElementById('mobileOrdersList');
+        const desktopContainer = document.getElementById('desktopOrdersContainer');
+        const recentContainer = document.getElementById('recentOrdersContainer');
+        
+        const orderHTML = orders.map(order => `
+          <div class="mobile-order-item">
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.25rem">#${order.id}</div>
+              <div style="font-size: 0.8rem; color: var(--text-secondary)">${order.items}</div>
+            </div>
+            <div style="text-align: right">
+              <div style="color: var(--info-color); font-size: 0.8rem">${order.status}</div>
+              <div style="font-weight: 600">UGX ${order.total.toLocaleString()}</div>
+            </div>
+          </div>
+        `).join('');
+        
+        if (mobileContainer) mobileContainer.innerHTML = orderHTML;
+        if (desktopContainer) {
+          desktopContainer.innerHTML = `
+            <table class="order-table" style="width: 100%; border-collapse: collapse;">
+              <thead>
+                <tr><th>Order #</th><th>Date</th><th>Total</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                ${orders.map(order => `
+                  <tr>
+                    <td>#${order.id}</td>
+                    <td>${new Date(order.date).toLocaleDateString()}</td>
+                    <td>UGX ${order.total.toLocaleString()}</td>
+                    <td>${order.status}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+        }
+        if (recentContainer) {
+          recentContainer.innerHTML = `
+            <div style="padding: 1rem;">
+              <h4 style="margin-bottom: 1rem;">Recent Orders</h4>
+              ${orderHTML}
+            </div>
+          `;
+        }
+      }
+
+      // Update wishlist UI
+      function updateWishlistUI(wishlist) {
+        const mobileContainer = document.getElementById('mobileWishlistItems');
+        const desktopContainer = document.getElementById('desktopWishlistContainer');
+        
+        const wishlistHTML = wishlist.map(item => `
+          <div class="mobile-wishlist-item">
+            <img src="${item.image || 'https://via.placeholder.com/60'}" alt="${item.name}" />
+            <div class="mobile-item-details">
+              <h5>${item.name}</h5>
+              <p style="color: var(--text-secondary); font-size: 0.8rem">Added ${item.addedDate}</p>
+              <div style="font-weight: 600; color: var(--accent-color)">UGX ${item.price.toLocaleString()}</div>
+            </div>
+          </div>
+        `).join('');
+        
+        if (mobileContainer) mobileContainer.innerHTML = wishlistHTML;
+        if (desktopContainer) {
+          desktopContainer.innerHTML = `
+            <div class="wishlist-items">
+              ${wishlist.map(item => `
+                <div class="wishlist-item">
+                  <img src="${item.image || 'https://via.placeholder.com/80'}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 4px;" />
+                  <div class="item-details">
+                    <h4>${item.name}</h4>
+                    <p style="color: var(--text-secondary)">Added ${item.addedDate}</p>
+                    <div class="item-price" style="font-weight: 600; color: var(--accent-color)">UGX ${item.price.toLocaleString()}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+
+      // Update addresses UI
+      function updateAddressesUI(addresses) {
+        const mobileContainer = document.getElementById('mobileAddressDisplay');
+        const desktopContainer = document.getElementById('addressDisplay');
+        
+        const defaultAddress = addresses.find(addr => addr.isDefault) || addresses[0];
+        
+        const addressHTML = `
+          <div style="padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--border-radius);">
+            <h4>${defaultAddress.name}</h4>
+            <p>${defaultAddress.phone}</p>
+            <p>${defaultAddress.street}</p>
+            <p>${defaultAddress.city}, ${defaultAddress.region}</p>
+          </div>
+        `;
+        
+        if (mobileContainer) mobileContainer.innerHTML = addressHTML;
+        if (desktopContainer) desktopContainer.innerHTML = addressHTML;
+      }
+
+      // API base URL function
+      function getApiBaseUrl() {
+        const hostname = window.location.hostname;
+        const protocol = window.location.protocol;
+        
+        if (hostname === 'localhost' || hostname === '127.0.0.1') {
+          return 'http://localhost:3000/api';
+        }
+        
+        return `${protocol}//${hostname}/api`;
+      }
     </script>
   </body>
 </html>
