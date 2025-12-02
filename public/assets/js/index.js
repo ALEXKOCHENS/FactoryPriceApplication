@@ -138,7 +138,7 @@ const productsData = [
     isFlashDeal: false,
     stock: 45,
     viewCount: 1250,
-    purchaseCount: 89
+    purchaseCount: 89,
   },
   {
     id: 4,
@@ -459,7 +459,7 @@ const productsData = [
     isFlashDeal: true,
     stock: 42,
     viewCount: 890,
-    purchaseCount: 123
+    purchaseCount: 123,
   },
   {
     id: 14,
@@ -475,10 +475,15 @@ const productsData = [
     warranty: "2 years",
     shippedFrom: "Kampala",
     images: [
-      "https://images.unsplash.com/photo-1541140532154-b024d705b90a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80"
+      "https://images.unsplash.com/photo-1541140532154-b024d705b90a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80",
     ],
     description: "RGB mechanical gaming keyboard with tactile switches.",
-    features: ["RGB Lighting", "Mechanical Switches", "Anti-Ghosting", "Programmable Keys"],
+    features: [
+      "RGB Lighting",
+      "Mechanical Switches",
+      "Anti-Ghosting",
+      "Programmable Keys",
+    ],
     sizes: ["Compact", "Full Size"],
     colors: ["RGB", "Black", "White"],
     isFeatured: true,
@@ -489,7 +494,7 @@ const productsData = [
     isFlashDeal: true,
     stock: 23,
     viewCount: 2100,
-    purchaseCount: 156
+    purchaseCount: 156,
   },
   {
     id: 15,
@@ -505,10 +510,15 @@ const productsData = [
     warranty: "1 year",
     shippedFrom: "Kampala",
     images: [
-      "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80"
+      "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80",
     ],
     description: "Professional 4K webcam with auto-focus.",
-    features: ["4K Recording", "Auto Focus", "Noise Cancellation", "Wide Angle"],
+    features: [
+      "4K Recording",
+      "Auto Focus",
+      "Noise Cancellation",
+      "Wide Angle",
+    ],
     sizes: ["Compact"],
     colors: ["Black", "White"],
     isFeatured: true,
@@ -519,7 +529,7 @@ const productsData = [
     isFlashDeal: false,
     stock: 18,
     viewCount: 1800,
-    purchaseCount: 134
+    purchaseCount: 134,
   },
   {
     id: 16,
@@ -535,7 +545,7 @@ const productsData = [
     warranty: "No warranty",
     shippedFrom: "Kampala",
     images: [
-      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80"
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80",
     ],
     description: "Premium cotton hoodie with modern design.",
     features: ["Premium Cotton", "Modern Design", "Comfortable Fit", "Durable"],
@@ -549,7 +559,7 @@ const productsData = [
     isFlashDeal: true,
     stock: 67,
     viewCount: 1650,
-    purchaseCount: 203
+    purchaseCount: 203,
   },
   {
     id: 17,
@@ -565,10 +575,15 @@ const productsData = [
     warranty: "2 years",
     shippedFrom: "Kampala",
     images: [
-      "https://images.unsplash.com/photo-1574781330855-d0db2706b3d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80"
+      "https://images.unsplash.com/photo-1574781330855-d0db2706b3d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80",
     ],
     description: "Smart air fryer with app control.",
-    features: ["App Control", "Preset Programs", "Oil-Free Cooking", "Easy Clean"],
+    features: [
+      "App Control",
+      "Preset Programs",
+      "Oil-Free Cooking",
+      "Easy Clean",
+    ],
     sizes: ["3.5L", "5.5L", "7L"],
     colors: ["Stainless Steel", "Black", "White"],
     isFeatured: true,
@@ -579,7 +594,7 @@ const productsData = [
     isFlashDeal: false,
     stock: 34,
     viewCount: 1420,
-    purchaseCount: 98
+    purchaseCount: 98,
   },
   {
     id: 18,
@@ -595,10 +610,15 @@ const productsData = [
     warranty: "No warranty",
     shippedFrom: "Kampala",
     images: [
-      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80"
+      "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80",
     ],
     description: "Professional vitamin C serum set.",
-    features: ["Vitamin C", "Anti-Aging", "Brightening", "Dermatologist Tested"],
+    features: [
+      "Vitamin C",
+      "Anti-Aging",
+      "Brightening",
+      "Dermatologist Tested",
+    ],
     sizes: ["15ml", "30ml", "50ml"],
     colors: ["Natural"],
     isFeatured: true,
@@ -609,7 +629,7 @@ const productsData = [
     isFlashDeal: true,
     stock: 56,
     viewCount: 2300,
-    purchaseCount: 287
+    purchaseCount: 287,
   },
   {
     id: 19,
@@ -625,10 +645,15 @@ const productsData = [
     warranty: "1 year",
     shippedFrom: "Kampala",
     images: [
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80"
+      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80",
     ],
     description: "Professional resistance bands set.",
-    features: ["5 Resistance Levels", "Portable", "Full Body Workout", "Durable Material"],
+    features: [
+      "5 Resistance Levels",
+      "Portable",
+      "Full Body Workout",
+      "Durable Material",
+    ],
     sizes: ["Light", "Medium", "Heavy", "Set of 5"],
     colors: ["Multi-Color", "Black Set"],
     isFeatured: true,
@@ -639,7 +664,7 @@ const productsData = [
     isFlashDeal: false,
     stock: 78,
     viewCount: 1340,
-    purchaseCount: 167
+    purchaseCount: 167,
   },
   {
     id: 20,
@@ -655,10 +680,15 @@ const productsData = [
     warranty: "Lifetime updates",
     shippedFrom: "Digital",
     images: [
-      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80"
+      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80",
     ],
     description: "Comprehensive digital planner.",
-    features: ["Goal Tracking", "Habit Formation", "Monthly/Weekly Views", "Customizable"],
+    features: [
+      "Goal Tracking",
+      "Habit Formation",
+      "Monthly/Weekly Views",
+      "Customizable",
+    ],
     sizes: ["Digital Download"],
     colors: ["Digital"],
     isFeatured: true,
@@ -669,8 +699,8 @@ const productsData = [
     isFlashDeal: true,
     stock: 999,
     viewCount: 980,
-    purchaseCount: 234
-  }
+    purchaseCount: 234,
+  },
 ];
 
 // Modern Smart Categories with AI insights
@@ -686,8 +716,8 @@ const smartCategories = [
       "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
-      "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
-    ]
+      "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
+    ],
   },
   {
     name: "Fashion",
@@ -700,8 +730,8 @@ const smartCategories = [
       "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
-      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
-    ]
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
+    ],
   },
   {
     name: "Home & Kitchen",
@@ -714,8 +744,8 @@ const smartCategories = [
       "https://images.unsplash.com/photo-1484101403633-562f891dc89a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1485955900006-10f4d324d411?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
-      "https://images.unsplash.com/photo-1574781330855-d0db2706b3d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
-    ]
+      "https://images.unsplash.com/photo-1574781330855-d0db2706b3d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
+    ],
   },
   {
     name: "Beauty & Health",
@@ -728,8 +758,8 @@ const smartCategories = [
       "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1591088398332-8a7791972843?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
-      "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
-    ]
+      "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
+    ],
   },
   {
     name: "Sports & Fitness",
@@ -742,8 +772,8 @@ const smartCategories = [
       "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
-      "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
-    ]
+      "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
+    ],
   },
   {
     name: "Books & Stationery",
@@ -756,9 +786,9 @@ const smartCategories = [
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
       "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
-      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80"
-    ]
-  }
+      "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300&q=80",
+    ],
+  },
 ];
 
 // Sample testimonials data
@@ -801,8 +831,8 @@ let slideInterval;
 let promoSlideInterval;
 let testimonialInterval;
 let mobileTestimonialInterval;
-let currentView = 'list'; // 'list' or 'grid'
-let currentTab = 'trending'; // 'trending', 'featured', 'bestsellers'
+let currentView = "list"; // 'list' or 'grid'
+let currentTab = "trending"; // 'trending', 'featured', 'bestsellers'
 
 // =============================================
 // DOM ELEMENTS
@@ -829,6 +859,16 @@ const mobileSearchInput = document.getElementById("mobile-search-input");
 const mobileSearchButton = document.getElementById("mobile-search-button");
 const searchResults = document.getElementById("search-results");
 const mobileSearchResults = document.getElementById("mobile-search-results");
+const conditionalSearchInput = document.getElementById(
+  "conditional-search-input"
+);
+const conditionalSearchButton = document.getElementById(
+  "conditional-search-button"
+);
+const conditionalSearchResults = document.getElementById(
+  "conditional-search-results"
+);
+const conditionalSearchBar = document.getElementById("conditional-search-bar");
 const loadingOverlay = document.getElementById("loading-overlay");
 const loadingText = document.getElementById("loading-text");
 const checkoutBtn = document.getElementById("checkout-btn");
@@ -1025,19 +1065,19 @@ function renderMobileSearchSuggestions(products, query) {
       const mobileResultItem = document.createElement("div");
       mobileResultItem.className = "mobile-search-result-item";
       mobileResultItem.innerHTML = `
-                           <img src="${product.images[0]}" alt="${
+                            <img src="${product.images[0]}" alt="${
         product.name
       }">
-                           <div>
-                             <div style="font-weight: 600; margin-bottom: 2px;">${
-                               product.name
-                             }</div>
-                             <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 2px;">${
-                               product.category
-                             }</div>
-                             <div style="font-weight: 600; color: var(--accent-color);">UGX ${product.price.toLocaleString()}</div>
-                           </div>
-                         `;
+                            <div>
+                              <div style="font-weight: 600; margin-bottom: 2px;">${
+                                product.name
+                              }</div>
+                              <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 2px;">${
+                                product.category
+                              }</div>
+                              <div style="font-weight: 600; color: var(--accent-color);">UGX ${product.price.toLocaleString()}</div>
+                            </div>
+                          `;
 
       // Add click event to mobile result item
       mobileResultItem.addEventListener("click", () => {
@@ -1069,6 +1109,81 @@ function renderMobileSearchSuggestions(products, query) {
   mobileSearchResults.classList.add("active");
 }
 
+function handleConditionalSearch(query) {
+  if (!query.trim()) {
+    conditionalSearchResults.classList.remove("active");
+    return;
+  }
+
+  // Filter products based on search query
+  const filteredProducts = productsData.filter(
+    (product) =>
+      product.name.toLowerCase().includes(query.toLowerCase()) ||
+      product.category.toLowerCase().includes(query.toLowerCase()) ||
+      product.brand.toLowerCase().includes(query.toLowerCase())
+  );
+
+  // Render conditional search results
+  renderConditionalSearchSuggestions(filteredProducts, query);
+}
+
+function renderConditionalSearchSuggestions(products, query) {
+  // Clear previous results
+  conditionalSearchResults.innerHTML = "";
+
+  if (products.length === 0) {
+    conditionalSearchResults.innerHTML = `
+                        <div class="no-results">
+                          <p>No products found for "${query}"</p>
+                        </div>
+                      `;
+  } else {
+    products.forEach((product) => {
+      const resultItem = document.createElement("div");
+      resultItem.className = "search-result-item";
+      resultItem.innerHTML = `
+                            <img src="${product.images[0]}" alt="${
+        product.name
+      }" class="search-result-image">
+                            <div class="search-result-info">
+                              <div class="search-result-name">${
+                                product.name
+                              }</div>
+                              <div class="search-result-category">${
+                                product.category
+                              }</div>
+                              <div class="search-result-price">UGX ${product.price.toLocaleString()}</div>
+                            </div>
+                          `;
+
+      // Add click event to open product modal with loading spinner
+      resultItem.addEventListener("click", () => {
+        // Show loading spinner
+        loadingOverlay.classList.add("active");
+        loadingText.textContent = "Loading product details...";
+
+        // Simulate loading time
+        setTimeout(() => {
+          // Open the product modal with the selected product
+          quickView(product.id);
+
+          // Hide loading spinner
+          loadingOverlay.classList.remove("active");
+
+          // Close search results and clear search inputs
+          conditionalSearchResults.classList.remove("active");
+          conditionalSearchInput.value = "";
+        }, 800);
+      });
+
+      conditionalSearchResults.appendChild(resultItem);
+    });
+  }
+
+  // Show results
+  conditionalSearchResults.classList.add("active");
+}
+
 // Search event listeners
 searchInput.addEventListener("input", () => {
   handleSearch(searchInput.value);
@@ -1098,6 +1213,21 @@ mobileSearchInput.addEventListener("keypress", (e) => {
   }
 });
 
+// Conditional search event listeners
+conditionalSearchInput.addEventListener("input", () => {
+  handleConditionalSearch(conditionalSearchInput.value);
+});
+
+conditionalSearchButton.addEventListener("click", () => {
+  handleConditionalSearch(conditionalSearchInput.value);
+});
+
+conditionalSearchInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") {
+    handleConditionalSearch(conditionalSearchInput.value);
+  }
+});
+
 // Close search results when clicking outside
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".search-container")) {
@@ -1107,8 +1237,6 @@ document.addEventListener("click", (e) => {
     mobileSearchResults.classList.remove("active");
   }
 });
-
-
 
 // =============================================
 // PAGE INITIALIZATION
@@ -1128,19 +1256,32 @@ document.addEventListener("DOMContentLoaded", function () {
   updateCartCount();
   updateWishlistCount();
   initBackToTop();
-  
+
   // Initialize Smart Collections
   initSmartCollections();
+
+  // Auto-hide shipping banner after 1 minute
+  setTimeout(() => {
+    const banner = document.querySelector(".shipping-banner");
+    if (banner) {
+      banner.style.display = "none";
+    }
+  }, 60000);
+
+  // Initialize voice service
+  setTimeout(() => {
+    initVoiceRecognition();
+  }, 1000);
 });
 
 // Initialize Smart Collections
 function initSmartCollections() {
   // Render initial products for each tab
-  renderSmartCollectionProducts('trending', 'cards');
-  renderSmartCollectionProducts('ai-picks', 'cards');
-  renderSmartCollectionProducts('flash-deals', 'cards');
-  renderSmartCollectionProducts('social', 'cards');
-  
+  renderSmartCollectionProducts("trending", "cards");
+  renderSmartCollectionProducts("ai-picks", "cards");
+  renderSmartCollectionProducts("flash-deals", "cards");
+  renderSmartCollectionProducts("social", "cards");
+
   // Initialize interactive features
   initInteractiveFeatures();
 }
@@ -1148,166 +1289,196 @@ function initSmartCollections() {
 // Initialize Interactive Features
 function initInteractiveFeatures() {
   // Mood selector
-  const moodBtns = document.querySelectorAll('.mood-btn');
-  moodBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+  const moodBtns = document.querySelectorAll(".mood-btn");
+  moodBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
       // Update active mood
-      moodBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      
+      moodBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
       const mood = btn.dataset.mood;
       generateMoodBasedRecommendations(mood);
     });
   });
-  
+
   // AR Try-On button
-  const arBtn = document.getElementById('ar-try-on');
+  const arBtn = document.getElementById("ar-try-on");
   if (arBtn) {
-    arBtn.addEventListener('click', () => {
+    arBtn.addEventListener("click", () => {
       showARExperience();
     });
   }
-  
+
   // Voice shopping button
-  const voiceBtn = document.getElementById('voice-btn');
+  const voiceBtn = document.getElementById("voice-btn");
   if (voiceBtn) {
-    voiceBtn.addEventListener('click', () => {
-      startVoiceShopping();
-    });
+    voiceBtn.addEventListener("click", startVoiceShopping);
   }
-  
+
   // Voice clear results button
-  const voiceClear = document.getElementById('voice-clear');
+  const voiceClear = document.getElementById("voice-clear");
   if (voiceClear) {
-    voiceClear.addEventListener('click', clearVoiceResults);
+    voiceClear.addEventListener("click", clearVoiceResults);
   }
-  
+
+  // Initialize voice recognition on page load
+  initVoiceRecognition();
+
   // Initialize social feed
   generateSocialFeed();
-  
+
   // Initialize review insights
   generateReviewInsights();
-  
+
   // Initialize trust metrics animation
   animateTrustMetrics();
 }
 
 // Generate Mood-Based Recommendations
 function generateMoodBasedRecommendations(mood) {
-  const discoveryResults = document.getElementById('discovery-results');
+  const discoveryResults = document.getElementById("discovery-results");
   if (!discoveryResults) return;
-  
+
   let filteredProducts = [];
-  
+
   switch (mood) {
-    case 'casual':
-      filteredProducts = productsData.filter(p => 
-        p.category === 'Fashion' || p.category === 'Sports & Fitness'
-      ).slice(0, 6);
+    case "casual":
+      filteredProducts = productsData
+        .filter(
+          (p) => p.category === "Fashion" || p.category === "Sports & Fitness"
+        )
+        .slice(0, 6);
       break;
-    case 'professional':
-      filteredProducts = productsData.filter(p => 
-        p.category === 'Electronics' || p.name.toLowerCase().includes('office')
-      ).slice(0, 6);
+    case "professional":
+      filteredProducts = productsData
+        .filter(
+          (p) =>
+            p.category === "Electronics" ||
+            p.name.toLowerCase().includes("office")
+        )
+        .slice(0, 6);
       break;
-    case 'adventure':
-      filteredProducts = productsData.filter(p => 
-        p.category === 'Sports & Fitness' || p.name.toLowerCase().includes('outdoor')
-      ).slice(0, 6);
+    case "adventure":
+      filteredProducts = productsData
+        .filter(
+          (p) =>
+            p.category === "Sports & Fitness" ||
+            p.name.toLowerCase().includes("outdoor")
+        )
+        .slice(0, 6);
       break;
-    case 'luxury':
-      filteredProducts = productsData.filter(p => 
-        p.price > 200000
-      ).slice(0, 6);
+    case "luxury":
+      filteredProducts = productsData
+        .filter((p) => p.price > 200000)
+        .slice(0, 6);
       break;
-    case 'wellness':
-      filteredProducts = productsData.filter(p => 
-        p.category === 'Beauty & Health' || p.category === 'Sports & Fitness'
-      ).slice(0, 6);
+    case "wellness":
+      filteredProducts = productsData
+        .filter(
+          (p) =>
+            p.category === "Beauty & Health" ||
+            p.category === "Sports & Fitness"
+        )
+        .slice(0, 6);
       break;
-    case 'home':
-      filteredProducts = productsData.filter(p => 
-        p.category === 'Home & Kitchen'
-      ).slice(0, 6);
+    case "home":
+      filteredProducts = productsData
+        .filter((p) => p.category === "Home & Kitchen")
+        .slice(0, 6);
       break;
-    case 'tech':
-      filteredProducts = productsData.filter(p => 
-        p.category === 'Electronics'
-      ).slice(0, 6);
+    case "tech":
+      filteredProducts = productsData
+        .filter((p) => p.category === "Electronics")
+        .slice(0, 6);
       break;
   }
-  
+
   discoveryResults.innerHTML = `
     <h4>Perfect for your ${mood} mood:</h4>
     <div class="mood-products-grid">
-      ${filteredProducts.map(product => `
+      ${filteredProducts
+        .map(
+          (product) => `
         <div class="mood-product-card" onclick="quickView(${product.id})">
           <img src="${product.images[0]}" alt="${product.name}">
           <h5>${product.name}</h5>
           <p>UGX ${product.price.toLocaleString()}</p>
         </div>
-      `).join('')}
+      `
+        )
+        .join("")}
     </div>
   `;
 }
 
 // Show AR Experience
-function showARExperience() {
-  loadingOverlay.classList.add('active');
-  loadingText.textContent = 'Initializing AR Camera...';
-  
-  setTimeout(() => {
-    loadingOverlay.classList.remove('active');
-    alert('AR Try-On feature coming soon! This will allow you to virtually try products using your camera.');
-  }, 2000);
-}
-
-// AR System Variables
-let arStream = null;
-let arCurrentProduct = null;
-let arFacingMode = 'user';
-
-// Show AR Experience
 function showARExperience(productId = null) {
   if (productId) {
-    const product = productsData.find(p => p.id === productId);
+    const product = productsData.find((p) => p.id === productId);
     if (product) {
       arCurrentProduct = product;
       openARModal();
       return;
     }
   }
-  
+
+  // Show product selector if no specific product
+  showARProductSelector();
+}
+
+// AR System Variables
+let arStream = null;
+let arCurrentProduct = null;
+let arFacingMode = "user";
+
+// Show AR Experience
+function showARExperience(productId = null) {
+  if (productId) {
+    const product = productsData.find((p) => p.id === productId);
+    if (product) {
+      arCurrentProduct = product;
+      openARModal();
+      return;
+    }
+  }
+
   // Show product selector if no specific product
   showARProductSelector();
 }
 
 // Show AR Product Selector
 function showARProductSelector() {
-  const arProducts = productsData.filter(p => 
-    p.category === 'Fashion' || 
-    p.category === 'Beauty & Health' ||
-    p.name.toLowerCase().includes('watch') ||
-    p.name.toLowerCase().includes('glasses')
+  const arProducts = productsData.filter(
+    (p) =>
+      p.category === "Fashion" ||
+      p.category === "Beauty & Health" ||
+      p.name.toLowerCase().includes("watch") ||
+      p.name.toLowerCase().includes("glasses")
   );
-  
+
   const selectorHTML = `
     <div class="ar-product-selector">
       <h3>Choose a product to try on:</h3>
       <div class="ar-product-grid">
-        ${arProducts.map(product => `
-          <div class="ar-product-item" onclick="showARExperience(${product.id})">
+        ${arProducts
+          .map(
+            (product) => `
+          <div class="ar-product-item" onclick="showARExperience(${
+            product.id
+          })">
             <img src="${product.images[0]}" alt="${product.name}">
             <h4>${product.name}</h4>
             <p>UGX ${product.price.toLocaleString()}</p>
           </div>
-        `).join('')}
+        `
+          )
+          .join("")}
       </div>
     </div>
   `;
-  
-  const modal = document.createElement('div');
-  modal.className = 'modal active';
+
+  const modal = document.createElement("div");
+  modal.className = "modal active";
   modal.innerHTML = `
     <div class="modal-content">
       <div class="modal-header">
@@ -1321,68 +1492,90 @@ function showARProductSelector() {
       </div>
     </div>
   `;
-  
+
   document.body.appendChild(modal);
 }
 
 // Open AR Modal
 function openARModal() {
-  const arModal = document.getElementById('ar-modal');
-  const arProductImage = document.getElementById('ar-product-image');
-  const arProductName = document.getElementById('ar-product-name');
-  const arProductPrice = document.getElementById('ar-product-price');
-  const arOverlayImage = document.getElementById('ar-overlay-image');
-  
+  const arModal = document.getElementById("ar-modal");
+  const arProductImage = document.getElementById("ar-product-image");
+  const arProductName = document.getElementById("ar-product-name");
+  const arProductPrice = document.getElementById("ar-product-price");
+  const arOverlayImage = document.getElementById("ar-overlay-image");
+
+  if (!arCurrentProduct) {
+    alert("Please select a product first");
+    return;
+  }
+
   // Set product info
   arProductImage.src = arCurrentProduct.images[0];
   arProductName.textContent = arCurrentProduct.name;
   arProductPrice.textContent = `UGX ${arCurrentProduct.price.toLocaleString()}`;
   arOverlayImage.src = arCurrentProduct.images[0];
-  
+
   // Show modal
-  arModal.classList.add('active');
-  document.body.style.overflow = 'hidden';
-  
-  // Initialize camera
+  arModal.classList.add("active");
+  document.body.style.overflow = "hidden";
+
+  // Initialize camera with better error handling
   initARCamera();
 }
 
 // Initialize AR Camera
 async function initARCamera() {
   try {
-    const video = document.getElementById('ar-video');
-    
+    const video = document.getElementById("ar-video");
+
+    // Check if camera is available
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error("Camera not supported");
+    }
+
     arStream = await navigator.mediaDevices.getUserMedia({
       video: {
         facingMode: arFacingMode,
         width: { ideal: 1280 },
-        height: { ideal: 720 }
+        height: { ideal: 720 },
       },
-      audio: false
+      audio: false,
     });
-    
+
     video.srcObject = arStream;
-    
-    setTimeout(() => {
+    video.play();
+
+    // Wait for video to load
+    video.onloadedmetadata = () => {
       startARTracking();
-    }, 1000);
-    
+    };
   } catch (error) {
-    console.error('Camera access denied:', error);
-    alert('Camera access is required for AR try-on. Please allow camera access and try again.');
+    console.error("Camera error:", error);
+    let errorMessage = "Camera access failed. ";
+
+    if (error.name === "NotAllowedError") {
+      errorMessage =
+        "Camera access denied. Please allow camera access and try again.";
+    } else if (error.name === "NotFoundError") {
+      errorMessage = "No camera found. Please connect a camera and try again.";
+    } else {
+      errorMessage = "Camera not available. Please check your device settings.";
+    }
+
+    alert(errorMessage);
     closeARModal();
   }
 }
 
 // Start AR Tracking
 function startARTracking() {
-  const overlay = document.getElementById('ar-product-overlay');
-  
+  const overlay = document.getElementById("ar-product-overlay");
+
   setInterval(() => {
-    if (document.getElementById('ar-modal').classList.contains('active')) {
+    if (document.getElementById("ar-modal").classList.contains("active")) {
       const randomX = Math.random() * 20 - 10;
       const randomY = Math.random() * 20 - 10;
-      
+
       overlay.style.transform = `translate(calc(-50% + ${randomX}px), calc(-50% + ${randomY}px))`;
     }
   }, 100);
@@ -1390,352 +1583,391 @@ function startARTracking() {
 
 // Close AR Modal
 function closeARModal() {
-  const arModal = document.getElementById('ar-modal');
-  arModal.classList.remove('active');
-  document.body.style.overflow = 'auto';
-  
+  const arModal = document.getElementById("ar-modal");
+  arModal.classList.remove("active");
+  document.body.style.overflow = "auto";
+
   if (arStream) {
-    arStream.getTracks().forEach(track => track.stop());
+    arStream.getTracks().forEach((track) => track.stop());
     arStream = null;
   }
 }
 
 // Voice Assistant Variables
-let voiceRecognition = null;
 let isVoiceListening = false;
-let voiceTimeout = null;
+let currentVoiceCommand = "";
+const VOICE_SERVICE_URL = "http://127.0.0.1:5000";
 
-// Initialize Voice Recognition
+// Initialize Voice Recognition with Python Backend
 function initVoiceRecognition() {
-  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
-    showVoiceStatus('Voice recognition not supported in this browser', 'error');
-    return false;
-  }
-  
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  voiceRecognition = new SpeechRecognition();
-  
-  // Security settings - local processing only
-  voiceRecognition.continuous = false;
-  voiceRecognition.interimResults = false;
-  voiceRecognition.lang = 'en-US';
-  voiceRecognition.maxAlternatives = 1;
-  
-  // Event handlers
-  voiceRecognition.onstart = () => {
-    isVoiceListening = true;
-    showVoiceStatus('Listening... Speak your command', 'listening');
-    document.getElementById('voice-avatar').classList.add('listening');
-  };
-  
-  voiceRecognition.onresult = (event) => {
-    const command = event.results[0][0].transcript.toLowerCase().trim();
-    processVoiceCommand(command);
-  };
-  
-  voiceRecognition.onerror = (event) => {
-    console.error('Voice recognition error:', event.error);
-    let errorMessage = 'Voice recognition failed. ';
-    
-    switch(event.error) {
-      case 'network':
-        errorMessage = 'No internet connection. Use text input below instead.';
-        showTextInputFallback();
-        break;
-      case 'not-allowed':
-        errorMessage = 'Microphone access denied. Please allow microphone access.';
-        break;
-      case 'no-speech':
-        errorMessage = 'No speech detected. Please try again.';
-        break;
-      default:
-        errorMessage += 'Please try again or use text input.';
-        showTextInputFallback();
-    }
-    
-    showVoiceStatus(errorMessage, 'error');
-    stopVoiceListening();
-  };
-  
-  voiceRecognition.onend = () => {
-    stopVoiceListening();
-  };
-  
+  // Check if Python service is available
+  checkVoiceService();
   return true;
 }
 
-// Start Voice Shopping
-function startVoiceShopping() {
-  if (!voiceRecognition && !initVoiceRecognition()) {
-    return;
+// Check Voice Service Health
+async function checkVoiceService() {
+  try {
+    const response = await fetch(`${VOICE_SERVICE_URL}/health`);
+    if (response.ok) {
+      showVoiceStatus(
+        "Voice assistant ready! Click to start speaking.",
+        "ready"
+      );
+    } else {
+      throw new Error("Service unavailable");
+    }
+  } catch (error) {
+    showVoiceStatus("Voice service offline. Try voice search.", "error");
   }
-  
+}
+
+// Start Voice Shopping with Python Backend or Browser Fallback
+async function startVoiceShopping() {
   if (isVoiceListening) {
     stopVoiceListening();
     return;
   }
-  
+
   try {
-    voiceRecognition.start();
-    
-    // Security timeout - stop after 10 seconds
-    voiceTimeout = setTimeout(() => {
-      if (isVoiceListening) {
-        voiceRecognition.stop();
-        showVoiceStatus('Voice timeout. Please try again.', 'error');
-      }
-    }, 10000);
-    
+    isVoiceListening = true;
+    const avatar = document.getElementById("voice-avatar");
+    if (avatar) avatar.classList.add("listening");
+
+    showVoiceStatus("Listening... Speak now!", "listening");
+
+    // Try Python service first
+    const response = await fetch(`${VOICE_SERVICE_URL}/voice/listen`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      showVoiceStatus(`You said: "${result.command}"`, "processing");
+      await processVoiceCommand(result.command);
+    } else {
+      throw new Error(result.error || "Voice recognition failed");
+    }
   } catch (error) {
-    console.error('Failed to start voice recognition:', error);
-    showVoiceStatus('Failed to start voice recognition', 'error');
+    // Fallback to browser speech recognition
+    console.log("Python service failed, using browser speech recognition");
+    try {
+      await startBrowserVoiceRecognition();
+    } catch (browserError) {
+      showVoiceStatus(
+        "Voice recognition not available. Please use text search.",
+        "error"
+      );
+      // Show conditional search bar as fallback
+      if (conditionalSearchBar) {
+        conditionalSearchBar.style.display = "block";
+      }
+    }
+  } finally {
+    stopVoiceListening();
   }
+}
+
+// Browser Speech Recognition Fallback
+async function startBrowserVoiceRecognition() {
+  return new Promise((resolve, reject) => {
+    const SpeechRecognition =
+      window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      reject(new Error("Browser speech recognition not supported"));
+      return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      showVoiceStatus("Listening... Speak now!", "listening");
+    };
+
+    recognition.onresult = (event) => {
+      const command = event.results[0][0].transcript;
+      showVoiceStatus(`You said: "${command}"`, "processing");
+      processVoiceCommand(command);
+      resolve(command);
+    };
+
+    recognition.onerror = (event) => {
+      reject(new Error(`Speech recognition error: ${event.error}`));
+    };
+
+    recognition.onend = () => {
+      stopVoiceListening();
+    };
+
+    recognition.start();
+  });
 }
 
 // Stop Voice Listening
 function stopVoiceListening() {
   isVoiceListening = false;
-  document.getElementById('voice-avatar').classList.remove('listening');
-  
-  if (voiceTimeout) {
-    clearTimeout(voiceTimeout);
-    voiceTimeout = null;
-  }
+  const avatar = document.getElementById("voice-avatar");
+  if (avatar) avatar.classList.remove("listening");
 }
 
 // Show Voice Status
 function showVoiceStatus(message, type) {
-  const statusEl = document.getElementById('voice-status');
-  statusEl.textContent = message;
-  statusEl.className = `voice-status ${type}`;
-  
-  if (type === 'error') {
-    setTimeout(() => {
-      statusEl.style.display = 'none';
-    }, 3000);
+  const statusEl = document.getElementById("voice-status");
+  if (statusEl) {
+    statusEl.textContent = message;
+    statusEl.className = `voice-status ${type}`;
+    statusEl.style.display = "block";
   }
 }
 
-// Process Voice Command
-function processVoiceCommand(command) {
-  showVoiceStatus(`Processing: "${command}"`, 'processing');
-  
-  // Sanitize command for security
-  const sanitizedCommand = command.replace(/[<>"'&]/g, '');
-  
-  // Parse command intent
-  const intent = parseVoiceIntent(sanitizedCommand);
-  
-  if (intent) {
-    executeVoiceCommand(intent);
-  } else {
-    showVoiceStatus('Command not understood. Try: "Find headphones" or "Show electronics"', 'error');
-  }
-}
+// Process Voice Command with Python Backend
+async function processVoiceCommand(command) {
+  try {
+    showVoiceStatus(`Searching for: "${command}"`, "processing");
 
-// Parse Voice Intent
-function parseVoiceIntent(command) {
-  const intent = {
-    action: null,
-    product: null,
-    category: null,
-    price: null,
-    filters: []
-  };
-  
-  // Search patterns
-  if (command.includes('find') || command.includes('search') || command.includes('show me')) {
-    intent.action = 'search';
-    
-    // Extract product name
-    const productMatch = command.match(/(?:find|search|show me)\s+(.+?)(?:\s+under|\s+below|\s+less than|$)/i);
-    if (productMatch) {
-      intent.product = productMatch[1].trim();
+    const response = await fetch(`${VOICE_SERVICE_URL}/voice/search`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ query: command }),
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      const title =
+        result.results.length > 0 ? `Search: ${command}` : "No Results Found";
+      displayVoiceResults(result.results, title, command);
+    } else {
+      displayVoiceResults([], "No Results Found", command);
     }
+  } catch (error) {
+    // Fallback to local search
+    processLocalVoiceCommand(command);
   }
-  
-  // Category patterns
-  const categories = ['electronics', 'fashion', 'home', 'kitchen', 'beauty', 'health', 'sports', 'fitness', 'books'];
-  categories.forEach(cat => {
-    if (command.includes(cat)) {
-      intent.category = cat;
-      intent.action = intent.action || 'category';
-    }
-  });
-  
-  // Price patterns
-  const priceMatch = command.match(/(?:under|below|less than)\s+(\d+)/i);
-  if (priceMatch) {
-    intent.price = parseInt(priceMatch[1]) * 1000; // Convert to UGX
-  }
-  
-  // Special commands
-  if (command.includes('trending') || command.includes('popular')) {
-    intent.action = 'trending';
-  }
-  
-  if (command.includes('deals') || command.includes('discount') || command.includes('sale')) {
-    intent.action = 'deals';
-  }
-  
-  if (command.includes('cart')) {
-    intent.action = 'cart';
-  }
-  
-  return intent.action ? intent : null;
 }
 
-// Execute Voice Command
-function executeVoiceCommand(intent) {
-  let results = [];
-  let resultTitle = '';
-  
-  switch (intent.action) {
-    case 'search':
-      results = searchProducts(intent.product, intent.price);
-      resultTitle = `Search results for "${intent.product}"`;
-      if (intent.price) {
-        resultTitle += ` under UGX ${intent.price.toLocaleString()}`;
-      }
-      break;
-      
-    case 'category':
-      results = productsData.filter(p => 
-        p.category.toLowerCase().includes(intent.category)
+// Fallback Local Voice Command Processing
+function processLocalVoiceCommand(command) {
+  showVoiceStatus(`Processing locally: "${command}"`, "processing");
+
+  const searchTerms = command.toLowerCase().split(" ");
+
+  let results = productsData.filter((product) => {
+    const productText = `${product.name} ${product.category} ${product.brand} ${
+      product.description
+    } ${product.features?.join(" ") || ""}`.toLowerCase();
+
+    return searchTerms.some((term) => {
+      if (term.length < 2) return false;
+      return (
+        productText.includes(term) ||
+        product.name.toLowerCase().includes(term) ||
+        product.category.toLowerCase().includes(term) ||
+        product.brand.toLowerCase().includes(term)
       );
-      resultTitle = `${intent.category.charAt(0).toUpperCase() + intent.category.slice(1)} products`;
-      break;
-      
-    case 'trending':
-      results = productsData.filter(p => p.isTrending).slice(0, 8);
-      resultTitle = 'Trending products';
-      break;
-      
-    case 'deals':
-      results = productsData.filter(p => p.discount > 0).slice(0, 8);
-      resultTitle = 'Current deals and discounts';
-      break;
-      
-    case 'cart':
-      openModal(cartModal);
-      renderCart();
-      showVoiceStatus('Opening your cart', 'processing');
-      return;
+    });
+  });
+
+  if (results.length === 0) {
+    results = productsData.filter((product) => {
+      const productText =
+        `${product.name} ${product.category} ${product.brand}`.toLowerCase();
+      return searchTerms.some((term) => {
+        if (term.length < 3) return false;
+        return productText.includes(term.substring(0, 3));
+      });
+    });
   }
-  
-  displayVoiceResults(results, resultTitle);
+
+  results = results.slice(0, 8);
+  const title = results.length > 0 ? `Search: ${command}` : "No Results Found";
+  displayVoiceResults(results, title, command);
 }
 
-// Search Products
-function searchProducts(query, maxPrice = null) {
-  if (!query) return [];
-  
-  return productsData.filter(product => {
-    const matchesQuery = product.name.toLowerCase().includes(query.toLowerCase()) ||
-                        product.category.toLowerCase().includes(query.toLowerCase()) ||
-                        product.brand.toLowerCase().includes(query.toLowerCase());
-    
-    const matchesPrice = maxPrice ? product.price <= maxPrice : true;
-    
-    return matchesQuery && matchesPrice;
-  }).slice(0, 12);
-}
+// Display Voice Results - Enhanced with "not found" handling
+function displayVoiceResults(products, title, originalCommand) {
+  const resultsSection = document.getElementById("voice-results");
+  const resultsTitle = document.getElementById("voice-results-title");
+  const productsGrid = document.getElementById("voice-products-grid");
 
-// Display Voice Results
-function displayVoiceResults(products, title) {
-  const resultsSection = document.getElementById('voice-results');
-  const resultsTitle = document.getElementById('voice-results-title');
-  const productsGrid = document.getElementById('voice-products-grid');
-  
+  if (!resultsSection || !resultsTitle || !productsGrid) return;
+
   if (products.length === 0) {
-    showVoiceStatus('No products found. Try a different search term.', 'error');
-    return;
-  }
-  
-  resultsTitle.textContent = `${title} (${products.length} found)`;
-  
-  productsGrid.innerHTML = products.map(product => `
-    <div class="voice-product-card" onclick="quickView(${product.id})">
-      <img src="${product.images[0]}" alt="${product.name}" loading="lazy">
-      <h5>${product.name}</h5>
-      <div class="price">UGX ${product.price.toLocaleString()}</div>
-      <div class="voice-product-actions">
-        <button class="voice-add-cart" onclick="event.stopPropagation(); addToCart(${product.id}, this)">
-          <i class="fas fa-cart-plus"></i> Add to Cart
-        </button>
-        <button class="voice-quick-view" onclick="event.stopPropagation(); quickView(${product.id})">
-          <i class="far fa-eye"></i>
-        </button>
-      </div>
-    </div>
-  `).join('');
-  
-  resultsSection.style.display = 'block';
-  resultsSection.scrollIntoView({ behavior: 'smooth' });
-  
-  showVoiceStatus(`Found ${products.length} products`, 'processing');
-  
-  setTimeout(() => {
-    document.getElementById('voice-status').style.display = 'none';
-  }, 2000);
-}
+    showVoiceStatus(
+      "Sorry, we could not find any products matching your request.",
+      "error"
+    );
 
-// Show Text Input Fallback
-function showTextInputFallback() {
-  const voiceContent = document.querySelector('.voice-content');
-  
-  if (!document.getElementById('voice-text-input')) {
-    const textInputHTML = `
-      <div class="voice-text-fallback" id="voice-text-fallback">
-        <input type="text" id="voice-text-input" placeholder="Type your command: find headphones, show electronics..." />
-        <button id="voice-text-submit">
-          <i class="fas fa-search"></i> Search
-        </button>
+    resultsTitle.textContent = "Your search could not be found";
+    productsGrid.innerHTML = `
+      <div class="no-results-container">
+        <div class="no-results-icon">
+          <i class="fas fa-search"></i>
+        </div>
+        <h3>No products found for "${originalCommand}"</h3>
+        <p>Try searching for:</p>
+        <div class="search-suggestions">
+          <button onclick="processVoiceCommand('laptop')" class="suggestion-btn">Laptops</button>
+          <button onclick="processVoiceCommand('headphones')" class="suggestion-btn">Headphones</button>
+          <button onclick="processVoiceCommand('phone')" class="suggestion-btn">Phones</button>
+          <button onclick="processVoiceCommand('fashion')" class="suggestion-btn">Fashion</button>
+        </div>
       </div>
     `;
-    
-    voiceContent.insertAdjacentHTML('beforeend', textInputHTML);
-    
-    // Add event listeners
-    const textInput = document.getElementById('voice-text-input');
-    const textSubmit = document.getElementById('voice-text-submit');
-    
-    textSubmit.addEventListener('click', () => {
+
+    // Show conditional search bar when no results
+    if (conditionalSearchBar) {
+      conditionalSearchBar.style.display = "block";
+    }
+  } else {
+    resultsTitle.textContent = `${title} (${products.length} found)`;
+
+    productsGrid.innerHTML = products
+      .map(
+        (product) => `
+      <div class="voice-product-card" onclick="quickView(${product.id})">
+        <img src="${product.images[0]}" alt="${product.name}" loading="lazy">
+        <h5>${product.name}</h5>
+        <div class="price">UGX ${product.price.toLocaleString()}</div>
+        <button class="voice-add-cart" onclick="event.stopPropagation(); addToCart(${
+          product.id
+        }, this)">
+          <i class="fas fa-cart-plus"></i> Add
+        </button>
+      </div>
+    `
+      )
+      .join("");
+
+    showVoiceStatus(`Found ${products.length} products`, "success");
+
+    // Hide conditional search bar when results found
+    if (conditionalSearchBar) {
+      conditionalSearchBar.style.display = "none";
+    }
+  }
+
+  resultsSection.style.display = "block";
+  resultsSection.scrollIntoView({ behavior: "smooth" });
+
+  setTimeout(() => {
+    const statusEl = document.getElementById("voice-status");
+    if (statusEl && statusEl.classList.contains("success")) {
+      statusEl.style.display = "none";
+    }
+  }, 3000);
+}
+
+// Show Text Input Fallback - Enhanced styling
+function showTextInputFallback() {
+  const voiceContent = document.querySelector(".voice-content");
+
+  if (!document.getElementById("voice-text-input")) {
+    const textInputHTML = `
+      <div class="voice-text-fallback" id="voice-text-fallback">
+        <div class="fallback-header">
+          <h4>Search Products</h4>
+          <p>Type what you're looking for</p>
+        </div>
+        <div class="search-input-container">
+          <input type="text" id="voice-text-input" placeholder="e.g., laptop, headphones, phone..." />
+          <button id="voice-text-submit">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    `;
+
+    voiceContent.insertAdjacentHTML("beforeend", textInputHTML);
+
+    const textInput = document.getElementById("voice-text-input");
+    const textSubmit = document.getElementById("voice-text-submit");
+
+    textSubmit.addEventListener("click", async () => {
       const command = textInput.value.trim();
       if (command) {
-        processVoiceCommand(command);
-        textInput.value = '';
+        await processVoiceCommand(command);
+        textInput.value = "";
       }
     });
-    
-    textInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') {
-        textSubmit.click();
+
+    textInput.addEventListener("keypress", async (e) => {
+      if (e.key === "Enter") {
+        const command = textInput.value.trim();
+        if (command) {
+          await processVoiceCommand(command);
+          textInput.value = "";
+        }
       }
     });
+
+    setTimeout(() => textInput.focus(), 100);
   }
 }
 
 // Clear Voice Results
 function clearVoiceResults() {
-  document.getElementById('voice-results').style.display = 'none';
-  document.getElementById('voice-products-grid').innerHTML = '';
-  document.getElementById('voice-status').style.display = 'none';
+  const resultsSection = document.getElementById("voice-results");
+  const productsGrid = document.getElementById("voice-products-grid");
+  const statusEl = document.getElementById("voice-status");
+  const fallback = document.getElementById("voice-text-fallback");
+
+  if (resultsSection) resultsSection.style.display = "none";
+  if (productsGrid) productsGrid.innerHTML = "";
+  if (statusEl) statusEl.style.display = "none";
+  if (fallback) fallback.remove();
+
+  // Hide conditional search bar
+  if (conditionalSearchBar) {
+    conditionalSearchBar.style.display = "none";
+  }
 }
 
 // Generate Social Feed
 function generateSocialFeed() {
-  const socialFeed = document.getElementById('social-feed');
+  const socialFeed = document.getElementById("social-feed");
   if (!socialFeed) return;
-  
+
   const activities = [
-    { user: 'Sarah M.', action: 'just purchased', product: 'Wireless Headphones', time: '2 min ago' },
-    { user: 'John D.', action: 'added to wishlist', product: 'Smart Watch', time: '5 min ago' },
-    { user: 'Emma W.', action: 'reviewed', product: 'Yoga Mat', time: '10 min ago' },
-    { user: 'Mike R.', action: 'just purchased', product: 'Gaming Keyboard', time: '15 min ago' }
+    {
+      user: "Sarah M.",
+      action: "just purchased",
+      product: "Wireless Headphones",
+      time: "2 min ago",
+    },
+    {
+      user: "John D.",
+      action: "added to wishlist",
+      product: "Smart Watch",
+      time: "5 min ago",
+    },
+    {
+      user: "Emma W.",
+      action: "reviewed",
+      product: "Yoga Mat",
+      time: "10 min ago",
+    },
+    {
+      user: "Mike R.",
+      action: "just purchased",
+      product: "Gaming Keyboard",
+      time: "15 min ago",
+    },
   ];
-  
-  socialFeed.innerHTML = activities.map(activity => `
+
+  socialFeed.innerHTML = activities
+    .map(
+      (activity) => `
     <div class="social-activity">
       <div class="activity-avatar">${activity.user.charAt(0)}</div>
       <div class="activity-content">
@@ -1744,33 +1976,40 @@ function generateSocialFeed() {
         <div class="activity-time">${activity.time}</div>
       </div>
     </div>
-  `).join('');
+  `
+    )
+    .join("");
 }
 
 // Generate Review Insights
 function generateReviewInsights() {
-  const reviewsDashboard = document.getElementById('reviews-dashboard');
+  const reviewsDashboard = document.getElementById("reviews-dashboard");
   if (!reviewsDashboard) return;
-  
+
   const insights = [
     {
-      icon: 'fas fa-chart-line',
-      title: 'Sentiment Analysis',
-      content: '94% positive reviews this month with "quality" being the most mentioned positive aspect.'
+      icon: "fas fa-chart-line",
+      title: "Sentiment Analysis",
+      content:
+        '94% positive reviews this month with "quality" being the most mentioned positive aspect.',
     },
     {
-      icon: 'fas fa-star',
-      title: 'Top Rated Categories',
-      content: 'Electronics (4.8/5) and Beauty & Health (4.7/5) are leading in customer satisfaction.'
+      icon: "fas fa-star",
+      title: "Top Rated Categories",
+      content:
+        "Electronics (4.8/5) and Beauty & Health (4.7/5) are leading in customer satisfaction.",
     },
     {
-      icon: 'fas fa-comments',
-      title: 'Review Highlights',
-      content: 'Customers love fast shipping (mentioned 847 times) and product quality (mentioned 1,203 times).'
-    }
+      icon: "fas fa-comments",
+      title: "Review Highlights",
+      content:
+        "Customers love fast shipping (mentioned 847 times) and product quality (mentioned 1,203 times).",
+    },
   ];
-  
-  reviewsDashboard.innerHTML = insights.map(insight => `
+
+  reviewsDashboard.innerHTML = insights
+    .map(
+      (insight) => `
     <div class="review-insight">
       <div class="insight-header">
         <div class="insight-icon">
@@ -1780,15 +2019,17 @@ function generateReviewInsights() {
       </div>
       <div class="insight-content">${insight.content}</div>
     </div>
-  `).join('');
+  `
+    )
+    .join("");
 }
 
 // Animate Trust Metrics
 function animateTrustMetrics() {
-  const metrics = document.querySelectorAll('.metric-value');
-  
+  const metrics = document.querySelectorAll(".metric-value");
+
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const target = parseFloat(entry.target.dataset.target);
         animateCounter(entry.target, 0, target, 2000);
@@ -1796,26 +2037,26 @@ function animateTrustMetrics() {
       }
     });
   });
-  
-  metrics.forEach(metric => observer.observe(metric));
+
+  metrics.forEach((metric) => observer.observe(metric));
 }
 
 // Animate Counter
 function animateCounter(element, start, end, duration) {
   const startTime = performance.now();
-  
+
   function updateCounter(currentTime) {
     const elapsed = currentTime - startTime;
     const progress = Math.min(elapsed / duration, 1);
-    
+
     const current = start + (end - start) * progress;
     element.textContent = current.toFixed(1);
-    
+
     if (progress < 1) {
       requestAnimationFrame(updateCounter);
     }
   }
-  
+
   requestAnimationFrame(updateCounter);
 }
 
@@ -1827,21 +2068,21 @@ function animateCounter(element, start, end, duration) {
 function renderCategoryChips() {
   const categoriesChips = document.getElementById("categories-chips");
   if (!categoriesChips) return; // Guard clause to prevent error
-  
+
   categoriesChips.innerHTML = "";
 
   categories.forEach((category) => {
     const categoryChip = document.createElement("a");
     categoryChip.className = "category-chip";
     categoryChip.href = `categories.html?category=${category.name}`;
-    
+
     categoryChip.innerHTML = `
       <div class="category-chip-icon">
         <i class="${category.icon}"></i>
       </div>
       <div class="category-chip-name">${category.name}</div>
     `;
-    
+
     categoriesChips.appendChild(categoryChip);
   });
 }
@@ -1850,19 +2091,24 @@ function renderCategoryChips() {
 function renderSmartCategories() {
   const categoriesGrid = document.getElementById("categories-grid-modern");
   if (!categoriesGrid) return; // Guard clause to prevent error
-  
+
   categoriesGrid.innerHTML = "";
 
   smartCategories.forEach((category, index) => {
     const categoryCard = document.createElement("div");
     categoryCard.className = "category-card-modern";
-    categoryCard.onclick = () => viewCategory(category.name);
+    categoryCard.onclick = () => showCategoryProducts(category.name);
     categoryCard.dataset.categoryIndex = index;
-    
+
     categoryCard.innerHTML = `
-      ${category.images.map((img, imgIndex) => 
-        `<img src="${img}" alt="${category.name}" class="category-bg-image ${imgIndex === 0 ? 'active' : ''}">`
-      ).join('')}
+      ${category.images
+        .map(
+          (img, imgIndex) =>
+            `<img src="${img}" alt="${
+              category.name
+            }" class="category-bg-image ${imgIndex === 0 ? "active" : ""}">`
+        )
+        .join("")}
       <div class="category-icon-modern">
         <i class="${category.icon}"></i>
       </div>
@@ -1881,10 +2127,10 @@ function renderSmartCategories() {
         </div>
       </div>
     `;
-    
+
     categoriesGrid.appendChild(categoryCard);
   });
-  
+
   // Start background image carousel
   setTimeout(() => {
     startCategoryBackgroundCarousel();
@@ -1896,53 +2142,123 @@ let categoryBackgroundIntervals = [];
 
 function startCategoryBackgroundCarousel() {
   // Clear existing intervals
-  categoryBackgroundIntervals.forEach(interval => clearInterval(interval));
+  categoryBackgroundIntervals.forEach((interval) => clearInterval(interval));
   categoryBackgroundIntervals = [];
-  
+
   smartCategories.forEach((category, categoryIndex) => {
     const interval = setInterval(() => {
-      const categoryCard = document.querySelector(`[data-category-index="${categoryIndex}"]`);
+      const categoryCard = document.querySelector(
+        `[data-category-index="${categoryIndex}"]`
+      );
       if (!categoryCard) return;
-      
-      const images = categoryCard.querySelectorAll('.category-bg-image');
+
+      const images = categoryCard.querySelectorAll(".category-bg-image");
       if (images.length === 0) return;
-      
+
       // Hide current active image
-      const currentActive = categoryCard.querySelector('.category-bg-image.active');
-      if (currentActive) currentActive.classList.remove('active');
-      
+      const currentActive = categoryCard.querySelector(
+        ".category-bg-image.active"
+      );
+      if (currentActive) currentActive.classList.remove("active");
+
       // Show random image
       const randomIndex = Math.floor(Math.random() * images.length);
-      images[randomIndex].classList.add('active');
+      images[randomIndex].classList.add("active");
     }, 900); // Change every 0.9 seconds
-    
+
     categoryBackgroundIntervals.push(interval);
   });
 }
 
 // View category function
 function viewCategory(categoryName) {
-  // In a real application, this would redirect to a category page
-  window.location.href = `categories.html?category=${categoryName}`;
+  showCategoryProducts(categoryName);
+}
+
+// Show category products in modal
+function showCategoryProducts(categoryName) {
+  const categoryProducts = productsData
+    .filter((p) =>
+      p.category.toLowerCase().includes(categoryName.toLowerCase())
+    )
+    .slice(0, 7);
+
+  const modal = document.createElement("div");
+  modal.className = "modal active";
+  modal.innerHTML = `
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">${categoryName} Products</h3>
+        <button class="close-modal" onclick="this.closest('.modal').remove()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="products-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+          ${categoryProducts
+            .map(
+              (product) => `
+            <div class="product-card" onclick="quickView(${
+              product.id
+            }); this.closest('.modal').remove();">
+              <img src="${product.images[0]}" alt="${
+                product.name
+              }" class="product-image" loading="lazy">
+              <div class="product-info">
+                <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;">${
+                  product.name
+                }</h4>
+                <div class="rating-stars">${generateStarRating(
+                  product.rating
+                )}</div>
+                <div class="price" style="font-weight: 600; color: var(--accent-color); margin: 0.5rem 0;">UGX ${product.price.toLocaleString()}</div>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${
+                  product.id
+                }, this)" style="width: 100%; padding: 0.5rem; background: var(--accent-color); color: #121212; border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">
+                  <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        ${
+          categoryProducts.length === 0
+            ? '<p style="text-align: center; color: var(--text-secondary); padding: 2rem;">No products found in this category.</p>'
+            : ""
+        }
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(modal);
+
+  // Close modal when clicking outside
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.remove();
+    }
+  });
 }
 
 // Initialize tab system
 function initTabSystem() {
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const tabPanes = document.querySelectorAll('.tab-pane');
-  
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+  const tabBtns = document.querySelectorAll(".tab-btn");
+  const tabPanes = document.querySelectorAll(".tab-pane");
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
       const tabId = btn.dataset.tab;
-      
+
       // Update active tab button
-      tabBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      
+      tabBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
       // Update active tab pane
-      tabPanes.forEach(pane => pane.classList.remove('active'));
-      document.getElementById(`${tabId}-tab`).classList.add('active');
-      
+      tabPanes.forEach((pane) => pane.classList.remove("active"));
+      document.getElementById(`${tabId}-tab`).classList.add("active");
+
       currentTab = tabId;
     });
   });
@@ -1950,87 +2266,87 @@ function initTabSystem() {
 
 // Initialize view toggle
 function initViewToggle() {
-  const listBtn = document.getElementById('list-view-btn');
-  const gridBtn = document.getElementById('grid-view-btn');
-  
+  const listBtn = document.getElementById("list-view-btn");
+  const gridBtn = document.getElementById("grid-view-btn");
+
   if (listBtn && gridBtn) {
-    listBtn.addEventListener('click', () => {
-      setView('list');
-      listBtn.classList.add('active');
-      gridBtn.classList.remove('active');
+    listBtn.addEventListener("click", () => {
+      setView("list");
+      listBtn.classList.add("active");
+      gridBtn.classList.remove("active");
     });
-    
-    gridBtn.addEventListener('click', () => {
-      setView('grid');
-      gridBtn.classList.add('active');
-      listBtn.classList.remove('active');
+
+    gridBtn.addEventListener("click", () => {
+      setView("grid");
+      gridBtn.classList.add("active");
+      listBtn.classList.remove("active");
     });
   }
-  
+
   // Initialize Smart Collections view controls
   initSmartCollectionsViewControls();
 }
 
 // Initialize Smart Collections view controls
 function initSmartCollectionsViewControls() {
-  const cardsViewBtn = document.getElementById('cards-view');
-  const listViewBtn = document.getElementById('list-view');
-  const compactViewBtn = document.getElementById('compact-view');
-  const aiToggle = document.getElementById('ai-toggle');
-  
+  const cardsViewBtn = document.getElementById("cards-view");
+  const listViewBtn = document.getElementById("list-view");
+  const compactViewBtn = document.getElementById("compact-view");
+  const aiToggle = document.getElementById("ai-toggle");
+
   // View control handlers
   if (cardsViewBtn) {
-    cardsViewBtn.addEventListener('click', () => {
-      setSmartCollectionsView('cards');
-      updateViewButtons('cards');
+    cardsViewBtn.addEventListener("click", () => {
+      setSmartCollectionsView("cards");
+      updateViewButtons("cards");
     });
   }
-  
+
   if (listViewBtn) {
-    listViewBtn.addEventListener('click', () => {
-      setSmartCollectionsView('list');
-      updateViewButtons('list');
+    listViewBtn.addEventListener("click", () => {
+      setSmartCollectionsView("list");
+      updateViewButtons("list");
     });
   }
-  
+
   if (compactViewBtn) {
-    compactViewBtn.addEventListener('click', () => {
-      setSmartCollectionsView('compact');
-      updateViewButtons('compact');
+    compactViewBtn.addEventListener("click", () => {
+      setSmartCollectionsView("compact");
+      updateViewButtons("compact");
     });
   }
-  
+
   // AI toggle handler
   if (aiToggle) {
-    aiToggle.addEventListener('change', () => {
+    aiToggle.addEventListener("change", () => {
       toggleAIRecommendations(aiToggle.checked);
     });
   }
-  
+
   // Initialize smart tabs
   initSmartTabs();
 }
 
 // Update view buttons active state
 function updateViewButtons(activeView) {
-  const viewBtns = document.querySelectorAll('.view-btn');
-  viewBtns.forEach(btn => {
-    btn.classList.remove('active');
+  const viewBtns = document.querySelectorAll(".view-btn");
+  viewBtns.forEach((btn) => {
+    btn.classList.remove("active");
     if (btn.dataset.view === activeView) {
-      btn.classList.add('active');
+      btn.classList.add("active");
     }
   });
 }
 
 // Set Smart Collections view
 function setSmartCollectionsView(view) {
-  const showcases = document.querySelectorAll('.products-grid-smart');
-  showcases.forEach(showcase => {
+  const showcases = document.querySelectorAll(".products-grid-smart");
+  showcases.forEach((showcase) => {
     showcase.className = `products-grid-smart ${view}-view`;
   });
-  
+
   // Re-render current active tab with new view
-  const activeTab = document.querySelector('.smart-tab.active');
+  const activeTab = document.querySelector(".smart-tab.active");
   if (activeTab) {
     const tabType = activeTab.dataset.tab;
     renderSmartCollectionProducts(tabType, view);
@@ -2039,105 +2355,106 @@ function setSmartCollectionsView(view) {
 
 // Toggle AI Recommendations
 function toggleAIRecommendations(enabled) {
-  const aiIndicators = document.querySelectorAll('.ai-indicator, .ai-badge');
-  const smartTabs = document.querySelectorAll('.smart-tab');
-  
+  const aiIndicators = document.querySelectorAll(".ai-indicator, .ai-badge");
+  const smartTabs = document.querySelectorAll(".smart-tab");
+
   if (enabled) {
     // Show AI features
-    aiIndicators.forEach(indicator => {
-      indicator.style.display = 'block';
+    aiIndicators.forEach((indicator) => {
+      indicator.style.display = "block";
     });
-    
+
     // Enable AI-powered sorting
-    smartTabs.forEach(tab => {
-      tab.style.opacity = '1';
-      tab.style.pointerEvents = 'auto';
+    smartTabs.forEach((tab) => {
+      tab.style.opacity = "1";
+      tab.style.pointerEvents = "auto";
     });
-    
-    console.log('AI Recommendations enabled');
+
+    console.log("AI Recommendations enabled");
   } else {
     // Hide AI features
-    aiIndicators.forEach(indicator => {
-      indicator.style.display = 'none';
+    aiIndicators.forEach((indicator) => {
+      indicator.style.display = "none";
     });
-    
+
     // Show basic sorting only
-    smartTabs.forEach(tab => {
-      if (tab.dataset.tab !== 'trending') {
-        tab.style.opacity = '0.5';
-        tab.style.pointerEvents = 'none';
+    smartTabs.forEach((tab) => {
+      if (tab.dataset.tab !== "trending") {
+        tab.style.opacity = "0.5";
+        tab.style.pointerEvents = "none";
       }
     });
-    
-    console.log('AI Recommendations disabled');
+
+    console.log("AI Recommendations disabled");
   }
 }
 
 // Initialize Smart Tabs
 function initSmartTabs() {
-  const smartTabs = document.querySelectorAll('.smart-tab');
-  
-  smartTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
+  const smartTabs = document.querySelectorAll(".smart-tab");
+
+  smartTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
       const tabType = tab.dataset.tab;
-      
+
       // Update active tab
-      smartTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      
+      smartTabs.forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+
       // Show corresponding showcase pane
-      const showcasePanes = document.querySelectorAll('.showcase-pane');
-      showcasePanes.forEach(pane => pane.classList.remove('active'));
-      
+      const showcasePanes = document.querySelectorAll(".showcase-pane");
+      showcasePanes.forEach((pane) => pane.classList.remove("active"));
+
       const targetPane = document.getElementById(`${tabType}-showcase`);
       if (targetPane) {
-        targetPane.classList.add('active');
+        targetPane.classList.add("active");
       }
-      
+
       // Render products for this tab
-      const currentView = document.querySelector('.view-btn.active')?.dataset.view || 'cards';
+      const currentView =
+        document.querySelector(".view-btn.active")?.dataset.view || "cards";
       renderSmartCollectionProducts(tabType, currentView);
     });
   });
 }
 
 // Render Smart Collection Products
-function renderSmartCollectionProducts(tabType, view = 'cards') {
+function renderSmartCollectionProducts(tabType, view = "cards") {
   let products = [];
-  
+
   switch (tabType) {
-    case 'trending':
+    case "trending":
       products = productsData
-        .filter(p => p.isTrending)
+        .filter((p) => p.isTrending)
         .sort((a, b) => (b.viewCount || 0) - (a.viewCount || 0))
         .slice(0, 8);
       break;
-      
-    case 'ai-picks':
+
+    case "ai-picks":
       products = productsData
-        .filter(p => p.aiScore && p.aiScore > 8.0)
+        .filter((p) => p.aiScore && p.aiScore > 8.0)
         .sort((a, b) => (b.aiScore || 0) - (a.aiScore || 0))
         .slice(0, 8);
       break;
-      
-    case 'flash-deals':
+
+    case "flash-deals":
       products = productsData
-        .filter(p => p.isFlashDeal || p.discount > 20)
+        .filter((p) => p.isFlashDeal || p.discount > 20)
         .sort((a, b) => (b.discount || 0) - (a.discount || 0))
         .slice(0, 8);
       break;
-      
-    case 'social':
+
+    case "social":
       products = productsData
-        .filter(p => p.socialScore && p.socialScore > 85)
+        .filter((p) => p.socialScore && p.socialScore > 85)
         .sort((a, b) => (b.socialScore || 0) - (a.socialScore || 0))
         .slice(0, 8);
       break;
-      
+
     default:
       products = productsData.slice(0, 8);
   }
-  
+
   const container = document.getElementById(`${tabType}-products`);
   if (container) {
     renderSmartProducts(products, container, view);
@@ -2147,26 +2464,26 @@ function renderSmartCollectionProducts(tabType, view = 'cards') {
 // Render Smart Products with different views
 function renderSmartProducts(products, container, view) {
   if (!container) return;
-  
-  container.innerHTML = '';
-  
-  products.forEach(product => {
+
+  container.innerHTML = "";
+
+  products.forEach((product) => {
     const productCard = createSmartProductCard(product, view);
     container.appendChild(productCard);
   });
 }
 
 // Create Smart Product Card with enhanced features
-function createSmartProductCard(product, view = 'cards') {
-  const productCard = document.createElement('div');
+function createSmartProductCard(product, view = "cards") {
+  const productCard = document.createElement("div");
   productCard.className = `product-card smart-card ${view}-view`;
-  
+
   const stars = generateStarRating(product.rating);
-  const isInWishlist = wishlist.some(item => item.id === product.id);
-  const wishlistIcon = isInWishlist ? 'fas fa-heart' : 'far fa-heart';
-  
+  const isInWishlist = wishlist.some((item) => item.id === product.id);
+  const wishlistIcon = isInWishlist ? "fas fa-heart" : "far fa-heart";
+
   // Generate badges
-  let badges = '';
+  let badges = "";
   if (product.aiScore && product.aiScore > 8.5) {
     badges += '<span class="badge badge-ai">AI Pick</span>';
   }
@@ -2176,36 +2493,43 @@ function createSmartProductCard(product, view = 'cards') {
   if (product.isTrending) {
     badges += '<span class="badge badge-new">Trending</span>';
   }
-  
+
   // Generate features for compact view
-  let featuresHTML = '';
-  if (view === 'cards' && product.features) {
-    featuresHTML = product.features.slice(0, 3).map(feature => 
-      `<span class="feature-tag">${feature}</span>`
-    ).join('');
+  let featuresHTML = "";
+  if (view === "cards" && product.features) {
+    featuresHTML = product.features
+      .slice(0, 3)
+      .map((feature) => `<span class="feature-tag">${feature}</span>`)
+      .join("");
   }
-  
+
   // Stock indicator
-  let stockClass = 'stock-indicator';
-  let stockText = 'In Stock';
+  let stockClass = "stock-indicator";
+  let stockText = "In Stock";
   if (product.stock < 10) {
-    stockClass += ' low';
+    stockClass += " low";
     stockText = `Only ${product.stock} left`;
   } else if (product.stock === 0) {
-    stockClass += ' out';
-    stockText = 'Out of Stock';
+    stockClass += " out";
+    stockText = "Out of Stock";
   }
-  
-  if (view === 'list') {
+
+  if (view === "list") {
     productCard.innerHTML = `
       <div class="product-image-container">
-        <img src="${product.images[0]}" alt="${product.name}" class="product-image" loading="lazy">
+        <img src="${product.images[0]}" alt="${
+      product.name
+    }" class="product-image" loading="lazy">
         <div class="product-badge">${badges}</div>
         <div class="product-quick-actions">
-          <button class="quick-action-btn" onclick="toggleWishlist(${product.id})" title="Add to Wishlist">
+          <button class="quick-action-btn" onclick="toggleWishlist(${
+            product.id
+          })" title="Add to Wishlist">
             <i class="${wishlistIcon}"></i>
           </button>
-          <button class="quick-action-btn" onclick="quickView(${product.id})" title="Quick View">
+          <button class="quick-action-btn" onclick="quickView(${
+            product.id
+          })" title="Quick View">
             <i class="far fa-eye"></i>
           </button>
         </div>
@@ -2226,24 +2550,38 @@ function createSmartProductCard(product, view = 'cards') {
         <div class="product-price-enhanced">
           <div class="price-main">UGX ${product.price.toLocaleString()}</div>
           <div class="price-comparison">
-            ${product.discount > 0 ? `<div class="price-original">UGX ${product.originalPrice.toLocaleString()}</div>` : ''}
-            ${product.discount > 0 ? `<div class="price-savings">Save ${product.discount}%</div>` : ''}
+            ${
+              product.discount > 0
+                ? `<div class="price-original">UGX ${product.originalPrice.toLocaleString()}</div>`
+                : ""
+            }
+            ${
+              product.discount > 0
+                ? `<div class="price-savings">Save ${product.discount}%</div>`
+                : ""
+            }
           </div>
         </div>
         <div class="product-actions-enhanced">
-          <button class="btn-primary-enhanced" onclick="addToCart(${product.id}, this)">
+          <button class="btn-primary-enhanced" onclick="addToCart(${
+            product.id
+          }, this)">
             <i class="fas fa-cart-plus"></i> Add to Cart
           </button>
-          <button class="btn-secondary-enhanced" onclick="quickView(${product.id})">
+          <button class="btn-secondary-enhanced" onclick="quickView(${
+            product.id
+          })">
             <i class="far fa-eye"></i>
           </button>
         </div>
       </div>
     `;
-  } else if (view === 'compact') {
+  } else if (view === "compact") {
     productCard.innerHTML = `
       <div class="product-image-container">
-        <img src="${product.images[0]}" alt="${product.name}" class="product-image" loading="lazy">
+        <img src="${product.images[0]}" alt="${
+      product.name
+    }" class="product-image" loading="lazy">
         <div class="product-badge">${badges}</div>
       </div>
       <div class="product-info">
@@ -2252,19 +2590,33 @@ function createSmartProductCard(product, view = 'cards') {
         <div class="rating-stars">${stars}</div>
         <div class="product-price-row">
           <div>
-            ${product.discount > 0 ? `<span class="price-original">UGX ${product.originalPrice.toLocaleString()}</span>` : ''}
+            ${
+              product.discount > 0
+                ? `<span class="price-original">UGX ${product.originalPrice.toLocaleString()}</span>`
+                : ""
+            }
             <span class="price">UGX ${product.price.toLocaleString()}</span>
           </div>
-          ${product.discount > 0 ? `<span class="discount-badge">${product.discount}% OFF</span>` : ''}
+          ${
+            product.discount > 0
+              ? `<span class="discount-badge">${product.discount}% OFF</span>`
+              : ""
+          }
         </div>
         <div class="product-actions-mobile">
-          <button class="add-to-cart-mobile" onclick="addToCart(${product.id}, this)">
+          <button class="add-to-cart-mobile" onclick="addToCart(${
+            product.id
+          }, this)">
             <i class="fas fa-cart-plus"></i>
           </button>
-          <button class="wishlist-btn-mobile ${isInWishlist ? 'active' : ''}" onclick="toggleWishlist(${product.id})">
+          <button class="wishlist-btn-mobile ${
+            isInWishlist ? "active" : ""
+          }" onclick="toggleWishlist(${product.id})">
             <i class="${wishlistIcon}"></i>
           </button>
-          <button class="quick-view-btn-mobile" onclick="quickView(${product.id})">
+          <button class="quick-view-btn-mobile" onclick="quickView(${
+            product.id
+          })">
             <i class="far fa-eye"></i>
           </button>
         </div>
@@ -2274,13 +2626,19 @@ function createSmartProductCard(product, view = 'cards') {
     // Cards view (default)
     productCard.innerHTML = `
       <div class="product-image-container">
-        <img src="${product.images[0]}" alt="${product.name}" class="product-image" loading="lazy">
+        <img src="${product.images[0]}" alt="${
+      product.name
+    }" class="product-image" loading="lazy">
         <div class="product-badge">${badges}</div>
         <div class="product-quick-actions">
-          <button class="quick-action-btn" onclick="toggleWishlist(${product.id})" title="Add to Wishlist">
+          <button class="quick-action-btn" onclick="toggleWishlist(${
+            product.id
+          })" title="Add to Wishlist">
             <i class="${wishlistIcon}"></i>
           </button>
-          <button class="quick-action-btn" onclick="quickView(${product.id})" title="Quick View">
+          <button class="quick-action-btn" onclick="quickView(${
+            product.id
+          })" title="Quick View">
             <i class="far fa-eye"></i>
           </button>
         </div>
@@ -2294,7 +2652,11 @@ function createSmartProductCard(product, view = 'cards') {
           </div>
         </div>
         <h3 class="product-title-enhanced">${product.name}</h3>
-        ${featuresHTML ? `<div class="product-features">${featuresHTML}</div>` : ''}
+        ${
+          featuresHTML
+            ? `<div class="product-features">${featuresHTML}</div>`
+            : ""
+        }
         <div class="product-rating-enhanced">
           <div class="rating-stars">${stars}</div>
           <span class="rating-count">(${product.viewCount || 0})</span>
@@ -2302,35 +2664,47 @@ function createSmartProductCard(product, view = 'cards') {
         <div class="product-price-enhanced">
           <div class="price-main">UGX ${product.price.toLocaleString()}</div>
           <div class="price-comparison">
-            ${product.discount > 0 ? `<div class="price-original">UGX ${product.originalPrice.toLocaleString()}</div>` : ''}
-            ${product.discount > 0 ? `<div class="price-savings">Save ${product.discount}%</div>` : ''}
+            ${
+              product.discount > 0
+                ? `<div class="price-original">UGX ${product.originalPrice.toLocaleString()}</div>`
+                : ""
+            }
+            ${
+              product.discount > 0
+                ? `<div class="price-savings">Save ${product.discount}%</div>`
+                : ""
+            }
           </div>
         </div>
         <div class="product-actions-enhanced">
-          <button class="btn-primary-enhanced" onclick="addToCart(${product.id}, this)">
+          <button class="btn-primary-enhanced" onclick="addToCart(${
+            product.id
+          }, this)">
             <i class="fas fa-cart-plus"></i> Add to Cart
           </button>
-          <button class="btn-secondary-enhanced" onclick="quickView(${product.id})">
+          <button class="btn-secondary-enhanced" onclick="quickView(${
+            product.id
+          })">
             <i class="far fa-eye"></i>
           </button>
         </div>
       </div>
     `;
   }
-  
+
   return productCard;
 }
 
 // Set view mode
 function setView(view) {
   currentView = view;
-  const containers = document.querySelectorAll('.products-container');
-  
-  containers.forEach(container => {
-    container.classList.remove('list-view', 'grid-view');
+  const containers = document.querySelectorAll(".products-container");
+
+  containers.forEach((container) => {
+    container.classList.remove("list-view", "grid-view");
     container.classList.add(`${view}-view`);
   });
-  
+
   // Re-render current products
   renderTrendingProducts();
   renderFeaturedProducts();
@@ -2340,30 +2714,36 @@ function setView(view) {
 // Render trending products
 function renderTrendingProducts() {
   const trendingProducts = document.getElementById("trending-products");
-  const trending = productsData.filter((product) => product.isTrending).slice(0, 8);
+  const trending = productsData
+    .filter((product) => product.isTrending)
+    .slice(0, 8);
   renderProductsInContainer(trending, trendingProducts);
 }
 
 // Render featured products
 function renderFeaturedProducts() {
   const featuredProducts = document.getElementById("featured-products");
-  const featured = productsData.filter((product) => product.isFeatured).slice(0, 8);
+  const featured = productsData
+    .filter((product) => product.isFeatured)
+    .slice(0, 8);
   renderProductsInContainer(featured, featuredProducts);
 }
 
 // Render best sellers
 function renderBestSellers() {
   const bestSellers = document.getElementById("best-sellers");
-  const best = productsData.filter((product) => product.isBestSeller).slice(0, 8);
+  const best = productsData
+    .filter((product) => product.isBestSeller)
+    .slice(0, 8);
   renderProductsInContainer(best, bestSellers);
 }
 
 // Render products in container with current view
 function renderProductsInContainer(products, container) {
   if (!container) return;
-  
+
   container.innerHTML = "";
-  
+
   products.forEach((product) => {
     const productCard = createMobileProductCard(product);
     container.appendChild(productCard);
@@ -2380,36 +2760,50 @@ function createMobileProductCard(product) {
   const wishlistIcon = isInWishlist ? "fas fa-heart" : "far fa-heart";
 
   productCard.innerHTML = `
-    <img src="${product.images[0]}" alt="${product.name}" class="product-image" loading="lazy">
+    <img src="${product.images[0]}" alt="${
+    product.name
+  }" class="product-image" loading="lazy">
     <div class="product-info">
       <div class="product-category">${product.category}</div>
       <h3 class="product-title">${product.name}</h3>
       <div class="rating-stars">${stars}</div>
       <div class="product-price-row">
         <div>
-          ${product.discount > 0 ? `<span class="price-original">UGX ${product.originalPrice.toLocaleString()}</span>` : ""}
+          ${
+            product.discount > 0
+              ? `<span class="price-original">UGX ${product.originalPrice.toLocaleString()}</span>`
+              : ""
+          }
           <span class="price">UGX ${product.price.toLocaleString()}</span>
         </div>
-        ${product.discount > 0 ? `<span class="discount-badge">${product.discount}% OFF</span>` : ""}
+        ${
+          product.discount > 0
+            ? `<span class="discount-badge">${product.discount}% OFF</span>`
+            : ""
+        }
       </div>
       <div class="product-actions-mobile">
-        <button class="add-to-cart-mobile" onclick="addToCart(${product.id}, this)">
+        <button class="add-to-cart-mobile" onclick="addToCart(${
+          product.id
+        }, this)">
           <i class="fas fa-cart-plus"></i> Add to Cart
         </button>
-        <button class="wishlist-btn-mobile ${isInWishlist ? 'active' : ''}" onclick="toggleWishlist(${product.id})">
+        <button class="wishlist-btn-mobile ${
+          isInWishlist ? "active" : ""
+        }" onclick="toggleWishlist(${product.id})">
           <i class="${wishlistIcon}"></i>
         </button>
-        <button class="quick-view-btn-mobile" onclick="quickView(${product.id})">
+        <button class="quick-view-btn-mobile" onclick="quickView(${
+          product.id
+        })">
           <i class="far fa-eye"></i>
         </button>
       </div>
     </div>
   `;
-  
+
   return productCard;
 }
-
-
 
 // Testimonials Carousel Functionality
 function initTestimonialsCarousel() {
@@ -2417,7 +2811,7 @@ function initTestimonialsCarousel() {
     "testimonials-container"
   );
   if (!testimonialsContainer) return;
-  
+
   testimonialsContainer.innerHTML = "";
 
   // Create carousel structure
@@ -2513,9 +2907,9 @@ function goToTestimonial(index) {
 function updateTestimonialPosition() {
   const track = document.getElementById("testimonials-track");
   const testimonialCard = document.querySelector(".testimonial-card");
-  
+
   if (!track || !testimonialCard) return;
-  
+
   const cardWidth = testimonialCard.offsetWidth + 32; // width + gap
   const translateX = -currentTestimonial * cardWidth;
 
@@ -2716,15 +3110,19 @@ function nextPromoSlide() {
   if (slides.length === 0 || indicators.length === 0) return;
 
   // Remove active class from current slide and indicator
-  if (slides[currentPromoSlide]) slides[currentPromoSlide].classList.remove("active");
-  if (indicators[currentPromoSlide]) indicators[currentPromoSlide].classList.remove("active");
+  if (slides[currentPromoSlide])
+    slides[currentPromoSlide].classList.remove("active");
+  if (indicators[currentPromoSlide])
+    indicators[currentPromoSlide].classList.remove("active");
 
   // Move to next slide
   currentPromoSlide = (currentPromoSlide + 1) % slides.length;
 
   // Add active class to new slide and indicator
-  if (slides[currentPromoSlide]) slides[currentPromoSlide].classList.add("active");
-  if (indicators[currentPromoSlide]) indicators[currentPromoSlide].classList.add("active");
+  if (slides[currentPromoSlide])
+    slides[currentPromoSlide].classList.add("active");
+  if (indicators[currentPromoSlide])
+    indicators[currentPromoSlide].classList.add("active");
 }
 
 function goToPromoSlide(slideIndex) {
@@ -2734,15 +3132,19 @@ function goToPromoSlide(slideIndex) {
   if (slides.length === 0 || indicators.length === 0) return;
 
   // Remove active class from current slide and indicator
-  if (slides[currentPromoSlide]) slides[currentPromoSlide].classList.remove("active");
-  if (indicators[currentPromoSlide]) indicators[currentPromoSlide].classList.remove("active");
+  if (slides[currentPromoSlide])
+    slides[currentPromoSlide].classList.remove("active");
+  if (indicators[currentPromoSlide])
+    indicators[currentPromoSlide].classList.remove("active");
 
   // Set new current slide
   currentPromoSlide = slideIndex;
 
   // Add active class to new slide and indicator
-  if (slides[currentPromoSlide]) slides[currentPromoSlide].classList.add("active");
-  if (indicators[currentPromoSlide]) indicators[currentPromoSlide].classList.add("active");
+  if (slides[currentPromoSlide])
+    slides[currentPromoSlide].classList.add("active");
+  if (indicators[currentPromoSlide])
+    indicators[currentPromoSlide].classList.add("active");
 
   // Reset the interval
   clearInterval(promoSlideInterval);
@@ -3221,7 +3623,7 @@ function quickView(productId) {
 
 // Add pinch-to-zoom functionality
 function addPinchToZoom() {
-  const mainImage = document.getElementById('main-product-image');
+  const mainImage = document.getElementById("main-product-image");
   if (!mainImage) return;
 
   let scale = 1;
@@ -3231,14 +3633,14 @@ function addPinchToZoom() {
   let start = { x: 0, y: 0 };
 
   // Touch events for pinch-to-zoom
-  mainImage.addEventListener('touchstart', (e) => {
+  mainImage.addEventListener("touchstart", (e) => {
     if (e.touches.length === 2) {
       // Pinch start
       const touch1 = e.touches[0];
       const touch2 = e.touches[1];
       const distance = Math.sqrt(
         Math.pow(touch2.clientX - touch1.clientX, 2) +
-        Math.pow(touch2.clientY - touch1.clientY, 2)
+          Math.pow(touch2.clientY - touch1.clientY, 2)
       );
       mainImage.dataset.initialDistance = distance;
       mainImage.dataset.initialScale = scale;
@@ -3250,22 +3652,25 @@ function addPinchToZoom() {
     }
   });
 
-  mainImage.addEventListener('touchmove', (e) => {
+  mainImage.addEventListener("touchmove", (e) => {
     e.preventDefault();
-    
+
     if (e.touches.length === 2) {
       // Pinch zoom
       const touch1 = e.touches[0];
       const touch2 = e.touches[1];
       const distance = Math.sqrt(
         Math.pow(touch2.clientX - touch1.clientX, 2) +
-        Math.pow(touch2.clientY - touch1.clientY, 2)
+          Math.pow(touch2.clientY - touch1.clientY, 2)
       );
-      
+
       const initialDistance = parseFloat(mainImage.dataset.initialDistance);
       const initialScale = parseFloat(mainImage.dataset.initialScale);
-      scale = Math.min(Math.max(1, initialScale * (distance / initialDistance)), 3);
-      
+      scale = Math.min(
+        Math.max(1, initialScale * (distance / initialDistance)),
+        3
+      );
+
       mainImage.style.transform = `translate(${pointX}px, ${pointY}px) scale(${scale})`;
     } else if (e.touches.length === 1 && panning && scale > 1) {
       // Pan
@@ -3275,16 +3680,16 @@ function addPinchToZoom() {
     }
   });
 
-  mainImage.addEventListener('touchend', () => {
+  mainImage.addEventListener("touchend", () => {
     panning = false;
   });
 
   // Double-tap to zoom
   let lastTap = 0;
-  mainImage.addEventListener('touchend', (e) => {
+  mainImage.addEventListener("touchend", (e) => {
     const currentTime = new Date().getTime();
     const tapLength = currentTime - lastTap;
-    
+
     if (tapLength < 500 && tapLength > 0) {
       // Double tap detected
       if (scale === 1) {
@@ -3298,7 +3703,7 @@ function addPinchToZoom() {
       }
       mainImage.style.transform = `translate(${pointX}px, ${pointY}px) scale(${scale})`;
     }
-    
+
     lastTap = currentTime;
   });
 }
@@ -3403,26 +3808,46 @@ function loadRelatedProducts(category, currentProductId) {
     const wishlistStyle = isInWishlist ? 'style="color: #e74c3c;"' : "";
 
     productCard.innerHTML = `
-      <img src="${product.images[0]}" alt="${product.name}" class="product-image" loading="lazy">
+      <img src="${product.images[0]}" alt="${
+      product.name
+    }" class="product-image" loading="lazy">
       <div class="product-info">
         <div class="product-category">${product.category}</div>
         <h3 class="product-title">${product.name}</h3>
         <div class="rating-stars">${stars}</div>
         <div class="product-price-row">
           <div>
-            ${product.discount > 0 ? `<span class="price-original">UGX ${originalPrice.toLocaleString()}</span>` : ""}
-            <span class="price">UGX ${discountedPrice ? discountedPrice.toLocaleString() : product.price.toLocaleString()}</span>
+            ${
+              product.discount > 0
+                ? `<span class="price-original">UGX ${originalPrice.toLocaleString()}</span>`
+                : ""
+            }
+            <span class="price">UGX ${
+              discountedPrice
+                ? discountedPrice.toLocaleString()
+                : product.price.toLocaleString()
+            }</span>
           </div>
-          ${product.discount > 0 ? `<span class="discount-badge">${product.discount}% OFF</span>` : ""}
+          ${
+            product.discount > 0
+              ? `<span class="discount-badge">${product.discount}% OFF</span>`
+              : ""
+          }
         </div>
         <div class="product-actions-mobile">
-          <button class="add-to-cart-mobile" onclick="addToCart(${product.id}, this)">
+          <button class="add-to-cart-mobile" onclick="addToCart(${
+            product.id
+          }, this)">
             <i class="fas fa-cart-plus"></i> Add to Cart
           </button>
-          <button class="wishlist-btn-mobile ${isInWishlist ? 'active' : ''}" onclick="toggleWishlist(${product.id})">
+          <button class="wishlist-btn-mobile ${
+            isInWishlist ? "active" : ""
+          }" onclick="toggleWishlist(${product.id})">
             <i class="${wishlistIcon}"></i>
           </button>
-          <button class="quick-view-btn-mobile" onclick="quickView(${product.id})">
+          <button class="quick-view-btn-mobile" onclick="quickView(${
+            product.id
+          })">
             <i class="far fa-eye"></i>
           </button>
         </div>
@@ -3445,29 +3870,31 @@ let categoryCarouselIntervals = [];
 
 function startCategoryCarousels() {
   // Clear existing intervals
-  categoryCarouselIntervals.forEach(interval => clearInterval(interval));
+  categoryCarouselIntervals.forEach((interval) => clearInterval(interval));
   categoryCarouselIntervals = [];
-  
+
   smartCategories.forEach((category, categoryIndex) => {
     let currentImageIndex = 0;
-    
+
     const interval = setInterval(() => {
-      const categoryCard = document.querySelector(`[data-category-index="${categoryIndex}"]`);
+      const categoryCard = document.querySelector(
+        `[data-category-index="${categoryIndex}"]`
+      );
       if (!categoryCard) return;
-      
-      const images = categoryCard.querySelectorAll('.category-bg-image');
+
+      const images = categoryCard.querySelectorAll(".category-bg-image");
       if (images.length === 0) return;
-      
+
       // Hide current image
-      images[currentImageIndex].classList.remove('active');
-      
+      images[currentImageIndex].classList.remove("active");
+
       // Move to next image
       currentImageIndex = (currentImageIndex + 1) % images.length;
-      
+
       // Show next image
-      images[currentImageIndex].classList.add('active');
+      images[currentImageIndex].classList.add("active");
     }, 900); // Change every 0.9 seconds
-    
+
     categoryCarouselIntervals.push(interval);
   });
 }
@@ -3496,15 +3923,15 @@ function debounce(func, wait) {
 // Throttle function for scroll events
 function throttle(func, limit) {
   let inThrottle;
-  return function() {
+  return function () {
     const args = arguments;
     const context = this;
     if (!inThrottle) {
       func.apply(context, args);
       inThrottle = true;
-      setTimeout(() => inThrottle = false, limit);
+      setTimeout(() => (inThrottle = false), limit);
     }
-  }
+  };
 }
 
 // =============================================
@@ -3522,21 +3949,21 @@ if (continueShoppingBtn) {
 // ACCESSIBILITY IMPROVEMENTS
 // =============================================
 // Keyboard navigation for tabs
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-    const activeTab = document.querySelector('.tab-btn.active');
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    const activeTab = document.querySelector(".tab-btn.active");
     if (activeTab && document.activeElement === activeTab) {
       e.preventDefault();
-      const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabs = Array.from(document.querySelectorAll(".tab-btn"));
       const currentIndex = tabs.indexOf(activeTab);
       let nextIndex;
-      
-      if (e.key === 'ArrowLeft') {
+
+      if (e.key === "ArrowLeft") {
         nextIndex = currentIndex > 0 ? currentIndex - 1 : tabs.length - 1;
       } else {
         nextIndex = currentIndex < tabs.length - 1 ? currentIndex + 1 : 0;
       }
-      
+
       tabs[nextIndex].click();
       tabs[nextIndex].focus();
     }
@@ -3551,8 +3978,8 @@ function trapFocus(modal) {
   const firstElement = focusableElements[0];
   const lastElement = focusableElements[focusableElements.length - 1];
 
-  modal.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab') {
+  modal.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") {
       if (e.shiftKey) {
         if (document.activeElement === firstElement) {
           e.preventDefault();
@@ -3572,7 +3999,7 @@ function trapFocus(modal) {
 
 // Apply focus trap when modals open
 const originalOpenModal = openModal;
-openModal = function(modal) {
+openModal = function (modal) {
   originalOpenModal(modal);
   trapFocus(modal);
 };
@@ -3621,27 +4048,27 @@ window.addEventListener("resize", function () {
 // Add touch interactions for mobile
 function addTouchInteractions() {
   // Add swipe support for category chips
-  const categoryChips = document.getElementById('categories-chips');
+  const categoryChips = document.getElementById("categories-chips");
   if (categoryChips) {
     let isDown = false;
     let startX;
     let scrollLeft;
 
-    categoryChips.addEventListener('mousedown', (e) => {
+    categoryChips.addEventListener("mousedown", (e) => {
       isDown = true;
       startX = e.pageX - categoryChips.offsetLeft;
       scrollLeft = categoryChips.scrollLeft;
     });
 
-    categoryChips.addEventListener('mouseleave', () => {
+    categoryChips.addEventListener("mouseleave", () => {
       isDown = false;
     });
 
-    categoryChips.addEventListener('mouseup', () => {
+    categoryChips.addEventListener("mouseup", () => {
       isDown = false;
     });
 
-    categoryChips.addEventListener('mousemove', (e) => {
+    categoryChips.addEventListener("mousemove", (e) => {
       if (!isDown) return;
       e.preventDefault();
       const x = e.pageX - categoryChips.offsetLeft;
@@ -3652,62 +4079,69 @@ function addTouchInteractions() {
 }
 
 // Initialize touch interactions
-document.addEventListener('DOMContentLoaded', addTouchInteractions);
+document.addEventListener("DOMContentLoaded", addTouchInteractions);
 
 // AR Event Listeners
-document.addEventListener('DOMContentLoaded', function() {
-  const arClose = document.getElementById('ar-close');
+document.addEventListener("DOMContentLoaded", function () {
+  const arClose = document.getElementById("ar-close");
   if (arClose) {
-    arClose.addEventListener('click', closeARModal);
+    arClose.addEventListener("click", closeARModal);
   }
-  
-  const arFlipCamera = document.getElementById('ar-flip-camera');
+
+  const arFlipCamera = document.getElementById("ar-flip-camera");
   if (arFlipCamera) {
-    arFlipCamera.addEventListener('click', () => {
-      arFacingMode = arFacingMode === 'user' ? 'environment' : 'user';
+    arFlipCamera.addEventListener("click", () => {
+      arFacingMode = arFacingMode === "user" ? "environment" : "user";
       if (arStream) {
-        arStream.getTracks().forEach(track => track.stop());
+        arStream.getTracks().forEach((track) => track.stop());
       }
       initARCamera();
     });
   }
-  
-  const arCapture = document.getElementById('ar-capture');
+
+  const arCapture = document.getElementById("ar-capture");
   if (arCapture) {
-    arCapture.addEventListener('click', () => {
-      const video = document.getElementById('ar-video');
-      const canvas = document.getElementById('ar-canvas');
-      const ctx = canvas.getContext('2d');
-      
+    arCapture.addEventListener("click", () => {
+      const video = document.getElementById("ar-video");
+      const canvas = document.getElementById("ar-canvas");
+      const ctx = canvas.getContext("2d");
+
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
       ctx.drawImage(video, 0, 0);
-      
-      canvas.toBlob(blob => {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `ar-tryout-${arCurrentProduct.name.replace(/\s+/g, '-')}.jpg`;
-        a.click();
-        URL.revokeObjectURL(url);
-      }, 'image/jpeg', 0.9);
+
+      canvas.toBlob(
+        (blob) => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `ar-tryout-${arCurrentProduct.name.replace(
+            /\s+/g,
+            "-"
+          )}.jpg`;
+          a.click();
+          URL.revokeObjectURL(url);
+        },
+        "image/jpeg",
+        0.9
+      );
     });
   }
-  
-  const arAddToCart = document.getElementById('ar-add-to-cart');
+
+  const arAddToCart = document.getElementById("ar-add-to-cart");
   if (arAddToCart) {
-    arAddToCart.addEventListener('click', () => {
+    arAddToCart.addEventListener("click", () => {
       if (arCurrentProduct) {
         addToCart(arCurrentProduct.id);
       }
     });
   }
-  
-  const colorOptions = document.querySelectorAll('.ar-color-option');
-  colorOptions.forEach(option => {
-    option.addEventListener('click', () => {
-      colorOptions.forEach(opt => opt.classList.remove('active'));
-      option.classList.add('active');
+
+  const colorOptions = document.querySelectorAll(".ar-color-option");
+  colorOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+      colorOptions.forEach((opt) => opt.classList.remove("active"));
+      option.classList.add("active");
     });
   });
 });
@@ -3723,11 +4157,11 @@ if (newsletterForm) {
 
     if (validateEmail(email)) {
       // Show loading
-      loadingOverlay.classList.add('active');
-      loadingText.textContent = 'Subscribing...';
-      
+      loadingOverlay.classList.add("active");
+      loadingText.textContent = "Subscribing...";
+
       setTimeout(() => {
-        loadingOverlay.classList.remove('active');
+        loadingOverlay.classList.remove("active");
         alert("Thank you for subscribing to our newsletter!");
         this.reset();
       }, 1000);
@@ -3751,7 +4185,7 @@ function showSkeletonLoaders(container) {
       </div>
     </div>
   `.repeat(4);
-  
+
   container.innerHTML = skeletonHTML;
 }
 
@@ -3761,22 +4195,292 @@ function showSkeletonLoaders(container) {
 // Lazy load images
 function lazyLoadImages() {
   const images = document.querySelectorAll('img[loading="lazy"]');
-  
-  if ('IntersectionObserver' in window) {
+
+  if ("IntersectionObserver" in window) {
     const imageObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           const img = entry.target;
           img.src = img.dataset.src || img.src;
-          img.classList.remove('lazy');
+          img.classList.remove("lazy");
           observer.unobserve(img);
         }
       });
     });
 
-    images.forEach(img => imageObserver.observe(img));
+    images.forEach((img) => imageObserver.observe(img));
   }
 }
 
 // Initialize lazy loading
-document.addEventListener('DOMContentLoaded', lazyLoadImages);
+document.addEventListener("DOMContentLoaded", lazyLoadImages);
+
+// Show Free Shipping Deal
+function showFreeShippingDeal() {
+  loadingOverlay.classList.add("active");
+  loadingText.textContent = "Loading deal details...";
+
+  setTimeout(() => {
+    loadingOverlay.classList.remove("active");
+
+    const freeShippingDeal = {
+      id: 4,
+      title: "Free Shipping Weekend",
+      description:
+        "Enjoy free shipping on all orders this weekend. No minimum purchase required! Perfect for trying out our services risk-free.",
+      image:
+        "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=500&h=400&fit=crop",
+      code: "FREESHIP",
+      validUntil: "Dec 31, 2023",
+      category: "Shipping",
+      terms: "Valid for all products. Applies automatically at checkout.",
+      type: "promotion",
+    };
+
+    const modal = document.createElement("div");
+    modal.className = "modal active";
+    modal.innerHTML = `
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title">Free Shipping Deal</h3>
+          <button class="close-modal" onclick="this.closest('.modal').remove()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="result-detail-view">
+            <div class="result-detail-header">
+              <img src="${freeShippingDeal.image}" alt="${freeShippingDeal.title}" class="result-detail-image" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+              <div class="result-detail-badge" style="position: absolute; top: 10px; right: 10px; background: #2196F3; color: white; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.7rem; font-weight: 700;">PROMOTION</div>
+            </div>
+            <div class="result-detail-content">
+              <h1 class="result-detail-title" style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">${freeShippingDeal.title}</h1>
+              <p class="result-detail-description" style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.6;">${freeShippingDeal.description}</p>
+              <div class="promo-code" style="background: var(--accent-color); color: #121212; padding: 1rem; border-radius: 8px; text-align: center; font-weight: 700; font-size: 1.2rem; margin-bottom: 1.5rem;">${freeShippingDeal.code}</div>
+              <div class="result-detail-meta" style="display: grid; gap: 1rem; margin-bottom: 1.5rem;">
+                <div class="meta-item" style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border-color);">
+                  <span class="meta-label" style="font-weight: 600;">Valid Until</span>
+                  <span class="meta-value">${freeShippingDeal.validUntil}</span>
+                </div>
+                <div class="meta-item" style="display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border-color);">
+                  <span class="meta-label" style="font-weight: 600;">Category</span>
+                  <span class="meta-value">${freeShippingDeal.category}</span>
+                </div>
+                <div class="meta-item" style="display: flex; justify-content: space-between; padding: 0.5rem 0;">
+                  <span class="meta-label" style="font-weight: 600;">Terms</span>
+                  <span class="meta-value">${freeShippingDeal.terms}</span>
+                </div>
+              </div>
+              <div class="result-detail-actions" style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="copyPromoCode('${freeShippingDeal.code}')" style="flex: 1; padding: 0.8rem; background: var(--accent-color); color: #121212; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                  <i class="fas fa-copy"></i> Copy Code
+                </button>
+                <button class="btn btn-secondary" onclick="window.open('offer-promotion.html', '_blank')" style="padding: 0.8rem 1.5rem; background: var(--card-bg); border: 2px solid var(--border-color); border-radius: 4px; cursor: pointer; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem;">
+                  <i class="fas fa-external-link-alt"></i> View All Deals
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    // Close modal when clicking outside
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.remove();
+      }
+    });
+  }, 800);
+}
+
+// Copy promo code function
+function copyPromoCode(code) {
+  navigator.clipboard
+    .writeText(code)
+    .then(() => {
+      alert(`Promo code ${code} copied to clipboard!`);
+    })
+    .catch(() => {
+      alert(`Promo code: ${code}`);
+    });
+}
+
+// Search products function for voice assistant
+function searchProducts(query) {
+  const products = [
+    {
+      id: 1,
+      name: "Wireless Bluetooth Headphones",
+      category: "Electronics",
+      brand: "SoundMax",
+      price: 120000,
+    },
+    {
+      id: 2,
+      name: "Smart Fitness Watch",
+      category: "Electronics",
+      brand: "FitTech",
+      price: 250000,
+    },
+    {
+      id: 3,
+      name: "Men's Casual T-Shirt",
+      category: "Fashion",
+      brand: "Nike",
+      price: 35000,
+    },
+    {
+      id: 4,
+      name: "Women's Summer Dress",
+      category: "Fashion",
+      brand: "Zara",
+      price: 85000,
+    },
+    {
+      id: 5,
+      name: "Ceramic Plant Pot Set",
+      category: "Home & Kitchen",
+      brand: "HomeDecor",
+      price: 75000,
+    },
+    {
+      id: 6,
+      name: "Kitchen Mixer Grinder",
+      category: "Home & Kitchen",
+      brand: "Prestige",
+      price: 85000,
+    },
+    {
+      id: 7,
+      name: "Laptop Backpack",
+      category: "Fashion",
+      brand: "UrbanGear",
+      price: 45000,
+    },
+    {
+      id: 8,
+      name: "Smartphone X1",
+      category: "Electronics",
+      brand: "TechPro",
+      price: 850000,
+    },
+    {
+      id: 9,
+      name: "Running Shoes",
+      category: "Sports & Fitness",
+      brand: "RunMax",
+      price: 120000,
+    },
+    {
+      id: 10,
+      name: "Wireless Earbuds",
+      category: "Electronics",
+      brand: "SoundBuds",
+      price: 80000,
+    },
+    {
+      id: 11,
+      name: "Office Chair",
+      category: "Home & Kitchen",
+      brand: "ComfortPro",
+      price: 150000,
+    },
+    {
+      id: 12,
+      name: "Skincare Set",
+      category: "Beauty & Health",
+      brand: "GlowCare",
+      price: 65000,
+    },
+    {
+      id: 13,
+      name: "Yoga Mat",
+      category: "Sports & Fitness",
+      brand: "FlexiMat",
+      price: 35000,
+    },
+    {
+      id: 14,
+      name: "Gaming Mechanical Keyboard",
+      category: "Electronics",
+      brand: "GamePro",
+      price: 95000,
+    },
+    {
+      id: 15,
+      name: "4K Webcam Pro",
+      category: "Electronics",
+      brand: "StreamTech",
+      price: 180000,
+    },
+    {
+      id: 16,
+      name: "Designer Hoodie",
+      category: "Fashion",
+      brand: "UrbanStyle",
+      price: 75000,
+    },
+    {
+      id: 17,
+      name: "Smart Air Fryer",
+      category: "Home & Kitchen",
+      brand: "ChefMaster",
+      price: 220000,
+    },
+    {
+      id: 18,
+      name: "Vitamin C Serum Set",
+      category: "Beauty & Health",
+      brand: "GlowLab",
+      price: 85000,
+    },
+    {
+      id: 19,
+      name: "Resistance Bands Set",
+      category: "Sports & Fitness",
+      brand: "FitPro",
+      price: 45000,
+    },
+    {
+      id: 20,
+      name: "Digital Planner Pro",
+      category: "Books & Stationery",
+      brand: "PlannerPro",
+      price: 25000,
+    },
+  ];
+
+  if (!query || query.trim() === "") {
+    return [];
+  }
+
+  const searchTerm = query.toLowerCase().trim();
+  const results = [];
+
+  // Exact matches first
+  for (const product of products) {
+    if (product.name.toLowerCase().includes(searchTerm)) {
+      results.push(product);
+    }
+  }
+
+  // If no exact name matches, try category/brand
+  if (results.length === 0) {
+    for (const product of products) {
+      if (
+        product.category.toLowerCase().includes(searchTerm) ||
+        product.brand.toLowerCase().includes(searchTerm)
+      ) {
+        results.push(product);
+      }
+    }
+  }
+
+  return results.slice(0, 8);
+}
+
+// Make searchProducts available globally
+window.searchProducts = searchProducts;

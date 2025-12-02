@@ -11,6 +11,7 @@ const authRoutes = require("./routes/auth");
 const adminRoutes = require("./routes/admin");
 const userRoutes = require("./routes/users");
 const appRoutes = require("./routes/app");
+const voiceRoutes = require("./routes/voice");
 const advancedRateLimit = require("./middleware/advancedRateLimit");
 const inputSanitizer = require("./middleware/inputSanitizer");
 const csrfProtection = require("./middleware/csrfProtection");
@@ -48,7 +49,7 @@ app.use(
           "https://images.unsplash.com",
         ],
         fontSrc: ["'self'", "https://cdnjs.cloudflare.com"],
-        connectSrc: ["'self'"],
+        connectSrc: ["'self'", "https://speech.googleapis.com"],
         objectSrc: ["'none'"],
         mediaSrc: ["'self'"],
         frameSrc: ["'none'"],
@@ -159,6 +160,7 @@ app.use(async (req, res, next) => {
 app.use("/api/auth", advancedRateLimit.createLimiter("auth-login"), authRoutes);
 app.use("/api/admin", advancedRateLimit.createLimiter("admin"), adminRoutes);
 app.use("/api/users", advancedRateLimit.createLimiter("api"), userRoutes);
+app.use("/api/voice", advancedRateLimit.createLimiter("api"), voiceRoutes);
 app.use("/api", (req, res) => {
   res.json({
     success: true,
@@ -171,6 +173,7 @@ app.use("/api", (req, res) => {
       login: "POST /api/auth/login",
       verifyEmail: "POST /api/auth/verify-email",
       logout: "POST /api/auth/logout",
+      voiceSearch: "POST /api/voice/search",
     },
     cors: {
       allowedOrigins: getAllowedOrigins(),

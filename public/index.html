@@ -53,6 +53,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <link rel="stylesheet" href="assets/css/index.css" />
+    <link rel="stylesheet" href="assets/css/voice-assistant.css" />
     <script src="assets/js/theme-switcher.js" defer></script>
   </head>
   <body>
@@ -75,7 +76,7 @@
         </div>
 
         <!-- Desktop Search -->
-        <div class="search-container">
+        <div class="search-container" style="display: none;">
           <div class="search-box">
             <input
               type="text"
@@ -209,7 +210,7 @@
             "
           >
             <div class="hero-content">
-              <h1 class="hero-title">Free Shipping On Orders Over $50</h1>
+              <h1 class="hero-title">Free Shipping On Orders Over 150000</h1>
               <p class="hero-subtitle" style="color: white">
                 Shop with confidence and enjoy free delivery on eligible items.
               </p>
@@ -444,8 +445,8 @@
             </div>
           </div>
           <div class="voice-content">
-            <h3>Voice Shopping Assistant</h3>
-            <p id="voice-example">"Hey FactoryPrice, find me wireless headphones under $100"</p>
+            <h3>Your Voice Shopping Assistant</h3>
+            <p id="voice-example">"Hey,find me a laptop [HP]"</p>
             <div class="voice-status" id="voice-status"></div>
             <button class="voice-btn" id="voice-btn">
               <i class="fas fa-microphone"></i>
@@ -453,7 +454,20 @@
             </button>
           </div>
         </div>
-        
+
+        <!-- Conditional Search Bar (shown only when voice search fails) -->
+        <div class="conditional-search-bar" id="conditional-search-bar" style="display: none;">
+          <div class="conditional-search-box">
+            <input type="text" class="conditional-search-input" id="conditional-search-input" placeholder="Search products..." />
+            <button class="conditional-search-button" id="conditional-search-button">
+              <i class="fas fa-search"></i>
+            </button>
+          </div>
+          <div class="conditional-search-results" id="conditional-search-results">
+            <!-- Search results will be populated here -->
+          </div>
+        </div>
+
         <!-- Voice Results Section -->
         <div class="voice-results" id="voice-results" style="display: none;">
           <div class="voice-results-header">
@@ -521,7 +535,7 @@
         <div class="trust-grid">
           <div class="trust-metric">
             <div class="metric-icon">
-              <i class="fas fa-shield-check"></i>
+              <i class="fas fa-shield-alt"></i>
             </div>
             <div class="metric-value" data-target="99.8">0</div>
             <div class="metric-label">Security Score</div>
@@ -614,6 +628,9 @@
       <div class="banner-content">
         <i class="fas fa-shipping-fast"></i>
         <span>Free shipping on orders over UGX 100,000</span>
+        <button class="banner-arrow" onclick="showFreeShippingDeal()" title="View Free Shipping Deal">
+          <i class="fas fa-arrow-right"></i>
+        </button>
         <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">
           <i class="fas fa-times"></i>
         </button>
@@ -862,6 +879,8 @@
     <a href="#" class="back-to-top" aria-label="Back to top">
       <i class="fas fa-arrow-up"></i>
     </a>
+    <script src="assets/js/voice-assistant.js"></script>
+    <script src="assets/js/voice-functions.js"></script>
     <script src="assets/js/index.js"></script>
   </body>
 </html>
