@@ -240,201 +240,385 @@
         </div>
       </section>
 
-      <!-- UPDATED: Trending Products Section moved to come first -->
-      <section class="section">
+      <!-- Category Chips -->
+      <section class="section categories-section">
         <div class="section-header">
-          <h2 class="section-title">Trending Products</h2>
-          <p class="section-subtitle">
-            Discover our most popular products this week
-          </p>
+          <h2 class="section-title">Shop by Category</h2>
+          <p class="section-subtitle">Discover products across all categories</p>
         </div>
-        <div class="products-grid" id="trending-products">
-          <!-- Trending products will be loaded by JavaScript -->
+        <div class="categories-chips" id="categories-chips">
+          <!-- Category chips will be loaded by JavaScript -->
         </div>
       </section>
 
-      <!-- UPDATED: Shop by Category Section moved to come after Trending Products -->
-      <section class="section">
+      <!-- AI-Powered Smart Categories -->
+      <section class="section smart-categories">
         <div class="section-header">
-          <h2 class="section-title">Shop By Category</h2>
-          <p class="section-subtitle">
-            Browse through our wide range of product categories
-          </p>
+          <h2 class="section-title">Smart Collections</h2>
+          <p class="section-subtitle">AI-curated collections just for you</p>
         </div>
-        <div class="categories-grid" id="categories-grid">
-          <!-- Categories will be loaded by JavaScript -->
+        <div class="categories-grid-modern" id="categories-grid-modern">
+          <!-- Modern categories will be loaded by JavaScript -->
         </div>
       </section>
 
-      <!-- Featured Products Section -->
-      <section class="section">
-        <div class="section-header">
-          <h2 class="section-title">Featured Products</h2>
-          <p class="section-subtitle">
-            Handpicked selection of our best products
-          </p>
-        </div>
-        <div class="products-grid" id="featured-products">
-          <!-- Featured products will be loaded by JavaScript -->
+      <!-- Live Shopping Experience -->
+      <section class="section live-shopping">
+        <div class="live-banner">
+          <div class="live-indicator">
+            <span class="live-dot"></span>
+            <span class="live-text">LIVE</span>
+          </div>
+          <div class="live-content">
+            <h3>Live Shopping Event</h3>
+            <p>Join 1,247 shoppers watching live deals</p>
+          </div>
+          <div class="live-timer" id="live-timer">
+            <span class="timer-label">Next deal in:</span>
+            <span class="timer-value">02:34</span>
+          </div>
         </div>
       </section>
 
-      <!-- Promotional Banner Section -->
-      <section class="promo-section">
-        <div class="promo-container">
-          <div class="promo-slides">
-            <div
-              class="promo-slide active"
-              style="
-                background-image: url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
-              "
-            >
-              <div class="promo-overlay">
-                <div class="promo-content">
-                  <h2 class="promo-title">Flash Sale!</h2>
-                  <p class="promo-subtitle">
-                    Up to 60% off on electronics. Limited time offer!
-                  </p>
-                  <a href="#" class="promo-btn">Shop Now</a>
-                </div>
-              </div>
+      <!-- Smart Collections with AI Features -->
+      <section class="section smart-collections">
+        <div class="section-header">
+          <h2 class="section-title">Smart Collections</h2>
+          <div class="collection-controls">
+            <div class="ai-toggle">
+              <i class="fas fa-brain"></i>
+              <span>AI Recommendations</span>
+              <label class="switch">
+                <input type="checkbox" id="ai-toggle" checked>
+                <span class="slider-switch"></span>
+              </label>
             </div>
-            <div
-              class="promo-slide"
-              style="
-                background-image: url('https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
-              "
-            >
-              <div class="promo-overlay">
-                <div class="promo-content">
-                  <h2 class="promo-title">New Collection</h2>
-                  <p class="promo-subtitle">
-                    Discover our latest fashion arrivals
-                  </p>
-                  <a href="#" class="promo-btn">Explore</a>
-                </div>
-              </div>
-            </div>
-            <div
-              class="promo-slide"
-              style="
-                background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
-              "
-            >
-              <div class="promo-overlay">
-                <div class="promo-content">
-                  <h2 class="promo-title">Free Shipping</h2>
-                  <p class="promo-subtitle">
-                    On all orders over $50. Shop now!
-                  </p>
-                  <a href="#" class="promo-btn">Learn More</a>
-                </div>
-              </div>
+            <div class="view-controls">
+              <button class="view-btn active" data-view="cards" id="cards-view">
+                <i class="fas fa-th-large"></i>
+              </button>
+              <button class="view-btn" data-view="list" id="list-view">
+                <i class="fas fa-list"></i>
+              </button>
+              <button class="view-btn" data-view="compact" id="compact-view">
+                <i class="fas fa-th"></i>
+              </button>
             </div>
           </div>
-          <!-- Control Arrows for Mobile Carousel -->
-          <button class="promo-arrow promo-arrow-left" id="promo-arrow-left">
-            <i class="fas fa-chevron-left"></i>
+        </div>
+        
+        <div class="smart-tabs">
+          <button class="smart-tab active" data-tab="trending">
+            <i class="fas fa-fire"></i>
+            <span>Trending Now</span>
+            <div class="tab-indicator">🔥 Hot</div>
           </button>
-          <button class="promo-arrow promo-arrow-right" id="promo-arrow-right">
-            <i class="fas fa-chevron-right"></i>
+          <button class="smart-tab" data-tab="ai-picks">
+            <i class="fas fa-robot"></i>
+            <span>AI Picks</span>
+            <div class="tab-indicator">✨ Smart</div>
           </button>
-          <div class="promo-indicators">
-            <div class="promo-indicator active" data-slide="0"></div>
-            <div class="promo-indicator" data-slide="1"></div>
-            <div class="promo-indicator" data-slide="2"></div>
+          <button class="smart-tab" data-tab="flash-deals">
+            <i class="fas fa-bolt"></i>
+            <span>Flash Deals</span>
+            <div class="tab-indicator">⚡ Limited</div>
+          </button>
+          <button class="smart-tab" data-tab="social">
+            <i class="fas fa-users"></i>
+            <span>Social Picks</span>
+            <div class="tab-indicator">👥 Popular</div>
+          </button>
+        </div>
+
+        <div class="products-showcase">
+          <div class="showcase-pane active" id="trending-showcase">
+            <div class="products-grid-smart" id="trending-products">
+              <!-- Trending products -->
+            </div>
+          </div>
+          <div class="showcase-pane" id="ai-picks-showcase">
+            <div class="products-grid-smart" id="ai-picks-products">
+              <!-- AI recommended products -->
+            </div>
+          </div>
+          <div class="showcase-pane" id="flash-deals-showcase">
+            <div class="products-grid-smart" id="flash-deals-products">
+              <!-- Flash deals products -->
+            </div>
+          </div>
+          <div class="showcase-pane" id="social-showcase">
+            <div class="products-grid-smart" id="social-products">
+              <!-- Social trending products -->
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Best Sellers Section -->
-      <section class="section">
+      <!-- Interactive Product Discovery -->
+      <section class="section product-discovery">
         <div class="section-header">
-          <h2 class="section-title">Best Sellers</h2>
-          <p class="section-subtitle">
-            Our most popular products loved by customers
-          </p>
+          <h2 class="section-title">Discover Your Style</h2>
+          <p class="section-subtitle">Interactive product finder powered by AI</p>
         </div>
-        <div class="products-grid" id="best-sellers">
-          <!-- Best sellers will be loaded by JavaScript -->
+        <div class="discovery-interface">
+          <div class="mood-selector">
+            <h3>What's your mood today?</h3>
+            <div class="mood-options">
+              <button class="mood-btn" data-mood="casual">
+                <i class="fas fa-coffee"></i>
+                <span>Casual</span>
+              </button>
+              <button class="mood-btn" data-mood="professional">
+                <i class="fas fa-briefcase"></i>
+                <span>Professional</span>
+              </button>
+              <button class="mood-btn" data-mood="adventure">
+                <i class="fas fa-mountain"></i>
+                <span>Adventure</span>
+              </button>
+              <button class="mood-btn" data-mood="luxury">
+                <i class="fas fa-gem"></i>
+                <span>Luxury</span>
+              </button>
+              <button class="mood-btn" data-mood="wellness">
+                <i class="fas fa-heartbeat"></i>
+                <span>Wellness</span>
+              </button>
+              <button class="mood-btn" data-mood="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+              </button>
+              <button class="mood-btn" data-mood="tech">
+                <i class="fas fa-laptop"></i>
+                <span>Tech</span>
+              </button>
+            </div>
+          </div>
+          <div class="discovery-results" id="discovery-results">
+            <!-- AI-generated product suggestions -->
+          </div>
         </div>
       </section>
 
-      <!-- Testimonials Section -->
-      <section class="section">
+      <!-- Social Shopping Hub -->
+      <section class="section social-shopping">
         <div class="section-header">
-          <h2 class="section-title">What Our Customers Say</h2>
-          <p class="section-subtitle">Hear from our satisfied customers</p>
+          <h2 class="section-title">Social Shopping</h2>
+          <p class="section-subtitle">See what others are buying right now</p>
         </div>
-        <div class="testimonials-container" id="testimonials-container">
-          <!-- Testimonials will be loaded by JavaScript -->
+        <div class="social-feed" id="social-feed">
+          <!-- Real-time social shopping activity -->
         </div>
       </section>
 
-      <!-- Trust Section -->
-      <section class="trust-section">
+      <!-- AR Try-On Section -->
+      <section class="section ar-section">
+        <div class="ar-banner">
+          <div class="ar-content">
+            <div class="ar-icon">
+              <i class="fas fa-camera"></i>
+            </div>
+            <div class="ar-text">
+              <h3>Try Before You Buy</h3>
+              <p>Use AR to see how products look on you</p>
+            </div>
+            <button class="ar-btn" id="ar-try-on">
+              <i class="fas fa-magic"></i>
+              Start AR Experience
+            </button>
+          </div>
+        </div>
+      </section>
+
+
+
+      <!-- Voice Shopping Assistant -->
+      <section class="section voice-shopping">
+        <div class="voice-assistant">
+          <div class="voice-avatar" id="voice-avatar">
+            <div class="avatar-circle">
+              <i class="fas fa-microphone"></i>
+            </div>
+            <div class="voice-waves">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="voice-content">
+            <h3>Voice Shopping Assistant</h3>
+            <p id="voice-example">"Hey FactoryPrice, find me wireless headphones under $100"</p>
+            <div class="voice-status" id="voice-status"></div>
+            <button class="voice-btn" id="voice-btn">
+              <i class="fas fa-microphone"></i>
+              Start Voice Shopping
+            </button>
+          </div>
+        </div>
+        
+        <!-- Voice Results Section -->
+        <div class="voice-results" id="voice-results" style="display: none;">
+          <div class="voice-results-header">
+            <h4 id="voice-results-title">Voice Search Results</h4>
+            <button class="voice-clear" id="voice-clear">
+              <i class="fas fa-times"></i> Clear Results
+            </button>
+          </div>
+          <div class="voice-products-grid" id="voice-products-grid">
+            <!-- Voice search results will appear here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Smart Reviews & Ratings -->
+      <section class="section smart-reviews">
         <div class="section-header">
-          <h2 class="section-title">Why Customers Trust Us</h2>
-          <p class="section-subtitle">
-            Join thousands of satisfied customers who choose FactoryPrice for
-            quality and reliability
-          </p>
+          <h2 class="section-title">Smart Reviews</h2>
+          <p class="section-subtitle">AI-powered review insights</p>
         </div>
-        <div class="trust-stats">
-          <div class="trust-stat">
-            <div class="trust-icon">
-              <i class="fas fa-users"></i>
+        <div class="reviews-dashboard" id="reviews-dashboard">
+          <!-- Smart review analytics -->
+        </div>
+      </section>
+
+      <!-- Gamified Shopping -->
+      <section class="section gamified-shopping">
+        <div class="section-header">
+          <h2 class="section-title">Shopping Rewards Game</h2>
+          <p class="section-subtitle">Earn points, unlock levels, get exclusive rewards</p>
+        </div>
+        <div class="game-dashboard">
+          <div class="player-stats">
+            <div class="level-badge">
+              <span class="level-number">7</span>
+              <span class="level-text">Gold Shopper</span>
             </div>
-            <div class="trust-number">10K+</div>
-            <div class="trust-label">Happy Customers</div>
-            <div class="trust-description">Served with excellence</div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+              <span class="progress-text">650/1000 XP to Diamond</span>
+            </div>
           </div>
-          <div class="trust-stat">
-            <div class="trust-icon">
-              <i class="fas fa-box-open"></i>
+          <div class="daily-challenges">
+            <h4>Today's Challenges</h4>
+            <div class="challenge-item">
+              <i class="fas fa-shopping-cart"></i>
+              <span>Add 3 items to cart</span>
+              <div class="reward">+50 XP</div>
             </div>
-            <div class="trust-number">5K+</div>
-            <div class="trust-label">Products</div>
-            <div class="trust-description">Wide selection available</div>
-          </div>
-          <div class="trust-stat">
-            <div class="trust-icon">
-              <i class="fas fa-award"></i>
+            <div class="challenge-item completed">
+              <i class="fas fa-heart"></i>
+              <span>Save 5 items to wishlist</span>
+              <div class="reward">+30 XP ✓</div>
             </div>
-            <div class="trust-number">100+</div>
-            <div class="trust-label">Brands</div>
-            <div class="trust-description">Trusted partners</div>
-          </div>
-          <div class="trust-stat">
-            <div class="trust-icon">
-              <i class="fas fa-headset"></i>
-            </div>
-            <div class="trust-number">24/7</div>
-            <div class="trust-label">Support</div>
-            <div class="trust-description">Always here to help</div>
           </div>
         </div>
       </section>
 
-      <!-- Newsletter Section -->
-      <section class="newsletter-section">
-        <div class="newsletter-container">
-          <h2 class="section-title">Subscribe to Our Newsletter</h2>
-          <p class="section-subtitle">
-            Get the latest updates on new products and exclusive offers
-          </p>
-          <form class="newsletter-form">
-            <input
-              type="email"
-              class="newsletter-input"
-              placeholder="Enter your email address"
-              required
-            />
-            <button type="submit" class="newsletter-btn">Subscribe</button>
+      <!-- Live Trust Metrics -->
+      <section class="trust-section-modern">
+        <div class="section-header">
+          <h2 class="section-title">Live Trust Metrics</h2>
+          <p class="section-subtitle">Real-time transparency you can trust</p>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-metric">
+            <div class="metric-icon">
+              <i class="fas fa-shield-check"></i>
+            </div>
+            <div class="metric-value" data-target="99.8">0</div>
+            <div class="metric-label">Security Score</div>
+            <div class="metric-trend">↗ +0.2% this week</div>
+          </div>
+          <div class="trust-metric">
+            <div class="metric-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="metric-value" data-target="2.3">0</div>
+            <div class="metric-label">Avg Delivery (days)</div>
+            <div class="metric-trend">↗ 15% faster</div>
+          </div>
+          <div class="trust-metric">
+            <div class="metric-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="metric-value" data-target="4.9">0</div>
+            <div class="metric-label">Customer Rating</div>
+            <div class="metric-trend">↗ +0.1 this month</div>
+          </div>
+          <div class="trust-metric">
+            <div class="metric-icon">
+              <i class="fas fa-undo"></i>
+            </div>
+            <div class="metric-value" data-target="0.8">0</div>
+            <div class="metric-label">Return Rate (%)</div>
+            <div class="metric-trend">↘ -0.3% improvement</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Smart Notifications Hub -->
+      <section class="newsletter-section-modern">
+        <div class="notifications-hub">
+          <div class="hub-header">
+            <h2 class="section-title">Smart Notifications</h2>
+            <p class="section-subtitle">Get personalized alerts that matter to you</p>
+          </div>
+          <div class="notification-types">
+            <div class="notification-card">
+              <div class="notification-icon">
+                <i class="fas fa-bolt"></i>
+              </div>
+              <h4>Flash Deals</h4>
+              <p>Instant alerts for limited-time offers</p>
+              <label class="notification-toggle">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="notification-card">
+              <div class="notification-icon">
+                <i class="fas fa-heart"></i>
+              </div>
+              <h4>Wishlist Drops</h4>
+              <p>Price drops on your saved items</p>
+              <label class="notification-toggle">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="notification-card">
+              <div class="notification-icon">
+                <i class="fas fa-robot"></i>
+              </div>
+              <h4>AI Recommendations</h4>
+              <p>Smart product suggestions</p>
+              <label class="notification-toggle">
+                <input type="checkbox">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+          <form class="smart-newsletter-form">
+            <div class="input-group">
+              <input type="email" placeholder="Enter your email" required>
+              <button type="submit">
+                <i class="fas fa-paper-plane"></i>
+                Subscribe
+              </button>
+            </div>
           </form>
         </div>
       </section>
     </main>
+
+    <!-- Free Shipping Banner -->
+    <section class="shipping-banner">
+      <div class="banner-content">
+        <i class="fas fa-shipping-fast"></i>
+        <span>Free shipping on orders over UGX 100,000</span>
+        <button class="banner-close" onclick="this.parentElement.parentElement.style.display='none'">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </section>
 
     <!-- Footer -->
     <footer>
@@ -485,13 +669,7 @@
             >
               <i class="payment-icon">Airtel</i>
             </a>
-            <a
-              href="payment.html"
-              class="payment-method credit"
-              title="Credit Card"
-            >
-              <i class="payment-icon fas fa-credit-card"></i>
-            </a>
+           
             <a
               href="payment.html"
               class="payment-method wallet"
@@ -613,6 +791,69 @@
         <div class="modal-body">
           <div class="wishlist-items" id="wishlist-content">
             <!-- Wishlist items will be loaded by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AR Try-On Modal -->
+    <div class="ar-modal" id="ar-modal">
+      <div class="ar-modal-content">
+        <div class="ar-header">
+          <div class="ar-product-info" id="ar-product-info">
+            <img src="" alt="" id="ar-product-image">
+            <div class="ar-product-details">
+              <h4 id="ar-product-name"></h4>
+              <p id="ar-product-price"></p>
+            </div>
+          </div>
+          <button class="ar-close" id="ar-close">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <div class="ar-camera-container">
+          <video id="ar-video" autoplay playsinline></video>
+          <canvas id="ar-canvas"></canvas>
+          
+          <div class="ar-overlay-controls">
+            <div class="ar-product-overlay" id="ar-product-overlay">
+              <img src="" alt="" id="ar-overlay-image">
+            </div>
+          </div>
+        </div>
+        
+        <div class="ar-controls">
+          <button class="ar-control-btn" id="ar-flip-camera">
+            <i class="fas fa-sync-alt"></i>
+            <span>Flip</span>
+          </button>
+          <button class="ar-control-btn" id="ar-capture">
+            <i class="fas fa-camera"></i>
+            <span>Capture</span>
+          </button>
+          <button class="ar-control-btn" id="ar-add-to-cart">
+            <i class="fas fa-cart-plus"></i>
+            <span>Add to Cart</span>
+          </button>
+        </div>
+        
+        <div class="ar-product-options">
+          <div class="ar-size-selector">
+            <label>Size:</label>
+            <select id="ar-size-select">
+              <option value="S">Small</option>
+              <option value="M" selected>Medium</option>
+              <option value="L">Large</option>
+            </select>
+          </div>
+          <div class="ar-color-selector">
+            <label>Color:</label>
+            <div class="ar-color-options" id="ar-color-options">
+              <div class="ar-color-option active" data-color="black" style="background: #000"></div>
+              <div class="ar-color-option" data-color="white" style="background: #fff"></div>
+              <div class="ar-color-option" data-color="blue" style="background: #007bff"></div>
+            </div>
           </div>
         </div>
       </div>
